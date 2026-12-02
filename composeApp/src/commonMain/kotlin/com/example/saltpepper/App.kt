@@ -6,15 +6,21 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.saltpepper.core.ui.theme.SaltPepperTheme
+import com.example.saltpepper.core.ui.theme.ThemeSettings
 import com.example.saltpepper.navigation.RootNavigation
+import org.koin.compose.koinInject
 
 @Composable
 @Preview
 fun App() {
-    SaltPepperTheme {
+    val themeSettings = koinInject<ThemeSettings>()
+    val themeMode by themeSettings.themeMode.collectAsState()
+    SaltPepperTheme(themeMode = themeMode) {
         Box(
             Modifier
                 .fillMaxSize()
