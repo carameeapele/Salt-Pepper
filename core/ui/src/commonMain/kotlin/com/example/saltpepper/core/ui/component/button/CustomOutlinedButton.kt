@@ -70,7 +70,7 @@ fun CustomOutlinedButton(
                         imageVector = leftIcon,
                         contentDescription = null
                     )
-                    Spacer(modifier = Modifier.width(4.dp))
+                    Spacer(modifier = Modifier.width(8.dp))
                 }
                 Text(
                     text = text,
@@ -79,7 +79,7 @@ fun CustomOutlinedButton(
                     fontWeight = FontWeight.SemiBold
                 )
                 if (rightIcon != null) {
-                    Spacer(modifier = Modifier.width(4.dp))
+                    Spacer(modifier = Modifier.width(8.dp))
                     Icon(
                         modifier = Modifier.size(buttonVariant.iconSize),
                         tint = borderColor,

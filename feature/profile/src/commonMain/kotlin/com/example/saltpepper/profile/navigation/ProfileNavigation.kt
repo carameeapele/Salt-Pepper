@@ -2,6 +2,7 @@ package com.example.saltpepper.profile.navigation
 
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
+import com.example.saltpepper.profile.screen.ChangePasswordScreen
 import com.example.saltpepper.profile.screen.FavoritesScreen
 import com.example.saltpepper.profile.screen.ProfileScreen
 import com.example.saltpepper.profile.screen.SettingsScreen
@@ -12,6 +13,8 @@ fun NavGraphBuilder.profileNavigation(
     onHouseholdEdit: () -> Unit,
     onNavigateToBrowseRecipes: () -> Unit,
     onNavigateToSettings: () -> Unit,
+    onNavigateToChangePassword: () -> Unit,
+    onPasswordChanged: () -> Unit,
     onNavigateToFavoriteRecipes: () -> Unit
 ) {
     composable<ProfileDestinations.Profile> {
@@ -24,8 +27,12 @@ fun NavGraphBuilder.profileNavigation(
     composable<ProfileDestinations.Settings> {
         SettingsScreen(
             onLogout = onLogout,
-            onAccountDeleted = onAccountDeleted
+            onAccountDeleted = onAccountDeleted,
+            onNavigateToChangePassword = onNavigateToChangePassword
         )
+    }
+    composable<ProfileDestinations.ChangePassword> {
+        ChangePasswordScreen(onPasswordChanged = onPasswordChanged)
     }
     composable<ProfileDestinations.Favorites> {
         FavoritesScreen(

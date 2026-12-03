@@ -4,13 +4,17 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -27,6 +31,8 @@ import androidx.compose.ui.unit.dp
 import com.example.saltpepper.core.ui.component.button.ButtonVariant
 import com.example.saltpepper.core.ui.component.button.CustomOutlinedButton
 import com.example.saltpepper.core.ui.component.button.PrimaryButton
+import com.example.saltpepper.core.ui.component.navigationmenu.MenuItem
+import com.example.saltpepper.core.ui.component.navigationmenu.NavigationMenu
 import com.example.saltpepper.core.ui.model.ThemeMode
 import com.example.saltpepper.core.ui.theme.SaltPepperTheme
 import com.example.saltpepper.core.ui.theme.ThemeSettings
@@ -36,7 +42,9 @@ import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 import saltpepper.core.ui.generated.resources.Res
+import saltpepper.core.ui.generated.resources.change_password_button
 import saltpepper.core.ui.generated.resources.delete_account_button
+import saltpepper.core.ui.generated.resources.login_settings_seciton_title
 import saltpepper.core.ui.generated.resources.logout_button_text
 import saltpepper.core.ui.generated.resources.theme_dark
 import saltpepper.core.ui.generated.resources.theme_light
@@ -47,6 +55,7 @@ import saltpepper.core.ui.generated.resources.theme_system
 fun SettingsScreen(
     onLogout: () -> Unit,
     onAccountDeleted: () -> Unit,
+    onNavigateToChangePassword: () -> Unit,
     viewModel: SettingsViewModel = koinViewModel(),
     themeSettings: ThemeSettings = koinInject()
 ) {
@@ -63,6 +72,7 @@ fun SettingsScreen(
         themeMode = themeMode,
         onThemeModeChange = themeSettings::setThemeMode,
         onLogout = onLogout,
+        onChangePasswordClick = onNavigateToChangePassword,
         onDeleteClick = viewModel::openDeletionDialog
     )
     if (state.showDeletionDialog) {
@@ -86,6 +96,7 @@ private fun SettingsScreenContent(
     themeMode: ThemeMode = ThemeMode.SYSTEM,
     onThemeModeChange: (ThemeMode) -> Unit = {},
     onLogout: () -> Unit = {},
+    onChangePasswordClick: () -> Unit = {},
     onDeleteClick: () -> Unit = {}
 ) {
     Column(
@@ -143,11 +154,26 @@ private fun SettingsScreenContent(
                 }
             }
         }
+        Spacer(modifier = modifier.height(4.dp))
+        Text(
+            text = stringResource(Res.string.login_settings_seciton_title),
+            style = MaterialTheme.typography.titleMediumEmphasized
+        )
+        NavigationMenu(
+            items = listOf(
+                MenuItem(
+                    label = stringResource(Res.string.change_password_button),
+                    onClick = onChangePasswordClick,
+                    enabled = !isLoading
+                )
+            )
+        )
         CustomOutlinedButton(
             modifier = modifier.fillMaxWidth(),
             buttonVariant = ButtonVariant.MEDIUM,
             text = stringResource(Res.string.logout_button_text),
             borderColor = MaterialTheme.colorScheme.error,
+            rightIcon = Icons.AutoMirrored.Filled.Logout,
             onClick = onLogout,
             enabled = !isLoading
         )

@@ -82,6 +82,13 @@ class SettingsViewModelTest {
         var deleteCalls = 0
         var deletion: Pair<String, Boolean>? = null
 
+        override suspend fun requestPasswordCode(): Result<Unit> = error("Unexpected call")
+        override suspend fun changePassword(
+            password: String,
+            currentPassword: String?,
+            code: String?
+        ): Result<Unit> = error("Unexpected call")
+
         override suspend fun requestAccountDeletionCode(): Result<Unit> {
             codeCalls++
             return failure?.let { Result.failure(it) } ?: Result.success(Unit)
@@ -94,6 +101,7 @@ class SettingsViewModelTest {
         }
 
         override suspend fun updateDisplayName(displayName: String): Result<Unit> = error("Unexpected call")
-        override suspend fun getProfile(): Result<MemberProfile> = error("Unexpected call")
+        override suspend fun getProfile(): Result<MemberProfile> =
+            Result.success(MemberProfile("Camille", "user@example.test", "2026-11-10"))
     }
 }

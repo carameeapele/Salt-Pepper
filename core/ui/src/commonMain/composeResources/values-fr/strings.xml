@@ -147,6 +147,23 @@
     <string name="month_october">octobre</string>
     <string name="month_november">novembre</string>
     <string name="month_december">décembre</string>
+
+    // Account settings
+    <string name="login_settings_seciton_title">Paramètres de connexion et de sécurité</string>
+    <string name="change_password_button">Changer le mot de passe</string>
+    <string name="change_password_title">Changer le mot de passe</string>
+    <string name="password_method_current">Mot de passe actuel</string>
+    <string name="password_method_code">Code par e-mail</string>
+    <string name="password_code_label">Code</string>
+    <string name="password_change_settings_send_code">Recevoir plutôt un code par e-mail</string>
+    <string name="password_code_sent">Un code a été envoyé à votre adresse e-mail.</string>
+    <string name="new_password_label">Nouveau mot de passe</string>
+    <string name="confirm_new_password_label">Confirmer le nouveau mot de passe</string>
+    <string name="password_save">Enregistrer</string>
+    <string name="password_cancel">Annuler</string>
+    <string name="password_changed_message">Mot de passe mis à jour. Les autres appareils ont été déconnectés.</string>
+    <string name="password_done">OK</string>
+    <string name="login_security_title">Connexion et sécurité</string>
     <string name="settings_title">Paramètres</string>
     <string name="theme_mode">Thème</string>
     <string name="theme_system">Système</string>

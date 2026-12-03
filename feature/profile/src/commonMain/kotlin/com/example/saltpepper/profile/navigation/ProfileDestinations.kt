@@ -10,5 +10,8 @@ sealed class ProfileDestinations {
     data object Settings : ProfileDestinations()
 
     @Serializable
+    data object ChangePassword : ProfileDestinations()
+
+    @Serializable
     data object Favorites : ProfileDestinations()
 }

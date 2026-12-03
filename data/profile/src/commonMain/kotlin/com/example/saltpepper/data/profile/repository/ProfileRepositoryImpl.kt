@@ -13,12 +13,22 @@ class ProfileRepositoryImpl(
         MemberProfile(
             displayName = profile.displayName,
             email = profile.email,
-            memberSince = Instant.parse(profile.createdAt).toString().substringBefore('T')
+            memberSince = Instant.parse(profile.createdAt).toString().substringBefore('T'),
+            hasPassword = profile.hasPassword
         )
     }
 
     override suspend fun updateDisplayName(displayName: String): Result<Unit> =
         request { remoteDataSource.updateDisplayName(displayName) }
+
+    override suspend fun requestPasswordCode(): Result<Unit> =
+        request { remoteDataSource.requestPasswordCode() }
+
+    override suspend fun changePassword(
+        password: String,
+        currentPassword: String?,
+        code: String?
+    ): Result<Unit> = request { remoteDataSource.changePassword(password, currentPassword, code) }
 
     override suspend fun requestAccountDeletionCode(): Result<Unit> =
         request { remoteDataSource.requestAccountDeletionCode() }

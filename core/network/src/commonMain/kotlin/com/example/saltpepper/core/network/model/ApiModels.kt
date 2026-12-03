@@ -8,7 +8,8 @@ data class UserApiModel(
 data class ProfileApiModel(
     val displayName: String?,
     val email: String,
-    val createdAt: String
+    val createdAt: String,
+    val hasPassword: Boolean = false
 )
 
 data class RecipeApiModel(

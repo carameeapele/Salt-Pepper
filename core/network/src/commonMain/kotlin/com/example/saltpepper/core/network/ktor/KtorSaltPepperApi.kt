@@ -13,6 +13,7 @@ import io.ktor.client.request.HttpRequestBuilder
 import io.ktor.client.request.get
 import io.ktor.client.request.patch
 import io.ktor.client.request.post
+import io.ktor.client.request.put
 import io.ktor.client.request.setBody
 import io.ktor.client.statement.HttpResponse
 import io.ktor.client.statement.bodyAsText
@@ -28,6 +29,7 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.put
@@ -98,7 +100,8 @@ class KtorSaltPepperApi(
             email = requireNotNull(profile.stringValue("email")) { "The backend returned no user email" },
             createdAt = requireNotNull(profile.stringValue("created_at")) {
                 "The backend returned no membership date"
-            }
+            },
+            hasPassword = (profile["has_password"] as? JsonPrimitive)?.booleanOrNull ?: false
         )
     }
 
@@ -107,6 +110,30 @@ class KtorSaltPepperApi(
             authorize()
             jsonBody(buildJsonObject { put("display_name", displayName) })
         })
+        Unit
+    }
+
+    override suspend fun requestPasswordCode(): Unit = authenticated {
+        authenticatedPost("me/password/code")
+    }
+
+    override suspend fun changePassword(
+        password: String,
+        currentPassword: String?,
+        code: String?
+    ): Unit = authenticated {
+        withContext(NonCancellable) {
+            val response = readJsonResponse(httpClient.put("$apiUrl/me/password") {
+                authorize()
+                session.refreshToken()?.let { headers.append(HttpHeaders.Cookie, "sp_refresh=$it") }
+                jsonBody(buildJsonObject {
+                    put("password", password)
+                    currentPassword?.let { put("current_password", it) }
+                    code?.let { put("code", it) }
+                })
+            })
+            session.accept(readCredentials(response))
+        }
         Unit
     }
 

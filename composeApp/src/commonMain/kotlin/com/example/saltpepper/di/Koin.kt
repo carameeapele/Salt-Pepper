@@ -9,6 +9,7 @@ import com.example.saltpepper.core.ui.theme.createThemePreferenceStore
 import com.example.saltpepper.data.authentication.di.authenticationDataModule
 import com.example.saltpepper.data.profile.di.profileDataModule
 import com.example.saltpepper.data.recipe.di.recipeDataModule
+import com.example.saltpepper.profile.viewmodel.ChangePasswordViewModel
 import com.example.saltpepper.profile.viewmodel.FavoritesViewModel
 import com.example.saltpepper.profile.viewmodel.HouseholdSetupAfterRegistrationViewModel
 import com.example.saltpepper.profile.viewmodel.ProfileViewModel
@@ -24,6 +25,7 @@ val appModule = module {
     viewModelOf(::HomeViewModel)
     viewModelOf(::ProfileViewModel)
     viewModelOf(::SettingsViewModel)
+    viewModelOf(::ChangePasswordViewModel)
     viewModelOf(::FavoritesViewModel)
     viewModelOf(::HouseholdSetupAfterRegistrationViewModel)
 }

@@ -21,6 +21,7 @@ import com.example.saltpepper.recipes.navigation.recipesNavigation
 import kotlinx.serialization.Serializable
 import org.jetbrains.compose.resources.StringResource
 import saltpepper.core.ui.generated.resources.Res
+import saltpepper.core.ui.generated.resources.change_password_title
 import saltpepper.core.ui.generated.resources.profile_favorites_card_title
 import saltpepper.core.ui.generated.resources.settings_title
 
@@ -76,6 +77,8 @@ fun MainNavigation(
             onHouseholdEdit = onHouseholdEdit,
             onNavigateToBrowseRecipes = { navController.navigateToSection(MainNavigationDestinations.HOME) },
             onNavigateToSettings = { navController.navigate(ProfileDestinations.Settings) { launchSingleTop = true } },
+            onNavigateToChangePassword = { navController.navigate(ProfileDestinations.ChangePassword) { launchSingleTop = true } },
+            onPasswordChanged = { navController.popBackStack(ProfileDestinations.Settings, inclusive = false) },
             onNavigateToFavoriteRecipes = { navController.navigate(ProfileDestinations.Favorites) { launchSingleTop = true } }
         )
     }
@@ -89,6 +92,7 @@ internal fun NavDestination.mainSection(): MainNavigationDestinations? =
             destination.hasRoute<MenuDestinations.Menu>() -> MainNavigationDestinations.MENU
             destination.hasRoute<ProfileDestinations.Profile>() -> MainNavigationDestinations.PROFILE
             destination.hasRoute<ProfileDestinations.Settings>() -> MainNavigationDestinations.PROFILE
+            destination.hasRoute<ProfileDestinations.ChangePassword>() -> MainNavigationDestinations.PROFILE
             destination.hasRoute<ProfileDestinations.Favorites>() -> MainNavigationDestinations.PROFILE
             else -> null
         }
@@ -96,6 +100,7 @@ internal fun NavDestination.mainSection(): MainNavigationDestinations? =
 
 internal fun NavDestination.nestedScreenTitle(): StringResource? = when {
     hasRoute<ProfileDestinations.Settings>() -> Res.string.settings_title
+    hasRoute<ProfileDestinations.ChangePassword>() -> Res.string.change_password_title
     hasRoute<ProfileDestinations.Favorites>() -> Res.string.profile_favorites_card_title
     else -> null
 }
