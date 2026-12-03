@@ -4,6 +4,8 @@ import com.example.saltpepper.HomeViewModel
 import com.example.saltpepper.authentication.di.authModule
 import com.example.saltpepper.core.network.di.networkModule
 import com.example.saltpepper.core.session.di.sessionModule
+import com.example.saltpepper.core.ui.theme.ThemeSettings
+import com.example.saltpepper.core.ui.theme.createThemePreferenceStore
 import com.example.saltpepper.data.authentication.di.authenticationDataModule
 import com.example.saltpepper.data.profile.di.profileDataModule
 import com.example.saltpepper.data.recipe.di.recipeDataModule
@@ -18,6 +20,7 @@ import org.koin.dsl.KoinAppDeclaration
 import org.koin.dsl.module
 
 val appModule = module {
+    single { ThemeSettings(createThemePreferenceStore()) }
     viewModelOf(::HomeViewModel)
     viewModelOf(::ProfileViewModel)
     viewModelOf(::SettingsViewModel)

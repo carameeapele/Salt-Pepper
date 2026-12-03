@@ -147,4 +147,8 @@
     <string name="month_november">November</string>
     <string name="month_december">December</string>
     <string name="settings_title">Settings</string>
+    <string name="theme_mode">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
 </resources>
