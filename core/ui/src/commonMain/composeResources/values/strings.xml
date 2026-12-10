@@ -146,5 +146,26 @@
     <string name="month_october">October</string>
     <string name="month_november">November</string>
     <string name="month_december">December</string>
+
+    // Account settings
+    <string name="login_settings_seciton_title">Login and security settings</string>
+    <string name="change_password_button">Change password</string>
+    <string name="change_password_title">Change password</string>
+    <string name="password_method_current">Current password</string>
+    <string name="password_method_code">Email code</string>
+    <string name="password_code_label">Code</string>
+    <string name="password_change_settings_send_code">Receive a code by email instead</string>
+    <string name="password_code_sent">A code was sent to your email.</string>
+    <string name="new_password_label">New password</string>
+    <string name="confirm_new_password_label">Confirm new password</string>
+    <string name="password_save">Save</string>
+    <string name="password_cancel">Cancel</string>
+    <string name="password_changed_message">Password updated. Other devices were signed out.</string>
+    <string name="password_done">OK</string>
+    <string name="login_security_title">Login and security</string>
     <string name="settings_title">Settings</string>
+    <string name="theme_mode">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
 </resources>

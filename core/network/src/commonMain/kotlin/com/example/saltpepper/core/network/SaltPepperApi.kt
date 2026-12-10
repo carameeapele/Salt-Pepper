@@ -13,6 +13,8 @@ interface SaltPepperApi {
     suspend fun logout()
     suspend fun getProfile(): ProfileApiModel
     suspend fun updateDisplayName(displayName: String)
+    suspend fun requestPasswordCode()
+    suspend fun changePassword(password: String, currentPassword: String?, code: String?)
     suspend fun requestAccountDeletionCode()
     suspend fun deleteAccount(code: String, deleteCreatedRecipes: Boolean)
     suspend fun getMyRecipes(): List<RecipeApiModel>

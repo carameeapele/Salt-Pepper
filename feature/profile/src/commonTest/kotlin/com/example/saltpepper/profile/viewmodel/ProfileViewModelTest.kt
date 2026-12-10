@@ -33,6 +33,12 @@ class ProfileViewModelTest {
         override suspend fun getMyRecipes() =
             Result.success(listOf(Recipe("recipe-1", "Soup", 20)))
         override suspend fun updateDisplayName(displayName: String): Result<Unit> = error("Unexpected call")
+        override suspend fun requestPasswordCode(): Result<Unit> = error("Unexpected call")
+        override suspend fun changePassword(
+            password: String,
+            currentPassword: String?,
+            code: String?
+        ): Result<Unit> = error("Unexpected call")
         override suspend fun requestAccountDeletionCode(): Result<Unit> = error("Unexpected call")
         override suspend fun deleteAccount(code: String, deleteCreatedRecipes: Boolean): Result<Unit> =
             error("Unexpected call")
