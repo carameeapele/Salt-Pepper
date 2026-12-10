@@ -123,8 +123,7 @@ internal fun NavHostController.navigateToSection(section: MainNavigationDestinat
         MainNavigationDestinations.PROFILE -> ProfileDestinations.Profile
     }
     navigate(route) {
-        popUpTo(graph.findStartDestination().id) { saveState = true }
+        popUpTo(graph.findStartDestination().id)
         launchSingleTop = true
-        restoreState = true
     }
 }
