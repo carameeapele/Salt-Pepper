@@ -14,6 +14,16 @@ This is a Kotlin Multiplatform project targeting Android, iOS.
 * [/iosApp](./iosApp/iosApp) contains iOS applications. Even if you’re sharing your UI with Compose Multiplatform,
   you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
 
+### Shared Drawable Icons
+
+`SaltPepperIcons` in `core/ui` centralizes shared drawable resources. Add assets to
+`core/ui/src/commonMain/composeResources/drawable` and expose them as
+`DrawableResource` properties in the catalog. Unlike Android's `@DrawableRes Int`,
+this type works in shared Android and iOS code without an annotation.
+
+Use `painterResource(SaltPepperIcons.Home)` with the `painter` overload of Compose
+`Icon` or `Image`. Existing Material icons use `ImageVector` and remain separate.
+
 ### Test Accounts
 ilincatestsp@yopmail.com / Parola1234
 ceyaqueuvaddo-9785@yopmail.com / Parola1234
@@ -96,11 +106,21 @@ depend on repository contracts, never on Ktor, transport DTOs, or token storage.
 ### Profile Setup Preview
 
 After registration, a skippable three-step flow collects household size, dietary
-and health preferences, allergies, and preferred cuisines. It can be reopened
-from Profile. Choices are held only in memory for the current signed-in session
+and health preferences, allergies, and preferred cuisines. From Profile, Edit
+household instead opens a single vertically scrollable editor with household
+members, a Monday-to-Sunday breakfast/lunch/dinner selection table (scrollable
+horizontally on narrow screens), weekday cooking time, diets, allergies and goals,
+kitchen equipment, and a weekly grocery budget. Time options are 15, 30, 45, 60
+minutes or unlimited; budgets are 40, 60, 80, 100 EUR, no budget, or a custom whole
+amount from 10 to 1,000 EUR. Changes apply immediately within the session; Done
+returns to Profile. The registration flow remains a carousel.
+The editor is a Profile navigation destination, using the shared navigation top
+bar for its title and back action while keeping the Profile tab selected.
+
+Choices are held only in memory for the current signed-in session
 and reset on logout, account deletion, or a new sign-in. They are not yet sent
 to the household API or used to filter recipes. Backend saving is intentionally
-deferred until the accepted preference IDs are available.
+deferred; neither screen saves preferences to the backend yet.
 
 ### Profile Recipes
 

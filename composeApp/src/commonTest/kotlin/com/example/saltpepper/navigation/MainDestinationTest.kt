@@ -18,7 +18,8 @@ class MainDestinationTest {
             HomeDestinations.Home,
             RecipesDestinations.Recipes,
             MenuDestinations.Menu,
-            ProfileDestinations.Profile
+            ProfileDestinations.Profile,
+            ProfileDestinations.HouseholdEdit
         )
 
         routes.forEach { route ->

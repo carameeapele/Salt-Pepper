@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.outlined.Email
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -24,6 +23,7 @@ import com.example.saltpepper.authentication.viewmodel.LoginScreenViewModel
 import com.example.saltpepper.core.ui.component.button.ButtonVariant
 import com.example.saltpepper.core.ui.component.button.CustomTextButton
 import com.example.saltpepper.core.ui.component.textfield.CustomOutlinedTextField
+import com.example.saltpepper.core.ui.icon.SaltPepperIcons
 import com.example.saltpepper.core.ui.theme.SaltPepperTheme
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
@@ -87,7 +87,7 @@ fun LoginScreenContent(
                 buttonVariant = ButtonVariant.MEDIUM,
                 onClick = onNavigateBack,
                 text = stringResource(Res.string.back),
-                leftIcon = Icons.AutoMirrored.Filled.ArrowBack
+                leftIcon = SaltPepperIcons.ArrowLeft
             )
 
             Spacer(modifier = Modifier.height(46.dp))

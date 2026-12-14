@@ -1,11 +1,28 @@
 package com.example.saltpepper.profile.viewmodel
 
 import androidx.lifecycle.ViewModel
+import com.example.saltpepper.profile.model.MealSlot
+import com.example.saltpepper.profile.model.WeekdayCookingTime
+import com.example.saltpepper.profile.model.WeeklyBudget
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import org.jetbrains.compose.resources.StringResource
 import saltpepper.core.ui.generated.resources.Res
+import saltpepper.core.ui.generated.resources.household_air_fryer
+import saltpepper.core.ui.generated.resources.household_blender
+import saltpepper.core.ui.generated.resources.household_food_processor
+import saltpepper.core.ui.generated.resources.household_goal_balance
+import saltpepper.core.ui.generated.resources.household_goal_batch
+import saltpepper.core.ui.generated.resources.household_goal_discovery
+import saltpepper.core.ui.generated.resources.household_goal_less_meat
+import saltpepper.core.ui.generated.resources.household_goal_less_waste
+import saltpepper.core.ui.generated.resources.household_goal_quick
+import saltpepper.core.ui.generated.resources.household_goal_savings
+import saltpepper.core.ui.generated.resources.household_microwave
+import saltpepper.core.ui.generated.resources.household_no_pork
+import saltpepper.core.ui.generated.resources.household_oven
+import saltpepper.core.ui.generated.resources.household_pressure_cooker
 import saltpepper.core.ui.generated.resources.setup_anti_inflammatory
 import saltpepper.core.ui.generated.resources.setup_celery
 import saltpepper.core.ui.generated.resources.setup_chinese
@@ -14,7 +31,6 @@ import saltpepper.core.ui.generated.resources.setup_egg
 import saltpepper.core.ui.generated.resources.setup_fish
 import saltpepper.core.ui.generated.resources.setup_french
 import saltpepper.core.ui.generated.resources.setup_gluten
-import saltpepper.core.ui.generated.resources.setup_halal
 import saltpepper.core.ui.generated.resources.setup_high_protein
 import saltpepper.core.ui.generated.resources.setup_indian
 import saltpepper.core.ui.generated.resources.setup_iron
@@ -44,13 +60,13 @@ import saltpepper.core.ui.generated.resources.setup_vegetarian
 import saltpepper.core.ui.generated.resources.setup_vietnamese
 import saltpepper.core.ui.generated.resources.setup_vitamins
 
-// TO DO : replace with backend provided values
-enum class SetupGroup { DIET, HEALTH, ALLERGY, CUISINE }
+// TODO : replace with backend provided values
+enum class SetupGroup { DIET, HEALTH, ALLERGY, CUISINE, EQUIPMENT, GOAL }
 enum class SetupOption(val group: SetupGroup, val label: StringResource) {
     VEGAN(SetupGroup.DIET, Res.string.setup_vegan),
     VEGETARIAN(SetupGroup.DIET, Res.string.setup_vegetarian),
     PESCATARIAN(SetupGroup.DIET, Res.string.setup_pescatarian),
-    HALAL(SetupGroup.DIET, Res.string.setup_halal),
+    NO_PORK(SetupGroup.DIET, Res.string.household_no_pork),
     NO_ALCOHOL(SetupGroup.DIET, Res.string.setup_no_alcohol),
     LOW_SUGAR(SetupGroup.HEALTH, Res.string.setup_low_sugar),
     ANTI_INFLAMMATORY(SetupGroup.HEALTH, Res.string.setup_anti_inflammatory),
@@ -83,15 +99,39 @@ enum class SetupOption(val group: SetupGroup, val label: StringResource) {
     INDIAN(SetupGroup.CUISINE, Res.string.setup_indian),
     THAI(SetupGroup.CUISINE, Res.string.setup_thai),
     MEXICAN(SetupGroup.CUISINE, Res.string.setup_mexican),
-    MIDDLE_EASTERN(SetupGroup.CUISINE, Res.string.setup_middle_eastern)
+    MIDDLE_EASTERN(SetupGroup.CUISINE, Res.string.setup_middle_eastern),
+    OVEN(SetupGroup.EQUIPMENT, Res.string.household_oven),
+    MICROWAVE(SetupGroup.EQUIPMENT, Res.string.household_microwave),
+    BLENDER(SetupGroup.EQUIPMENT, Res.string.household_blender),
+    FOOD_PROCESSOR(SetupGroup.EQUIPMENT, Res.string.household_food_processor),
+    AIR_FRYER(SetupGroup.EQUIPMENT, Res.string.household_air_fryer),
+    PRESSURE_COOKER(SetupGroup.EQUIPMENT, Res.string.household_pressure_cooker),
+    BALANCED_DIET(SetupGroup.GOAL, Res.string.household_goal_balance),
+    SAVINGS(SetupGroup.GOAL, Res.string.household_goal_savings),
+    QUICK_MEALS(SetupGroup.GOAL, Res.string.household_goal_quick),
+    LESS_MEAT(SetupGroup.GOAL, Res.string.household_goal_less_meat),
+    BATCH_COOKING(SetupGroup.GOAL, Res.string.household_goal_batch),
+    DISCOVERY(SetupGroup.GOAL, Res.string.household_goal_discovery),
+    LESS_WASTE(SetupGroup.GOAL, Res.string.household_goal_less_waste)
 }
 
 data class HouseholdSetupAfterRegistrationUiState(
     val step: Int = 0,
     val adults: Int = 1,
     val children: Int = 0,
-    val selections: Set<SetupOption> = emptySet()
-)
+    val selections: Set<SetupOption> = emptySet(),
+    val mealSlots: Set<MealSlot> = emptySet(),
+    val weekdayCookingTime: WeekdayCookingTime = WeekdayCookingTime.NO_LIMIT,
+    val weeklyBudget: WeeklyBudget = WeeklyBudget.NO_BUDGET,
+    val customBudgetAmount: String = ""
+) {
+    val weeklyBudgetEuros: Int?
+        get() = if (weeklyBudget == WeeklyBudget.OTHER) customBudgetAmount.toIntOrNull()
+        else weeklyBudget.euros
+
+    val isBudgetValid: Boolean
+        get() = weeklyBudget != WeeklyBudget.OTHER || weeklyBudgetEuros in 10..1000
+}
 
 class HouseholdSetupAfterRegistrationViewModel : ViewModel() {
     private val _uiState = MutableStateFlow(HouseholdSetupAfterRegistrationUiState())
@@ -125,6 +165,24 @@ class HouseholdSetupAfterRegistrationViewModel : ViewModel() {
         _uiState.update {
             it.copy(selections = if (option in it.selections) it.selections - option else it.selections + option)
         }
+    }
+
+    fun toggleMealSlot(slot: MealSlot) {
+        _uiState.update {
+            it.copy(mealSlots = if (slot in it.mealSlots) it.mealSlots - slot else it.mealSlots + slot)
+        }
+    }
+
+    fun selectCookingTime(time: WeekdayCookingTime) {
+        _uiState.update { it.copy(weekdayCookingTime = time) }
+    }
+
+    fun selectBudget(budget: WeeklyBudget) {
+        _uiState.update { it.copy(weeklyBudget = budget) }
+    }
+
+    fun changeCustomBudget(amount: String) {
+        _uiState.update { it.copy(customBudgetAmount = amount) }
     }
 
     private fun adjustCount(value: Int, increase: Boolean, minimum: Int): Int =

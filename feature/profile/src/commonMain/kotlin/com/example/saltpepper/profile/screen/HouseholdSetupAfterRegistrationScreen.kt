@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import com.example.saltpepper.core.ui.component.button.ButtonVariant
 import com.example.saltpepper.core.ui.component.button.CustomTextButton
 import com.example.saltpepper.core.ui.component.button.PrimaryButton
+import com.example.saltpepper.core.ui.icon.SaltPepperIcons
 import com.example.saltpepper.core.ui.theme.SaltPepperTheme
 import com.example.saltpepper.profile.components.HouseholdMemberCounter
 import com.example.saltpepper.profile.components.MultipleSelectionGroup
@@ -88,6 +89,7 @@ private fun HouseholdSetupAfterRegistrationContent(
             CustomTextButton(
                 buttonVariant = ButtonVariant.MEDIUM,
                 text = stringResource(Res.string.back),
+                leftIcon = SaltPepperIcons.ArrowLeft,
                 onClick = if (state.step == 0) onExit else onBack
             )
             CustomTextButton(

@@ -15,8 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -41,6 +39,7 @@ import com.example.saltpepper.authentication.component.AuthHeadline
 import com.example.saltpepper.authentication.viewmodel.VerifyEmailCodeViewModel
 import com.example.saltpepper.core.ui.component.button.ButtonVariant
 import com.example.saltpepper.core.ui.component.button.CustomTextButton
+import com.example.saltpepper.core.ui.icon.SaltPepperIcons
 import com.example.saltpepper.core.ui.theme.SaltPepperTheme
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
@@ -87,6 +86,7 @@ fun VerifyEmailCodeScreen(
 
 @Composable
 fun VerifyEmailCodeContent(
+    modifier: Modifier = Modifier,
     email: String,
     code: String,
     isLoading: Boolean,
@@ -96,8 +96,7 @@ fun VerifyEmailCodeContent(
     onCodeChange: (String) -> Unit,
     onVerify: () -> Unit,
     onResendCode: () -> Unit,
-    onBack: () -> Unit,
-    modifier: Modifier = Modifier
+    onBack: () -> Unit
 ) {
     val focusRequester = FocusRequester()
     val keyboardController = LocalSoftwareKeyboardController.current
@@ -115,7 +114,7 @@ fun VerifyEmailCodeContent(
             buttonVariant = ButtonVariant.MEDIUM,
             onClick = onBack,
             text = stringResource(Res.string.back),
-            leftIcon = Icons.AutoMirrored.Filled.ArrowBack
+            leftIcon = SaltPepperIcons.ArrowLeft
         )
 
         Spacer(Modifier.height(46.dp))

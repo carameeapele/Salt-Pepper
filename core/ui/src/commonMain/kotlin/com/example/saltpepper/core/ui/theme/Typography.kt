@@ -76,11 +76,11 @@ fun SaltPepperTypography() = Typography().run {
             fontSize = 24.sp
         ),
         titleLarge = titleLarge.copy(
-            fontFamily = geistFont,
+            fontFamily = unboundedFont,
             fontSize = 22.sp
         ),
         titleLargeEmphasized = titleLargeEmphasized.copy(
-            fontFamily = geistFont,
+            fontFamily = unboundedFont,
             fontWeight = FontWeight.Bold,
             fontSize = 22.sp
         ),

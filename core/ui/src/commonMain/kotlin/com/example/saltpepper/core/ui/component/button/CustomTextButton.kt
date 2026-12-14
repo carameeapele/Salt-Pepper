@@ -8,11 +8,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -24,12 +21,14 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.saltpepper.core.ui.icon.SaltPepperIcons
 import com.example.saltpepper.core.ui.theme.SaltPepperTheme
+import org.jetbrains.compose.resources.DrawableResource
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import saltpepper.core.ui.generated.resources.Res
 import saltpepper.core.ui.generated.resources.back
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun CustomTextButton(
     modifier: Modifier = Modifier,
@@ -37,7 +36,7 @@ fun CustomTextButton(
     onClick: () -> Unit,
     text: String,
     color: Color = MaterialTheme.colorScheme.primary,
-    leftIcon: ImageVector? = null,
+    leftIcon: DrawableResource? = null,
     rightIcon: ImageVector? = null,
     enabled: Boolean = true
 ) {
@@ -58,7 +57,7 @@ fun CustomTextButton(
         ) {
             if (leftIcon != null) {
                 Icon(
-                    imageVector = leftIcon,
+                    painter = painterResource(leftIcon),
                     contentDescription = null,
                     modifier = Modifier.size(buttonVariant.iconSize)
                 )
@@ -89,7 +88,7 @@ fun CustomTextButtonGiantPreview() {
             buttonVariant = ButtonVariant.GIANT,
             onClick = { },
             text = stringResource(Res.string.back),
-            leftIcon = Icons.AutoMirrored.Filled.ArrowBack,
+            leftIcon = SaltPepperIcons.ArrowLeft,
         )
     }
 }
@@ -102,7 +101,7 @@ fun CustomTextButtonMediumPreview() {
             buttonVariant = ButtonVariant.MEDIUM,
             onClick = { },
             text = stringResource(Res.string.back),
-            leftIcon = Icons.AutoMirrored.Filled.ArrowBack,
+            leftIcon = SaltPepperIcons.ArrowLeft,
         )
     }
 }

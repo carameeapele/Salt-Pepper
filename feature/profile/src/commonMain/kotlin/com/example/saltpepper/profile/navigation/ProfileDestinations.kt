@@ -14,4 +14,7 @@ sealed class ProfileDestinations {
 
     @Serializable
     data object Favorites : ProfileDestinations()
+
+    @Serializable
+    data object HouseholdEdit : ProfileDestinations()
 }
