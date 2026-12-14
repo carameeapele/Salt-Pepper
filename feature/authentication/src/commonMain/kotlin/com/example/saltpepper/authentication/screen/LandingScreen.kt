@@ -16,13 +16,13 @@ import androidx.compose.ui.unit.dp
 import com.example.saltpepper.core.ui.component.button.ButtonVariant
 import com.example.saltpepper.core.ui.component.button.CustomOutlinedButton
 import com.example.saltpepper.core.ui.component.button.PrimaryButton
+import com.example.saltpepper.core.ui.icon.SaltPepperIcons
 import com.example.saltpepper.core.ui.theme.SaltPepperTheme
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import saltpepper.core.ui.generated.resources.Res
 import saltpepper.core.ui.generated.resources.app_name
 import saltpepper.core.ui.generated.resources.login_button_text
-import saltpepper.core.ui.generated.resources.logomark
 import saltpepper.core.ui.generated.resources.register_redirection_button_text
 
 @Composable
@@ -51,7 +51,7 @@ fun LandingScreenContent(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Image(
-                painter = painterResource(Res.drawable.logomark),
+                painter = painterResource(SaltPepperIcons.Logomark),
                 contentDescription = stringResource(Res.string.app_name),
                 modifier = Modifier.size(200.dp)
             )
