@@ -1,8 +1,8 @@
 package com.example.saltpepper.profile.viewmodel
 
-import com.example.saltpepper.profile.model.MealDay
-import com.example.saltpepper.profile.model.MealSlot
-import com.example.saltpepper.profile.model.MealType
+import com.example.saltpepper.core.common.model.MealSlot
+import com.example.saltpepper.core.common.model.MealType
+import com.example.saltpepper.core.common.model.WeekDay
 import com.example.saltpepper.profile.model.WeekdayCookingTime
 import com.example.saltpepper.profile.model.WeeklyBudget
 import kotlin.test.Test
@@ -62,7 +62,7 @@ class HouseholdSetupAfterRegistrationViewModelTest {
         viewModel.toggle(SetupOption.OVEN)
         viewModel.toggle(SetupOption.NO_PORK)
         viewModel.toggle(SetupOption.LESS_WASTE)
-        viewModel.toggleMealSlot(MealSlot(MealDay.SUNDAY, MealType.DINNER))
+        viewModel.toggleMealSlot(MealSlot(WeekDay.SUNDAY, MealType.DINNER))
         viewModel.selectCookingTime(WeekdayCookingTime.THIRTY)
         viewModel.selectBudget(WeeklyBudget.OTHER)
         viewModel.changeCustomBudget("75")
@@ -73,7 +73,7 @@ class HouseholdSetupAfterRegistrationViewModelTest {
     @Test
     fun allTwentyOneMealSlotsCanBeSelectedAndUnselectedIndependently() {
         val viewModel = HouseholdSetupAfterRegistrationViewModel()
-        val slots = MealDay.entries.flatMap { day -> MealType.entries.map { MealSlot(day, it) } }
+        val slots = WeekDay.entries.flatMap { day -> MealType.entries.map { MealSlot(day, it) } }
         slots.forEach(viewModel::toggleMealSlot)
         assertEquals(21, viewModel.uiState.value.mealSlots.size)
         viewModel.toggleMealSlot(slots.first())
@@ -85,7 +85,7 @@ class HouseholdSetupAfterRegistrationViewModelTest {
     @Test
     fun profilePreferencesSurviveReopeningAndCarouselNavigation() {
         val viewModel = HouseholdSetupAfterRegistrationViewModel()
-        val slot = MealSlot(MealDay.MONDAY, MealType.LUNCH)
+        val slot = MealSlot(WeekDay.MONDAY, MealType.LUNCH)
         viewModel.toggleMealSlot(slot)
         viewModel.selectCookingTime(WeekdayCookingTime.FORTY_FIVE)
         viewModel.selectBudget(WeeklyBudget.OTHER)

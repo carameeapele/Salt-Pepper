@@ -52,8 +52,22 @@
     <string name="plan_meals_action">Planifier vos repas</string>
     <string name="recipes_screen_title">Recettes</string>
     <string name="recipes_empty_message">Vos recettes apparaîtront ici.</string>
+
+    <!--    Menu Screen-->
     <string name="menu_screen_title">Menu</string>
     <string name="menu_empty_message">Vos menus apparaîtront ici.</string>
+    <string name="menu_week_range">Semaine du %1$s au %2$s</string>
+    <string name="month_day">%2$d %1$s</string>
+    <string name="plan_my_menu">Planifier mon menu</string>
+    <string name="plan_menu_again">Planifier à nouveau</string>
+    <string name="edit">Modifier</string>
+    <string name="household_settings">Paramètres du foyer</string>
+    <string name="keep">Garder</string>
+    <string name="kept">Gardé</string>
+    <string name="replace">Remplacer</string>
+    <string name="replace_later">Le remplacement d’un plat sera bientôt disponible.</string>
+    <string name="menu_empty_meal">Aucun plat prévu</string>
+    <string name="menu_slot_and_serving">%1$s · POUR %2$d</string>
 
     // Profile
     <string name="profile_screen_title">Profil</string>
@@ -67,7 +81,7 @@
     <string name="delete_account_code_sent">Saisissez le code à six chiffres reçu par e-mail pour supprimer définitivement votre compte.</string>
     <string name="delete_created_recipes_label">Supprimer aussi les recettes que j’ai créées</string>
     <string name="logout_error_message">Vous avez été déconnecté localement, mais le serveur n’a pas pu être averti.</string>
-    <string name="setup_settings">Modifier le foyer</string>
+    <string name="edit_household">Modifier le foyer</string>
     <string name="setup_skip">Plus tard</string>
     <string name="setup_next">Continuer</string>
     <string name="setup_finish">Terminer</string>

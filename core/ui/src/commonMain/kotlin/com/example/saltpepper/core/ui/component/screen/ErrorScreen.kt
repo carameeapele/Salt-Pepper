@@ -44,7 +44,6 @@ fun ErrorScreen(
         )
         Text(
             text = message,
-            color = MaterialTheme.colorScheme.error,
             textAlign = TextAlign.Center
         )
         PrimaryButton(

@@ -1,5 +1,6 @@
 package com.example.saltpepper.core.network
 
+import com.example.saltpepper.core.network.model.MenuApiModel
 import com.example.saltpepper.core.network.model.ProfileApiModel
 import com.example.saltpepper.core.network.model.RecipeApiModel
 import com.example.saltpepper.core.network.model.UserApiModel
@@ -19,4 +20,7 @@ interface SaltPepperApi {
     suspend fun deleteAccount(code: String, deleteCreatedRecipes: Boolean)
     suspend fun getMyRecipes(): List<RecipeApiModel>
     suspend fun getFavoriteRecipes(): List<RecipeApiModel>
+    suspend fun getMenu(week: String): MenuApiModel?
+    suspend fun generateMenu(week: String, refresh: Boolean = true): MenuApiModel
+    suspend fun setMenuItemLocked(week: String, slot: String, locked: Boolean): MenuApiModel
 }

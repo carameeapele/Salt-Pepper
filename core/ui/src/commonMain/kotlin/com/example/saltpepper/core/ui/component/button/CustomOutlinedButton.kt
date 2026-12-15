@@ -17,11 +17,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.saltpepper.core.ui.theme.SaltPepperTheme
+import org.jetbrains.compose.resources.DrawableResource
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import saltpepper.core.ui.generated.resources.Res
 import saltpepper.core.ui.generated.resources.login_button_text
@@ -33,8 +34,8 @@ fun CustomOutlinedButton(
     onClick: () -> Unit,
     text: String,
     borderColor: Color = MaterialTheme.colorScheme.primary,
-    leftIcon: ImageVector? = null,
-    rightIcon: ImageVector? = null,
+    leftIcon: DrawableResource? = null,
+    rightIcon: DrawableResource? = null,
     enabled: Boolean = true,
     isLoading: Boolean = false
 ) {
@@ -67,7 +68,7 @@ fun CustomOutlinedButton(
                     Icon(
                         modifier = Modifier.size(buttonVariant.iconSize),
                         tint = borderColor,
-                        imageVector = leftIcon,
+                        painter = painterResource(leftIcon),
                         contentDescription = null
                     )
                     Spacer(modifier = Modifier.width(8.dp))
@@ -83,7 +84,7 @@ fun CustomOutlinedButton(
                     Icon(
                         modifier = Modifier.size(buttonVariant.iconSize),
                         tint = borderColor,
-                        imageVector = rightIcon,
+                        painter = painterResource(rightIcon),
                         contentDescription = null
                     )
                 }

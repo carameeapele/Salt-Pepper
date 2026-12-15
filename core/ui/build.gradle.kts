@@ -20,6 +20,7 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
+            implementation(projects.core.common)
             // Compose
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)

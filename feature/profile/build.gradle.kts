@@ -21,6 +21,7 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
+            implementation(projects.core.common)
             implementation(project(":data:authentication"))
             implementation(projects.data.profile)
             implementation(projects.data.recipe)

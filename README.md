@@ -83,6 +83,7 @@ Feature ViewModel -> Repository -> RemoteDataSource -> AppApi -> KtorAppApi -> H
 - [`data/profile`](./data/profile) owns profile details, display-name changes,
   and account deletion.
 - [`data/recipe`](./data/recipe) owns personal recipes and favorites.
+- [`data/menu`](./data/menu) owns weekly menu loading, generation, and kept meals.
 - [`data/application`](./data/application) remains a scaffold for future app-wide
   settings; it does not own HTTP or authentication infrastructure.
 
@@ -93,7 +94,7 @@ coroutine cancellation. Local data sources should be added only when actual
 local persistence or caching is needed.
 
 The application composes `sessionModule`, `networkModule`,
-`authenticationDataModule`, `profileDataModule`, and `recipeDataModule`.
+`authenticationDataModule`, `profileDataModule`, `recipeDataModule`, and `menuDataModule`.
 All repositories share one API client and session manager. Session rejection or
 successful account deletion updates authentication state even when initiated
 outside the authentication repository. HTTP clients and authentication observer
@@ -113,7 +114,7 @@ horizontally on narrow screens), weekday cooking time, diets, allergies and goal
 kitchen equipment, and a weekly grocery budget. Time options are 15, 30, 45, 60
 minutes or unlimited; budgets are 40, 60, 80, 100 EUR, no budget, or a custom whole
 amount from 10 to 1,000 EUR. Changes apply immediately within the session; Done
-returns to Profile. The registration flow remains a carousel.
+returns to the previous screen. The registration flow remains a carousel.
 The editor is a Profile navigation destination, using the shared navigation top
 bar for its title and back action while keeping the Profile tab selected.
 
@@ -132,6 +133,33 @@ states with retry, and refresh when resumed. Favorites failures do not block
 Profile. Empty favorites show guidance and Browse recipes to Home; empty
 personal recipes show disabled import/write actions until those features are
 implemented.
+
+### Weekly Menu
+
+Menu and Profile share `WeekDay`, `MealType`, and `MealSlot` from
+`core/common/model`. These UI-independent models own backend slot values (such
+as `lun_midi`), parsing, and Monday-to-Sunday meal ordering. Localized label
+extensions live separately in `core/ui/util/MealLabels.kt`.
+The menu repository maps backend slot strings into `MenuItem.slot: MealSlot`
+for loading, generation, and keep updates. UI code uses `slot.day` and
+`slot.meal` directly; invalid backend slots surface as repository failures.
+
+Menu refreshes on resume using `GET /menu?week=YYYY-MM-DD`, with the current
+week's Monday in the device's time zone. The header displays Monday through
+Sunday using localized month names. `MenuScreenUiState` exposes explicit
+Loading, Empty, Success, and Error stages consumed by the screen.
+A missing menu or a menu with no dishes
+shows **Plan my menu**; **Plan again** is shown once dishes exist. Both call
+`POST /menu/generate` with the displayed week and `refresh=true`.
+
+Each populated meal has a **Keep** toggle backed by
+`PATCH /menu/items/{slot}` with `{"locked":true}` (or `false` to release it).
+The backend preserves locked meals when generating again. Failed changes keep
+the previous menu visible and display an error; actions are serialized so
+generation cannot race with a keep update. **Replace** is disabled pending its
+implementation. **Edit menu plan** opens the existing household editor and
+returns to Menu; household preferences are still session-only as described above.
+Replacement and shopping-list endpoints are not implemented yet.
 
 ### Account Deletion
 

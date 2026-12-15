@@ -51,8 +51,22 @@
     <string name="plan_meals_action">Plan your meals</string>
     <string name="recipes_screen_title">Recipes</string>
     <string name="recipes_empty_message">Your recipes will appear here.</string>
+
+    <!--    Menu Screen-->
     <string name="menu_screen_title">Menu</string>
     <string name="menu_empty_message">Your meal plans will appear here.</string>
+    <string name="menu_week_range">Week of %1$s to %2$s</string>
+    <string name="month_day">%1$s %2$d</string>
+    <string name="plan_my_menu">Plan my menu</string>
+    <string name="plan_menu_again">Plan again</string>
+    <string name="edit">Edit</string>
+    <string name="household_settings">Household settings</string>
+    <string name="keep">Keep</string>
+    <string name="kept">Locked</string>
+    <string name="replace">Replace</string>
+    <string name="replace_later">Replacing a dish is coming soon.</string>
+    <string name="menu_empty_meal">No dish planned</string>
+    <string name="menu_slot_and_serving">%1$s · FOR %2$d</string>
 
     // Profile
     <string name="profile_screen_title">Profile</string>
@@ -66,7 +80,7 @@
     <string name="delete_account_code_sent">Enter the six-digit code sent to your email to permanently delete your account.</string>
     <string name="delete_created_recipes_label">Also delete recipes I created</string>
     <string name="logout_error_message">You were signed out locally, but the server could not be notified.</string>
-    <string name="setup_settings">Edit household</string>
+    <string name="edit_household">Edit household</string>
     <string name="setup_skip">Skip for now</string>
     <string name="setup_next">Continue</string>
     <string name="setup_finish">Finish</string>

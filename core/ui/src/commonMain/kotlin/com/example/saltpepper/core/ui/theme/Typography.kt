@@ -120,7 +120,7 @@ fun SaltPepperTypography() = Typography().run {
             fontSize = 14.sp
         ),
         labelMedium = labelMedium.copy(
-            fontFamily = robotoFont,
+            fontFamily = geistFont,
             fontSize = 12.sp
         ),
         labelSmall = labelSmall.copy(

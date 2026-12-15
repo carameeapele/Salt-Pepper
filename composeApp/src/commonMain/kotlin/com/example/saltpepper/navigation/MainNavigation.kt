@@ -23,9 +23,9 @@ import kotlinx.serialization.Serializable
 import org.jetbrains.compose.resources.StringResource
 import saltpepper.core.ui.generated.resources.Res
 import saltpepper.core.ui.generated.resources.change_password_title
+import saltpepper.core.ui.generated.resources.edit_household
 import saltpepper.core.ui.generated.resources.profile_favorites_card_title
 import saltpepper.core.ui.generated.resources.settings_title
-import saltpepper.core.ui.generated.resources.setup_settings
 
 @Serializable
 object MainDestination
@@ -72,7 +72,9 @@ fun MainNavigation(
             onPlanMeals = { navController.navigateToSection(MainNavigationDestinations.MENU) }
         )
         recipesNavigation()
-        menuNavigation()
+        menuNavigation(onEditMenuPlan = {
+            navController.navigate(ProfileDestinations.HouseholdEdit) { launchSingleTop = true }
+        })
         profileNavigation(
             onLogout = onLogout,
             onAccountDeleted = onAccountDeleted,
@@ -109,7 +111,7 @@ internal fun NavDestination.nestedScreenTitle(): StringResource? = when {
     hasRoute<ProfileDestinations.Settings>() -> Res.string.settings_title
     hasRoute<ProfileDestinations.ChangePassword>() -> Res.string.change_password_title
     hasRoute<ProfileDestinations.Favorites>() -> Res.string.profile_favorites_card_title
-    hasRoute<ProfileDestinations.HouseholdEdit>() -> Res.string.setup_settings
+    hasRoute<ProfileDestinations.HouseholdEdit>() -> Res.string.edit_household
     else -> null
 }
 

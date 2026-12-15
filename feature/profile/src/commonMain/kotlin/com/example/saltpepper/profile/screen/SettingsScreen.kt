@@ -13,8 +13,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -33,6 +31,7 @@ import com.example.saltpepper.core.ui.component.button.CustomOutlinedButton
 import com.example.saltpepper.core.ui.component.button.PrimaryButton
 import com.example.saltpepper.core.ui.component.navigationmenu.MenuItem
 import com.example.saltpepper.core.ui.component.navigationmenu.NavigationMenu
+import com.example.saltpepper.core.ui.icon.SaltPepperIcons
 import com.example.saltpepper.core.ui.model.ThemeMode
 import com.example.saltpepper.core.ui.theme.SaltPepperTheme
 import com.example.saltpepper.core.ui.theme.ThemeSettings
@@ -173,7 +172,7 @@ private fun SettingsScreenContent(
             buttonVariant = ButtonVariant.MEDIUM,
             text = stringResource(Res.string.logout_button_text),
             borderColor = MaterialTheme.colorScheme.error,
-            rightIcon = Icons.AutoMirrored.Filled.Logout,
+            rightIcon = SaltPepperIcons.Logout,
             onClick = onLogout,
             enabled = !isLoading
         )

@@ -45,7 +45,7 @@ enum class ButtonVariant(
         height = 32.dp,
         textOnlyHeight = 18.dp,
         textSize = 14.sp,
-        iconSize = 18.dp,
+        iconSize = 16.dp,
         horizontalPadding = 8.dp,
         verticalPadding = 6.dp,
         cornerRadius = 8.dp
