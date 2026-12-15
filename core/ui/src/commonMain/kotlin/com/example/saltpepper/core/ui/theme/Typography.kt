@@ -6,7 +6,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
-import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.Font
 import saltpepper.core.ui.generated.resources.Geist_VariableFont_wght
 import saltpepper.core.ui.generated.resources.Res
@@ -28,7 +27,6 @@ private fun geistFont() = FontFamily(
     Font(Res.font.Geist_VariableFont_wght)
 )
 
-@OptIn(ExperimentalResourceApi::class)
 @Composable
 private fun robotoMonoFont() = FontFamily(
     Font(Res.font.RobotoMono_Light  , weight = FontWeight.Light),
@@ -85,12 +83,12 @@ fun SaltPepperTypography() = Typography().run {
             fontSize = 22.sp
         ),
         titleMedium = titleMedium.copy(
-            fontFamily = geistFont,
-            fontSize = 16.sp
+            fontFamily = unboundedFont,
+            fontSize = 18.sp
         ),
         titleMediumEmphasized = titleMedium.copy(
-            fontFamily = geistFont,
-            fontSize = 16.sp,
+            fontFamily = unboundedFont,
+            fontSize = 18.sp,
             fontWeight = FontWeight.Bold
         ),
         titleSmall = titleSmall.copy(

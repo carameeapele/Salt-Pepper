@@ -149,7 +149,8 @@ week's Monday in the device's time zone. The header displays Monday through
 Sunday using localized month names. `MenuScreenUiState` exposes explicit
 Loading, Empty, Success, and Error stages consumed by the screen.
 A missing menu or a menu with no dishes
-shows **Plan my menu**; **Plan again** is shown once dishes exist. Both call
+shows **Plan my menu**; **Plan again** is available in the header's More dropdown
+once dishes exist. Both call
 `POST /menu/generate` with the displayed week and `refresh=true`.
 
 Each populated meal has a **Keep** toggle backed by
@@ -157,9 +158,15 @@ Each populated meal has a **Keep** toggle backed by
 The backend preserves locked meals when generating again. Failed changes keep
 the previous menu visible and display an error; actions are serialized so
 generation cannot race with a keep update. **Replace** is disabled pending its
-implementation. **Edit menu plan** opens the existing household editor and
+implementation. The dropdown's **Household settings** action opens the existing household editor and
 returns to Menu; household preferences are still session-only as described above.
 Replacement and shopping-list endpoints are not implemented yet.
+
+`SaltPepperDropdownMenu` in `core/ui/component/dropdown` accepts composable
+content so screens can provide their own items or dividers.
+`SaltPepperDropdownMenuItem` supports text, an optional leading drawable,
+a trailing composable, enabled state, and a click action. Menu-specific actions
+and dismissal are composed in `MenuActionsDropdownMenu`.
 
 ### Account Deletion
 

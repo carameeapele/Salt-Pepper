@@ -1,0 +1,20 @@
+
+name: TODO to GitHub Issues
+
+on:
+  push:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  todo-to-issue:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Convert TODOs to issues
+        uses: alstr/todo-to-issue-action@v5

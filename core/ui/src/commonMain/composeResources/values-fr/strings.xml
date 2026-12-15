@@ -55,6 +55,7 @@
 
     <!--    Menu Screen-->
     <string name="menu_screen_title">Menu</string>
+    <string name="menu_more_actions">Plus d’actions pour le menu</string>
     <string name="menu_empty_message">Vos menus apparaîtront ici.</string>
     <string name="menu_week_range">Semaine du %1$s au %2$s</string>
     <string name="month_day">%2$d %1$s</string>
@@ -103,6 +104,13 @@
     <string name="household_schedule">Planning des repas</string>
     <string name="household_schedule_description">Sélectionnez les repas à planifier chaque semaine. Faites défiler le tableau horizontalement du lundi au dimanche.</string>
     <string name="household_monday">Lun</string>
+    <string name="weekday_monday">Lundi</string>
+    <string name="weekday_tuesday">Mardi</string>
+    <string name="weekday_wednesday">Mercredi</string>
+    <string name="weekday_thursday">Jeudi</string>
+    <string name="weekday_friday">Vendredi</string>
+    <string name="weekday_saturday">Samedi</string>
+    <string name="weekday_sunday">Dimanche</string>
     <string name="household_tuesday">Mar</string>
     <string name="household_wednesday">Mer</string>
     <string name="household_thursday">Jeu</string>

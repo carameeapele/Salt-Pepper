@@ -1,5 +1,6 @@
 package com.example.saltpepper.menu.component
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -22,8 +24,6 @@ import androidx.compose.ui.unit.dp
 import com.example.saltpepper.core.common.model.MealSlot
 import com.example.saltpepper.core.common.model.MealType
 import com.example.saltpepper.core.common.model.WeekDay
-import com.example.saltpepper.core.ui.component.button.ButtonVariant
-import com.example.saltpepper.core.ui.component.button.PrimaryButton
 import com.example.saltpepper.core.ui.icon.SaltPepperIcons
 import com.example.saltpepper.core.ui.theme.SaltPepperTheme
 import com.example.saltpepper.core.ui.util.label
@@ -39,12 +39,10 @@ import saltpepper.core.ui.generated.resources.menu_empty_meal
 import saltpepper.core.ui.generated.resources.menu_slot_and_serving
 import saltpepper.core.ui.generated.resources.replace
 
-// TODO: add recipe image
 @Composable
 fun MealCard(
     modifier: Modifier = Modifier,
     meal: MenuItem,
-    enabled: Boolean,
     onToggleKeep: () -> Unit
 ) {
     Card(
@@ -52,10 +50,17 @@ fun MealCard(
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceVariant,
             contentColor = MaterialTheme.colorScheme.onSurface
-        )
+        ),
+        border = if (meal.locked) BorderStroke(
+            width = 1.5.dp,
+            color = MaterialTheme.colorScheme.primary
+        ) else null
     ) {
+        // TODO: add recipe image
         Column(
-            modifier = modifier.padding(vertical = 10.dp, horizontal = 12.dp),
+            modifier = modifier
+                .padding(vertical = 12.dp, horizontal = 14.dp)
+                .fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             Text(
@@ -68,7 +73,7 @@ fun MealCard(
             )
             Text(
                 text = meal.recipe?.title ?: stringResource(Res.string.menu_empty_meal),
-                style = MaterialTheme.typography.titleLarge
+                style = MaterialTheme.typography.titleMedium
             )
             meal.side?.let {
                 Text(
@@ -84,28 +89,32 @@ fun MealCard(
                 // TODO: add calories
             }
             Row(
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                modifier = modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.End,
             ) {
-                PrimaryButton(
-                    buttonVariant = ButtonVariant.SMALL,
-                    onClick = onToggleKeep,
-                    text = stringResource(if (meal.locked) Res.string.kept else Res.string.keep),
-                    leftIcon = if (meal.locked) SaltPepperIcons.Lock else SaltPepperIcons.LockOpen,
-                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
-                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                    enabled = enabled
-                )
-                PrimaryButton(
-                    buttonVariant = ButtonVariant.SMALL,
+                IconButton(
+                    modifier = modifier.size(24.dp),
                     onClick = {
                         // TODO: implement replace a meal
-                    },
-                    text = stringResource(Res.string.replace),
-                    leftIcon = SaltPepperIcons.Regenerate,
-                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
-                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                    enabled = false
-                )
+                    }
+                ) {
+                    Icon(
+                        painter = painterResource(SaltPepperIcons.Regenerate),
+                        contentDescription = stringResource(Res.string.replace),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                Spacer(modifier = modifier.width(12.dp))
+                IconButton(
+                    modifier = modifier.size(24.dp),
+                    onClick = onToggleKeep
+                ) {
+                    Icon(
+                        painter = painterResource(if (meal.locked) SaltPepperIcons.Lock else SaltPepperIcons.LockOpen),
+                        contentDescription = stringResource(if (meal.locked) Res.string.kept else Res.string.keep),
+                        tint = if (meal.locked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
         }
     }
@@ -149,7 +158,6 @@ private fun MealCardPreview() {
                 servings = 2,
                 locked = true
             ),
-            enabled = true,
             onToggleKeep = { }
         )
     }

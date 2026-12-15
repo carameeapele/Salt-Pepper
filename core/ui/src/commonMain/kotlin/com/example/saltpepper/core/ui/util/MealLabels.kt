@@ -14,6 +14,24 @@ import saltpepper.core.ui.generated.resources.household_sunday
 import saltpepper.core.ui.generated.resources.household_thursday
 import saltpepper.core.ui.generated.resources.household_tuesday
 import saltpepper.core.ui.generated.resources.household_wednesday
+import saltpepper.core.ui.generated.resources.weekday_friday
+import saltpepper.core.ui.generated.resources.weekday_monday
+import saltpepper.core.ui.generated.resources.weekday_saturday
+import saltpepper.core.ui.generated.resources.weekday_sunday
+import saltpepper.core.ui.generated.resources.weekday_thursday
+import saltpepper.core.ui.generated.resources.weekday_tuesday
+import saltpepper.core.ui.generated.resources.weekday_wednesday
+
+val WeekDay.fullLabel: StringResource
+    get() = when (this) {
+        WeekDay.MONDAY -> Res.string.weekday_monday
+        WeekDay.TUESDAY -> Res.string.weekday_tuesday
+        WeekDay.WEDNESDAY -> Res.string.weekday_wednesday
+        WeekDay.THURSDAY -> Res.string.weekday_thursday
+        WeekDay.FRIDAY -> Res.string.weekday_friday
+        WeekDay.SATURDAY -> Res.string.weekday_saturday
+        WeekDay.SUNDAY -> Res.string.weekday_sunday
+    }
 
 val WeekDay.label: StringResource
     get() = when (this) {

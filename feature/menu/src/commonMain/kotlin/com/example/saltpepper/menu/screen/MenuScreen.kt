@@ -3,17 +3,20 @@ package com.example.saltpepper.menu.screen
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -22,7 +25,6 @@ import com.example.saltpepper.core.common.model.MealSlot
 import com.example.saltpepper.core.common.model.MealType
 import com.example.saltpepper.core.common.model.WeekDay
 import com.example.saltpepper.core.ui.component.button.ButtonVariant
-import com.example.saltpepper.core.ui.component.button.CustomOutlinedButton
 import com.example.saltpepper.core.ui.component.button.CustomTextButton
 import com.example.saltpepper.core.ui.component.screen.LoadingScreen
 import com.example.saltpepper.core.ui.component.state.EmptyView
@@ -30,10 +32,12 @@ import com.example.saltpepper.core.ui.component.state.ErrorView
 import com.example.saltpepper.core.ui.icon.SaltPepperIcons
 import com.example.saltpepper.core.ui.theme.SaltPepperTheme
 import com.example.saltpepper.core.ui.util.formatMonthDay
+import com.example.saltpepper.core.ui.util.fullLabel
 import com.example.saltpepper.data.menu.model.Menu
 import com.example.saltpepper.data.menu.model.MenuItem
 import com.example.saltpepper.data.recipe.model.Recipe
 import com.example.saltpepper.menu.component.MealCard
+import com.example.saltpepper.menu.component.MenuActionsDropdownMenu
 import com.example.saltpepper.menu.viewmodel.MenuScreenUiState
 import com.example.saltpepper.menu.viewmodel.MenuViewModel
 import kotlinx.datetime.DateTimeUnit
@@ -43,11 +47,9 @@ import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 import saltpepper.core.ui.generated.resources.Res
 import saltpepper.core.ui.generated.resources.error_dialog_title
-import saltpepper.core.ui.generated.resources.household_settings
 import saltpepper.core.ui.generated.resources.menu_empty_message
 import saltpepper.core.ui.generated.resources.menu_screen_title
 import saltpepper.core.ui.generated.resources.menu_week_range
-import saltpepper.core.ui.generated.resources.plan_menu_again
 import saltpepper.core.ui.generated.resources.plan_my_menu
 import saltpepper.core.ui.generated.resources.retry_action
 
@@ -92,7 +94,9 @@ private fun MenuScreenContent(
     ) {
         MenuHeader(
             state = state,
-            weekStart = weekStart
+            weekStart = weekStart,
+            onGenerate = onGenerate,
+            onEditMenuPlan = onEditMenuPlan
         )
         when (state) {
             is MenuScreenUiState.Loading -> LoadingScreen(Modifier.weight(1f))
@@ -112,8 +116,6 @@ private fun MenuScreenContent(
                 menu = state.menu,
                 weekStart = weekStart,
                 isUpdating = state.isUpdating,
-                onGenerate = onGenerate,
-                onEditMenuPlan = onEditMenuPlan,
                 onToggleKeep = onToggleKeep
             )
 
@@ -133,8 +135,6 @@ private fun MenuScreenContent(
                         weekStart = weekStart,
                         error = state.message,
                         onRetry = onRetry,
-                        onGenerate = onGenerate,
-                        onEditMenuPlan = onEditMenuPlan,
                         onToggleKeep = onToggleKeep
                     )
                 }
@@ -143,8 +143,7 @@ private fun MenuScreenContent(
     }
 }
 
-// TODO: add the day of week division
-
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun MenuPlanContent(
     modifier: Modifier = Modifier,
@@ -153,8 +152,6 @@ private fun MenuPlanContent(
     isUpdating: Boolean = false,
     error: String? = null,
     onRetry: () -> Unit = {},
-    onGenerate: () -> Unit,
-    onEditMenuPlan: () -> Unit,
     onToggleKeep: (MealSlot) -> Unit
 ) {
     LazyColumn(
@@ -175,38 +172,32 @@ private fun MenuPlanContent(
                 )
             }
         }
-        item(key = "menu_actions") {
-            Row {
-                CustomOutlinedButton(
-                    text = stringResource(Res.string.plan_menu_again),
-                    leftIcon = SaltPepperIcons.Regenerate,
-                    buttonVariant = ButtonVariant.SMALL,
-                    borderColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                    onClick = onGenerate,
-                    enabled = !isUpdating,
-                    isLoading = isUpdating
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                CustomOutlinedButton(
-                    text = stringResource(Res.string.household_settings),
-                    leftIcon = SaltPepperIcons.Home,
-                    buttonVariant = ButtonVariant.SMALL,
-                    borderColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                    onClick = onEditMenuPlan,
-                    enabled = !isUpdating
+        menu.items.sortedBy { it.slot.sortOrder }.groupBy { it.slot.day }.forEach { (day, meals) ->
+            item(key = "day_${day.apiValue}") {
+                Column {
+                    Text(
+                        text = stringResource(day.fullLabel),
+                        style = MaterialTheme.typography.titleLargeEmphasized,
+                        modifier = Modifier.semantics { heading() }
+                    )
+                    Text(
+                        text = formatMonthDay(
+                            weekStart.plus(day.daysFromMonday, DateTimeUnit.DAY).toString()
+                        ),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+            items(
+                items = meals,
+                key = { it.slot.apiValue }
+            ) { item ->
+                MealCard(
+                    meal = item,
+                    onToggleKeep = { onToggleKeep(item.slot) }
                 )
             }
-
-        }
-        items(
-            items = menu.items.sortedBy { it.slot.sortOrder },
-            key = { it.slot.apiValue }
-        ) { item ->
-            MealCard(
-                meal = item,
-                enabled = !isUpdating,
-                onToggleKeep = { onToggleKeep(item.slot) }
-            )
         }
     }
 }
@@ -214,13 +205,36 @@ private fun MenuPlanContent(
 @Composable
 private fun MenuHeader(
     state: MenuScreenUiState,
-    weekStart: LocalDate
+    weekStart: LocalDate,
+    onGenerate: () -> Unit,
+    onEditMenuPlan: () -> Unit
 ) {
     Column {
-        Text(
-            text = stringResource(Res.string.menu_screen_title),
-            style = MaterialTheme.typography.headlineLarge
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = stringResource(Res.string.menu_screen_title),
+                style = MaterialTheme.typography.headlineLarge,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.weight(1f)
+            )
+            when (state) {
+                is MenuScreenUiState.Success -> MenuActionsDropdownMenu(
+                    onGenerate = onGenerate,
+                    onEditMenuPlan = onEditMenuPlan,
+                    enabled = !state.isUpdating
+                )
+                is MenuScreenUiState.Error -> if (state.previousMenu != null) {
+                    MenuActionsDropdownMenu(
+                        onGenerate = onGenerate,
+                        onEditMenuPlan = onEditMenuPlan
+                    )
+                }
+                is MenuScreenUiState.Empty, is MenuScreenUiState.Loading -> Unit
+            }
+        }
         Text(
             text = stringResource(
                 Res.string.menu_week_range,
@@ -282,6 +296,14 @@ private fun PopulatedMenuPreview() {
                             slot = MealSlot(WeekDay.MONDAY, MealType.DINNER),
                             recipe = Recipe("2", "Tomato soup", 25),
                             side = Recipe("3", "Green salad", 10),
+                            portion = 1.0,
+                            servings = 2,
+                            locked = false
+                        ),
+                        MenuItem(
+                            slot = MealSlot(WeekDay.TUESDAY, MealType.BREAKFAST),
+                            recipe = Recipe("4", "Overnight oats", 10),
+                            side = null,
                             portion = 1.0,
                             servings = 2,
                             locked = false

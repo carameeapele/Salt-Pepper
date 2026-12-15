@@ -52,16 +52,17 @@ class MenuViewModelTest {
             assertIs<MenuScreenUiState.Empty>(viewModel.uiState.value)
 
             viewModel.generate()
-            assertTrue(assertIs<MenuScreenUiState.Empty>(viewModel.uiState.value).isUpdating)
+            assertIs<MenuScreenUiState.Loading>(viewModel.uiState.value)
             runCurrent()
             assertEquals("Soup", assertIs<MenuScreenUiState.Success>(viewModel.uiState.value).menu.items.first().recipe?.title)
 
             viewModel.toggleKeep(MealSlot(WeekDay.MONDAY, MealType.LUNCH))
+            assertTrue(assertIs<MenuScreenUiState.Success>(viewModel.uiState.value).isUpdating)
             runCurrent()
             assertEquals(listOf(true), repository.locks)
             assertTrue(assertIs<MenuScreenUiState.Success>(viewModel.uiState.value).menu.items.first().locked)
             viewModel.generate()
-            assertTrue(assertIs<MenuScreenUiState.Success>(viewModel.uiState.value).isUpdating)
+            assertIs<MenuScreenUiState.Loading>(viewModel.uiState.value)
             runCurrent()
             val menu = assertIs<MenuScreenUiState.Success>(viewModel.uiState.value).menu
             assertTrue(menu.items.first().locked)

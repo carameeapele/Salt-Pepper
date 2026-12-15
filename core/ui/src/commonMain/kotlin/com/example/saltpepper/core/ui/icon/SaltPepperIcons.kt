@@ -12,6 +12,7 @@ import saltpepper.core.ui.generated.resources.ic_lock
 import saltpepper.core.ui.generated.resources.ic_lock_open
 import saltpepper.core.ui.generated.resources.ic_logout
 import saltpepper.core.ui.generated.resources.ic_menu_book
+import saltpepper.core.ui.generated.resources.ic_more_vert
 import saltpepper.core.ui.generated.resources.ic_profile
 import saltpepper.core.ui.generated.resources.ic_regenerate
 import saltpepper.core.ui.generated.resources.ic_search
@@ -34,4 +35,5 @@ object SaltPepperIcons {
     val Search: DrawableResource = Res.drawable.ic_search
     val Edit: DrawableResource = Res.drawable.ic_edit
     val Logout: DrawableResource = Res.drawable.ic_logout
+    val More: DrawableResource = Res.drawable.ic_more_vert
 }

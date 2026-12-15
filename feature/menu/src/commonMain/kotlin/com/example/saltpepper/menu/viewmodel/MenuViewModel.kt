@@ -52,7 +52,7 @@ class MenuViewModel(
         }
     }
 
-    fun generate() = updateMenu {
+    fun generate() = updateMenu(showLoadingScreen = true) {
         repository.generateMenu(it)
     }
 
@@ -66,14 +66,21 @@ class MenuViewModel(
         }
     }
 
-    private fun updateMenu(request: suspend (String) -> Result<Menu>) {
+    private fun updateMenu(
+        showLoadingScreen: Boolean = false,
+        request: suspend (String) -> Result<Menu>
+    ) {
         if (_uiState.value is MenuScreenUiState.Loading || requestJob?.isActive == true)
             return
 
         val week = _uiState.value.weekStart
         val previousMenu = _uiState.value.menuOrNull()
 
-        _uiState.value = previousMenu.toUiState(week, isUpdating = true)
+        _uiState.value = if (showLoadingScreen) {
+            MenuScreenUiState.Loading(week)
+        } else {
+            previousMenu.toUiState(week, isUpdating = true)
+        }
 
         requestJob = viewModelScope.launch {
             request(week).fold(
