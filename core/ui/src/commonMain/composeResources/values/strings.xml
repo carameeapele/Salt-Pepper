@@ -234,4 +234,15 @@
     <string name="theme_system">System</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
+    <string name="recipe_details_title">Recipe details</string>
+    <string name="recipe_details_load_error">Could not load this recipe.</string>
+    <string name="recipe_servings">%1$d servings</string>
+    <string name="recipe_ingredients">Ingredients</string>
+    <string name="recipe_steps">Preparation</string>
+    <string name="recipe_step">Step %1$d</string>
+    <string name="recipe_oven_temperature">Oven: %1$d °C</string>
+    <string name="recipe_notes">Notes</string>
+    <string name="recipe_nutrition">Nutrition per serving</string>
+    <string name="recipe_nutrients">%1$s kcal · Protein: %2$s g · Carbs: %3$s g · Fat: %4$s g</string>
+    <string name="recipe_nutrition_partial">Partial estimate: nutritional data is not available for all ingredients.</string>
 </resources>

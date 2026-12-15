@@ -25,6 +25,7 @@ import saltpepper.core.ui.generated.resources.Res
 import saltpepper.core.ui.generated.resources.change_password_title
 import saltpepper.core.ui.generated.resources.edit_household
 import saltpepper.core.ui.generated.resources.profile_favorites_card_title
+import saltpepper.core.ui.generated.resources.recipe_details_title
 import saltpepper.core.ui.generated.resources.settings_title
 
 @Serializable
@@ -72,9 +73,14 @@ fun MainNavigation(
             onPlanMeals = { navController.navigateToSection(MainNavigationDestinations.MENU) }
         )
         recipesNavigation()
-        menuNavigation(onEditMenuPlan = {
-            navController.navigate(ProfileDestinations.HouseholdEdit) { launchSingleTop = true }
-        })
+        menuNavigation(
+            onEditMenuPlan = {
+                navController.navigate(ProfileDestinations.HouseholdEdit) { launchSingleTop = true }
+            },
+            onRecipeClick = { recipeId ->
+                navController.navigate(RecipesDestinations.Details(recipeId)) { launchSingleTop = true }
+            }
+        )
         profileNavigation(
             onLogout = onLogout,
             onAccountDeleted = onAccountDeleted,
@@ -108,6 +114,7 @@ internal fun NavDestination.mainSection(): MainNavigationDestinations? =
     }
 
 internal fun NavDestination.nestedScreenTitle(): StringResource? = when {
+    hasRoute<RecipesDestinations.Details>() -> Res.string.recipe_details_title
     hasRoute<ProfileDestinations.Settings>() -> Res.string.settings_title
     hasRoute<ProfileDestinations.ChangePassword>() -> Res.string.change_password_title
     hasRoute<ProfileDestinations.Favorites>() -> Res.string.profile_favorites_card_title

@@ -82,7 +82,7 @@ Feature ViewModel -> Repository -> RemoteDataSource -> AppApi -> KtorAppApi -> H
   restoration, logout, and observable authentication state.
 - [`data/profile`](./data/profile) owns profile details, display-name changes,
   and account deletion.
-- [`data/recipe`](./data/recipe) owns personal recipes and favorites.
+- [`data/recipe`](./data/recipe) owns personal recipes, favorites, and recipe details.
 - [`data/menu`](./data/menu) owns weekly menu loading, generation, and kept meals.
 - [`data/application`](./data/application) remains a scaffold for future app-wide
   settings; it does not own HTTP or authentication infrastructure.
@@ -135,6 +135,12 @@ personal recipes show disabled import/write actions until those features are
 implemented.
 
 ### Weekly Menu
+
+Tapping a meal card opens a dedicated recipe-details screen using authenticated
+`GET /recipes/{recipe_id}`. A side dish's title opens its own recipe; empty meal
+cards do not navigate. Details include ingredients, ordered preparation steps,
+timing, servings, notes, and nutrition when available, with loading and retryable
+error states. Back returns to the menu.
 
 Menu and Profile share `WeekDay`, `MealType`, and `MealSlot` from
 `core/common/model`. These UI-independent models own backend slot values (such

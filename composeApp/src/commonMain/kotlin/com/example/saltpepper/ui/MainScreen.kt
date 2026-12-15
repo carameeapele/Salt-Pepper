@@ -33,6 +33,7 @@ import com.example.saltpepper.navigation.navigateToSection
 import com.example.saltpepper.navigation.nestedScreenTitle
 import com.example.saltpepper.profile.navigation.ProfileDestinations
 import com.example.saltpepper.profile.viewmodel.HouseholdSetupAfterRegistrationViewModel
+import com.example.saltpepper.recipes.navigation.RecipesDestinations
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -59,7 +60,9 @@ fun MainScreen(
             }
         },
         bottomBar = {
-            if (backStackEntry?.destination?.hasRoute<ProfileDestinations.HouseholdEdit>() != true) {
+            if (backStackEntry?.destination?.hasRoute<ProfileDestinations.HouseholdEdit>() != true &&
+                backStackEntry?.destination?.hasRoute<RecipesDestinations.Details>() != true
+            ) {
                 MainNavigationBottomBar(
                     selectedSection = backStackEntry?.destination?.mainSection(),
                     onSectionSelected = { navController.navigateToSection(it) }

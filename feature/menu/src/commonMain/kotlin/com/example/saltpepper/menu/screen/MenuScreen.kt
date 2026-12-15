@@ -36,8 +36,8 @@ import com.example.saltpepper.core.ui.util.fullLabel
 import com.example.saltpepper.data.menu.model.Menu
 import com.example.saltpepper.data.menu.model.MenuItem
 import com.example.saltpepper.data.recipe.model.Recipe
-import com.example.saltpepper.menu.component.MealCard
 import com.example.saltpepper.menu.component.MenuActionsDropdownMenu
+import com.example.saltpepper.menu.component.MenuMealCard
 import com.example.saltpepper.menu.viewmodel.MenuScreenUiState
 import com.example.saltpepper.menu.viewmodel.MenuViewModel
 import kotlinx.datetime.DateTimeUnit
@@ -57,6 +57,7 @@ import saltpepper.core.ui.generated.resources.retry_action
 fun MenuScreen(
     modifier: Modifier = Modifier,
     onEditMenuPlan: () -> Unit,
+    onRecipeClick: (String) -> Unit,
     viewModel: MenuViewModel = koinViewModel()
 ) {
     val state by viewModel.uiState.collectAsState()
@@ -71,6 +72,7 @@ fun MenuScreen(
         modifier = modifier,
         state = state,
         onEditMenuPlan = onEditMenuPlan,
+        onRecipeClick = onRecipeClick,
         onRetry = viewModel::refresh,
         onGenerate = viewModel::generate,
         onToggleKeep = viewModel::toggleKeep
@@ -82,6 +84,7 @@ private fun MenuScreenContent(
     modifier: Modifier = Modifier,
     state: MenuScreenUiState,
     onEditMenuPlan: () -> Unit = {},
+    onRecipeClick: (String) -> Unit = {},
     onRetry: () -> Unit = {},
     onGenerate: () -> Unit = {},
     onToggleKeep: (MealSlot) -> Unit = {}
@@ -116,6 +119,7 @@ private fun MenuScreenContent(
                 menu = state.menu,
                 weekStart = weekStart,
                 isUpdating = state.isUpdating,
+                onRecipeClick = onRecipeClick,
                 onToggleKeep = onToggleKeep
             )
 
@@ -135,6 +139,7 @@ private fun MenuScreenContent(
                         weekStart = weekStart,
                         error = state.message,
                         onRetry = onRetry,
+                        onRecipeClick = onRecipeClick,
                         onToggleKeep = onToggleKeep
                     )
                 }
@@ -152,6 +157,7 @@ private fun MenuPlanContent(
     isUpdating: Boolean = false,
     error: String? = null,
     onRetry: () -> Unit = {},
+    onRecipeClick: (String) -> Unit,
     onToggleKeep: (MealSlot) -> Unit
 ) {
     LazyColumn(
@@ -193,8 +199,9 @@ private fun MenuPlanContent(
                 items = meals,
                 key = { it.slot.apiValue }
             ) { item ->
-                MealCard(
+                MenuMealCard(
                     meal = item,
+                    onRecipeClick = onRecipeClick,
                     onToggleKeep = { onToggleKeep(item.slot) }
                 )
             }

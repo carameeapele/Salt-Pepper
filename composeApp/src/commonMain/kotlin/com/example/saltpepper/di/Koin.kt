@@ -16,6 +16,7 @@ import com.example.saltpepper.profile.viewmodel.FavoritesViewModel
 import com.example.saltpepper.profile.viewmodel.HouseholdSetupAfterRegistrationViewModel
 import com.example.saltpepper.profile.viewmodel.ProfileViewModel
 import com.example.saltpepper.profile.viewmodel.SettingsViewModel
+import com.example.saltpepper.recipes.viewmodel.RecipeDetailsViewModel
 import com.example.saltpepper.splash.di.splashModule
 import org.koin.core.context.startKoin
 import org.koin.core.module.dsl.viewModelOf
@@ -30,6 +31,7 @@ val appModule = module {
     viewModelOf(::ChangePasswordViewModel)
     viewModelOf(::FavoritesViewModel)
     viewModelOf(::MenuViewModel)
+    viewModelOf(::RecipeDetailsViewModel)
     viewModelOf(::HouseholdSetupAfterRegistrationViewModel)
 }
 

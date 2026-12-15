@@ -1,6 +1,7 @@
 package com.example.saltpepper.menu.component
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -40,12 +41,15 @@ import saltpepper.core.ui.generated.resources.menu_slot_and_serving
 import saltpepper.core.ui.generated.resources.replace
 
 @Composable
-fun MealCard(
+fun MenuMealCard(
     modifier: Modifier = Modifier,
     meal: MenuItem,
+    onRecipeClick: (String) -> Unit,
     onToggleKeep: () -> Unit
 ) {
     Card(
+        onClick = { (meal.recipe ?: meal.side)?.let { onRecipeClick(it.id) } },
+        enabled = meal.recipe != null || meal.side != null,
         modifier = modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceVariant,
@@ -77,6 +81,7 @@ fun MealCard(
             )
             meal.side?.let {
                 Text(
+                    modifier = Modifier.clickable { onRecipeClick(it.id) },
                     text = it.title,
                     style = MaterialTheme.typography.titleMedium)
             }
@@ -144,9 +149,9 @@ private fun MenuCardTag(
 
 @Preview
 @Composable
-private fun MealCardPreview() {
+private fun MenuMealCardPreview() {
     SaltPepperTheme {
-        MealCard(
+        MenuMealCard(
             meal = MenuItem(
                 slot = MealSlot(
                     day = WeekDay.MONDAY,
@@ -158,6 +163,7 @@ private fun MealCardPreview() {
                 servings = 2,
                 locked = true
             ),
+            onRecipeClick = {},
             onToggleKeep = { }
         )
     }

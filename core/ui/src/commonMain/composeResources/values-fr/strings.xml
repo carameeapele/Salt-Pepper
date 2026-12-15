@@ -235,4 +235,15 @@
     <string name="theme_system">Système</string>
     <string name="theme_light">Clair</string>
     <string name="theme_dark">Sombre</string>
+    <string name="recipe_details_title">Détails de la recette</string>
+    <string name="recipe_details_load_error">Impossible de charger cette recette.</string>
+    <string name="recipe_servings">%1$d portions</string>
+    <string name="recipe_ingredients">Ingrédients</string>
+    <string name="recipe_steps">Préparation</string>
+    <string name="recipe_step">Étape %1$d</string>
+    <string name="recipe_oven_temperature">Four : %1$d °C</string>
+    <string name="recipe_notes">Notes</string>
+    <string name="recipe_nutrition">Nutrition par portion</string>
+    <string name="recipe_nutrients">%1$s kcal · Protéines : %2$s g · Glucides : %3$s g · Lipides : %4$s g</string>
+    <string name="recipe_nutrition_partial">Estimation partielle : les données nutritionnelles ne sont pas disponibles pour tous les ingrédients.</string>
 </resources>

@@ -131,7 +131,10 @@ sealed interface MenuScreenUiState {
     val weekStart: String
 
     data class Loading(override val weekStart: String) : MenuScreenUiState
-    data class Success(val menu: Menu, val isUpdating: Boolean = false) : MenuScreenUiState {
+    data class Success(
+        val menu: Menu,
+        val isUpdating: Boolean = false
+    ) : MenuScreenUiState {
         override val weekStart: String get() = menu.weekStart
     }
     data class Empty(

@@ -6,6 +6,7 @@ import com.example.saltpepper.core.network.model.MenuApiModel
 import com.example.saltpepper.core.network.model.MenuItemApiModel
 import com.example.saltpepper.core.network.model.ProfileApiModel
 import com.example.saltpepper.core.network.model.RecipeApiModel
+import com.example.saltpepper.core.network.model.RecipeDetailsApiModel
 import com.example.saltpepper.core.network.model.UserApiModel
 import com.example.saltpepper.core.session.SessionCredentials
 import com.example.saltpepper.core.session.SessionManager
@@ -36,6 +37,7 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.decodeFromJsonElement
 import kotlinx.serialization.json.doubleOrNull
 import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.put
@@ -48,6 +50,7 @@ class KtorSaltPepperApi(
     private val nowMillis: () -> Long = { Clock.System.now().toEpochMilliseconds() }
 ) : SaltPepperApi {
     private val apiUrl = config.baseUrl.trimEnd('/')
+    private val json = Json { ignoreUnknownKeys = true }
 
     override suspend fun requestEmailCode(email: String) {
         authRequest("email/start", buildJsonObject { put("email", email) })
@@ -160,6 +163,17 @@ class KtorSaltPepperApi(
     override suspend fun getMyRecipes(): List<RecipeApiModel> = recipes("recipes")
 
     override suspend fun getFavoriteRecipes(): List<RecipeApiModel> = recipes("recipes/favorites")
+
+    override suspend fun getRecipe(recipeId: String): RecipeDetailsApiModel = authenticated {
+        require(recipeId.isNotBlank()) { "A recipe ID is required" }
+        val response = readJsonResponse(httpClient.get("$apiUrl/recipes") {
+            url { appendPathSegments(recipeId, encodeSlash = true) }
+            authorize()
+        })
+        json.decodeFromJsonElement<RecipeDetailsApiModel>(
+            requireNotNull(response) { "The backend returned no recipe details" }
+        )
+    }
 
     override suspend fun getMenu(week: String): MenuApiModel? = authenticated {
         val response = readJsonResponse(httpClient.get("$apiUrl/menu") {
