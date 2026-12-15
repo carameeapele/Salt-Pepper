@@ -78,10 +78,13 @@ fun MainScreen(
                     if (nestedTitle != null) {
                         PaddingValues(
                             start = AppScreenPadding.calculateStartPadding(LayoutDirection.Ltr),
-                            end = AppScreenPadding.calculateEndPadding(LayoutDirection.Ltr),
-                            bottom = AppScreenPadding.calculateBottomPadding()
+                            end = AppScreenPadding.calculateEndPadding(LayoutDirection.Ltr)
                         )
-                    } else AppScreenPadding
+                    } else PaddingValues(
+                        start = AppScreenPadding.calculateStartPadding(LayoutDirection.Ltr),
+                        end = AppScreenPadding.calculateEndPadding(LayoutDirection.Ltr),
+                        top = AppScreenPadding.calculateTopPadding()
+                    )
                 )
                 .consumeWindowInsets(contentPadding)
         )
