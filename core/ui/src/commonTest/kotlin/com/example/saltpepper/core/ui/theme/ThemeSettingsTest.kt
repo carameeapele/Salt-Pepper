@@ -1,5 +1,6 @@
 package com.example.saltpepper.core.ui.theme
 
+import com.example.saltpepper.core.ui.model.ThemeMode
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

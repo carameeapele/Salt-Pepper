@@ -25,10 +25,11 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.saltpepper.core.common.model.MealSlot
+import com.example.saltpepper.core.common.model.MealType
+import com.example.saltpepper.core.common.model.WeekDay
 import com.example.saltpepper.core.ui.theme.SaltPepperTheme
-import com.example.saltpepper.profile.model.MealDay
-import com.example.saltpepper.profile.model.MealSlot
-import com.example.saltpepper.profile.model.MealType
+import com.example.saltpepper.core.ui.util.label
 import org.jetbrains.compose.resources.stringResource
 import saltpepper.core.ui.generated.resources.Res
 import saltpepper.core.ui.generated.resources.household_meal_cell
@@ -65,7 +66,7 @@ fun MealSchedule(
             }
         }
 
-        MealDay.entries.forEach { day ->
+        WeekDay.entries.forEach { day ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -134,9 +135,9 @@ private fun MealSchedulePreview() {
     SaltPepperTheme {
         MealSchedule(
             selected = setOf(
-                MealSlot(MealDay.MONDAY, MealType.BREAKFAST),
-                MealSlot(MealDay.WEDNESDAY, MealType.LUNCH),
-                MealSlot(MealDay.FRIDAY, MealType.DINNER)
+                MealSlot(WeekDay.MONDAY, MealType.BREAKFAST),
+                MealSlot(WeekDay.WEDNESDAY, MealType.LUNCH),
+                MealSlot(WeekDay.FRIDAY, MealType.DINNER)
             ),
             onToggle = {}
         )

@@ -1,7 +1,7 @@
 package com.example.saltpepper.profile.viewmodel
 
 import androidx.lifecycle.ViewModel
-import com.example.saltpepper.profile.model.MealSlot
+import com.example.saltpepper.core.common.model.MealSlot
 import com.example.saltpepper.profile.model.WeekdayCookingTime
 import com.example.saltpepper.profile.model.WeeklyBudget
 import kotlinx.coroutines.flow.MutableStateFlow

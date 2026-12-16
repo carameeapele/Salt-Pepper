@@ -2,8 +2,11 @@ package com.example.saltpepper.core.network.ktor
 
 import com.example.saltpepper.core.network.BackendRequestException
 import com.example.saltpepper.core.network.SaltPepperApi
+import com.example.saltpepper.core.network.model.MenuApiModel
+import com.example.saltpepper.core.network.model.MenuItemApiModel
 import com.example.saltpepper.core.network.model.ProfileApiModel
 import com.example.saltpepper.core.network.model.RecipeApiModel
+import com.example.saltpepper.core.network.model.RecipeDetailsApiModel
 import com.example.saltpepper.core.network.model.UserApiModel
 import com.example.saltpepper.core.session.SessionCredentials
 import com.example.saltpepper.core.session.SessionManager
@@ -11,6 +14,7 @@ import com.example.saltpepper.core.session.SessionUser
 import io.ktor.client.HttpClient
 import io.ktor.client.request.HttpRequestBuilder
 import io.ktor.client.request.get
+import io.ktor.client.request.parameter
 import io.ktor.client.request.patch
 import io.ktor.client.request.post
 import io.ktor.client.request.put
@@ -19,18 +23,24 @@ import io.ktor.client.statement.HttpResponse
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.ContentType
 import io.ktor.http.HttpHeaders
+import io.ktor.http.URLBuilder
+import io.ktor.http.appendPathSegments
 import io.ktor.http.contentType
 import io.ktor.http.parseServerSetCookieHeader
+import io.ktor.http.takeFrom
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.decodeFromJsonElement
+import kotlinx.serialization.json.doubleOrNull
 import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.put
 import kotlin.time.Clock
@@ -42,6 +52,7 @@ class KtorSaltPepperApi(
     private val nowMillis: () -> Long = { Clock.System.now().toEpochMilliseconds() }
 ) : SaltPepperApi {
     private val apiUrl = config.baseUrl.trimEnd('/')
+    private val json = Json { ignoreUnknownKeys = true }
 
     override suspend fun requestEmailCode(email: String) {
         authRequest("email/start", buildJsonObject { put("email", email) })
@@ -155,17 +166,97 @@ class KtorSaltPepperApi(
 
     override suspend fun getFavoriteRecipes(): List<RecipeApiModel> = recipes("recipes/favorites")
 
+    override suspend fun getRecipe(recipeId: String): RecipeDetailsApiModel = authenticated {
+        require(recipeId.isNotBlank()) { "A recipe ID is required" }
+        val response = readJsonResponse(httpClient.get("$apiUrl/recipes") {
+            url { appendPathSegments(recipeId, encodeSlash = true) }
+            authorize()
+        })
+        val details = json.decodeFromJsonElement<RecipeDetailsApiModel>(
+            requireNotNull(response) { "The backend returned no recipe details" }
+        )
+        details.copy(
+            imageUrl = details.imageUrl?.takeIf { it.isNotBlank() }?.let {
+                URLBuilder("$apiUrl/").takeFrom(it).buildString()
+            }
+        )
+    }
+
+    override suspend fun getMenu(week: String): MenuApiModel? = authenticated {
+        val response = readJsonResponse(httpClient.get("$apiUrl/menu") {
+            authorize()
+            parameter("week", week)
+        })
+        if (response == JsonNull) null else readMenu(response)
+    }
+
+    override suspend fun generateMenu(week: String, refresh: Boolean): MenuApiModel = authenticated {
+        readMenu(readJsonResponse(httpClient.post("$apiUrl/menu/generate") {
+            authorize()
+            parameter("week", week)
+            parameter("refresh", refresh)
+        }))
+    }
+
+    override suspend fun setMenuItemLocked(
+        week: String,
+        slot: String,
+        locked: Boolean
+    ): MenuApiModel = authenticated {
+        readMenu(readJsonResponse(httpClient.patch("$apiUrl/menu/items") {
+            url { appendPathSegments(slot) }
+            authorize()
+            parameter("week", week)
+            jsonBody(buildJsonObject { put("locked", locked) })
+        }))
+    }
+
+    private fun readMenu(element: JsonElement?): MenuApiModel {
+        val menu = element as? JsonObject ?: error("The backend returned an invalid menu")
+        val items = menu["items"] as? JsonArray ?: error("The backend returned no menu items")
+        return MenuApiModel(
+            weekStart = requireNotNull(menu.stringValue("week_start")) { "The backend returned no menu week" },
+            householdCompleted = requireNotNull(
+                (menu["household_completed"] as? JsonPrimitive)?.booleanOrNull
+            ) { "The backend returned no household completion status" },
+            items = items.map { element ->
+                val item = element as? JsonObject ?: error("The backend returned an invalid menu item")
+                MenuItemApiModel(
+                    slot = requireNotNull(item.stringValue("slot")) { "The backend returned no meal slot" },
+                    recipe = item["recipe"].let {
+                        requireNotNull(it) { "The backend returned no meal recipe field" }
+                        if (it == JsonNull) null else readRecipe(it)
+                    },
+                    side = item["side"]?.takeUnless { it == JsonNull }?.let(::readRecipe),
+                    portion = item["portion"]?.let {
+                        requireNotNull((it as? JsonPrimitive)?.doubleOrNull) {
+                            "The backend returned an invalid meal portion"
+                        }
+                    } ?: 1.0,
+                    servings = requireNotNull((item["servings"] as? JsonPrimitive)?.intOrNull) {
+                        "The backend returned no meal servings"
+                    },
+                    locked = requireNotNull((item["locked"] as? JsonPrimitive)?.booleanOrNull) {
+                        "The backend returned no meal lock status"
+                    }
+                )
+            }
+        )
+    }
+
     private suspend fun recipes(endpoint: String): List<RecipeApiModel> = authenticated {
         val recipes = readJsonResponse(httpClient.get("$apiUrl/$endpoint") { authorize() }) as? JsonArray
             ?: error("The backend returned an invalid recipe list")
-        recipes.map { element ->
-            val recipe = element as? JsonObject ?: error("The backend returned an invalid recipe")
-            RecipeApiModel(
-                id = requireNotNull(recipe.stringValue("id")) { "The backend returned no recipe ID" },
-                title = requireNotNull(recipe.stringValue("title")) { "The backend returned no recipe title" },
-                totalTimeMinutes = (recipe["total_time_min"] as? JsonPrimitive)?.intOrNull
-            )
-        }
+        recipes.map(::readRecipe)
+    }
+
+    private fun readRecipe(element: JsonElement): RecipeApiModel {
+        val recipe = element as? JsonObject ?: error("The backend returned an invalid recipe")
+        return RecipeApiModel(
+            id = requireNotNull(recipe.stringValue("id")) { "The backend returned no recipe ID" },
+            title = requireNotNull(recipe.stringValue("title")) { "The backend returned no recipe title" },
+            totalTimeMinutes = (recipe["total_time_min"] as? JsonPrimitive)?.intOrNull
+        )
     }
 
     private suspend fun <T> authenticated(block: suspend () -> T): T = session.withSession {

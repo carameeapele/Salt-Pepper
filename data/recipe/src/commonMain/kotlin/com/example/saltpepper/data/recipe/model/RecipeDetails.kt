@@ -1,0 +1,32 @@
+package com.example.saltpepper.data.recipe.model
+
+data class RecipeDetails(
+    val id: String,
+    val title: String,
+    val description: String,
+    val servings: Int?,
+    val totalTimeMinutes: Int?,
+    val difficulty: String?,
+    val cuisine: String?,
+    val ingredients: List<String>,
+    val steps: List<RecipeStep>,
+    val notes: String?,
+    val nutrition: RecipeNutrition?,
+    val imageUrl: String? = null
+)
+
+data class RecipeStep(
+    val index: Int,
+    val text: String,
+    val durationMinutes: Int,
+    val ovenTemperatureCelsius: Int?,
+    val tip: String?
+)
+
+data class RecipeNutrition(
+    val calories: Double,
+    val proteinGrams: Double,
+    val carbsGrams: Double,
+    val fatGrams: Double,
+    val isPartial: Boolean
+)

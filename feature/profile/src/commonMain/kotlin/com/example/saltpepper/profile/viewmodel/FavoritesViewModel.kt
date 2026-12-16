@@ -9,12 +9,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-sealed interface FavoritesUiState {
-    data object Loading : FavoritesUiState
-    data class Success(val recipes: List<Recipe>) : FavoritesUiState
-    data class Error(val message: String) : FavoritesUiState
-}
-
 class FavoritesViewModel(private val repository: RecipeRepository) : ViewModel() {
     private val _uiState = MutableStateFlow<FavoritesUiState>(FavoritesUiState.Loading)
     val uiState = _uiState.asStateFlow()
@@ -30,4 +24,15 @@ class FavoritesViewModel(private val repository: RecipeRepository) : ViewModel()
             )
         }
     }
+}
+
+sealed interface FavoritesUiState {
+    data object Loading : FavoritesUiState
+    data class Success(
+        val recipes: List<Recipe>
+    ) : FavoritesUiState
+    data object Empty : FavoritesUiState
+    data class Error(
+        val message: String
+    ) : FavoritesUiState
 }

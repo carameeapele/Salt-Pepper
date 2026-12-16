@@ -1,6 +1,7 @@
 package com.example.saltpepper.profile.viewmodel
 
 import com.example.saltpepper.data.recipe.model.Recipe
+import com.example.saltpepper.data.recipe.model.RecipeDetails
 import com.example.saltpepper.data.recipe.repository.RecipeRepository
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -74,5 +75,7 @@ class FavoritesViewModelTest {
         }
 
         override suspend fun getMyRecipes(): Result<List<Recipe>> = error("Unexpected recipes request")
+        override suspend fun getRecipe(recipeId: String): Result<RecipeDetails> =
+            error("Unexpected recipe details request")
     }
 }

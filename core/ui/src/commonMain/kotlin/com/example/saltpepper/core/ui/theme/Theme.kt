@@ -13,7 +13,7 @@ private val LightColorScheme = lightColorScheme(
     primaryContainer = Primary100,
     onPrimaryContainer = Primary900,
 
-    secondary = Secondary500,
+    secondary = Primary700,
     onSecondary = SurfaceLight,
     secondaryContainer = Secondary100,
     onSecondaryContainer = Secondary900,

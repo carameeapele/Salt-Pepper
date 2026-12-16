@@ -17,14 +17,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.saltpepper.core.ui.theme.SaltPepperTheme
+import org.jetbrains.compose.resources.DrawableResource
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 import saltpepper.core.ui.generated.resources.Res
 import saltpepper.core.ui.generated.resources.login_button_text
-import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun PrimaryButton(
@@ -34,8 +35,8 @@ fun PrimaryButton(
     text: String,
     containerColor: Color = MaterialTheme.colorScheme.primary,
     contentColor: Color = MaterialTheme.colorScheme.onPrimary,
-    leftIcon: Painter? = null,
-    rightIcon: Painter? = null,
+    leftIcon: DrawableResource? = null,
+    rightIcon: DrawableResource? = null,
     enabled: Boolean = true,
     isLoading: Boolean = false
 ) {
@@ -66,7 +67,7 @@ fun PrimaryButton(
             ) {
                 if (leftIcon != null) {
                     Icon(
-                        painter = leftIcon,
+                        painter = painterResource(leftIcon),
                         contentDescription = null,
                         modifier = Modifier.size(buttonVariant.iconSize)
                     )
@@ -80,7 +81,7 @@ fun PrimaryButton(
                 if (rightIcon != null) {
                     Spacer(modifier = Modifier.width(8.dp))
                     Icon(
-                        painter = rightIcon,
+                        painter = painterResource(rightIcon),
                         contentDescription = null,
                         modifier = Modifier.size(buttonVariant.iconSize)
                     )
@@ -93,12 +94,24 @@ fun PrimaryButton(
 
 @Preview
 @Composable
-private fun PrimaryButtonPreview() {
+private fun GiantPrimaryButtonPreview() {
     SaltPepperTheme {
         PrimaryButton(
             onClick = { },
             text = stringResource(Res.string.login_button_text),
             buttonVariant = ButtonVariant.GIANT
+        )
+    }
+}
+
+@Preview
+@Composable
+private fun SmallPrimaryButtonPreview() {
+    SaltPepperTheme {
+        PrimaryButton(
+            onClick = { },
+            text = stringResource(Res.string.login_button_text),
+            buttonVariant = ButtonVariant.SMALL
         )
     }
 }

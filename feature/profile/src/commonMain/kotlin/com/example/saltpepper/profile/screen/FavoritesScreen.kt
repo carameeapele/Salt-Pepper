@@ -20,6 +20,8 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import com.example.saltpepper.core.ui.component.button.PrimaryButton
 import com.example.saltpepper.core.ui.component.screen.ErrorScreen
 import com.example.saltpepper.core.ui.component.screen.LoadingScreen
+import com.example.saltpepper.core.ui.component.state.EmptyView
+import com.example.saltpepper.core.ui.icon.SaltPepperIcons
 import com.example.saltpepper.core.ui.theme.SaltPepperTheme
 import com.example.saltpepper.data.recipe.model.Recipe
 import com.example.saltpepper.profile.components.ProfileRecipeCard
@@ -61,11 +63,23 @@ private fun FavoritesScreenContent(
     ) {
         when (state) {
             FavoritesUiState.Loading -> LoadingScreen(modifier = Modifier.weight(1f))
+
             is FavoritesUiState.Error -> ErrorScreen(
                 modifier = Modifier.weight(1f),
                 message = state.message,
                 onRetry = onRetry
             )
+
+            is FavoritesUiState.Empty -> EmptyView(
+                title = stringResource(Res.string.profile_no_favorites),
+                // TODO: change image for empty view in FavoritesScreen
+                imageId = SaltPepperIcons.Calories,
+                isFullSize = true,
+                message = stringResource(Res.string.favorites_empty_description),
+                textButton = stringResource(Res.string.browse_recipes_action),
+                buttonAction = onNavigateToBrowseRecipes
+            )
+
             is FavoritesUiState.Success -> LazyColumn(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
@@ -91,7 +105,9 @@ private fun FavoritesScreenContent(
                         }
                     }
                 } else {
-                    items(state.recipes, key = { it.id }) { ProfileRecipeCard(it) }
+                    items(state.recipes, key = { it.id }) {
+                        ProfileRecipeCard(it)
+                    }
                 }
             }
         }

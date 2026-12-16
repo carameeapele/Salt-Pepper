@@ -29,13 +29,13 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.saltpepper.core.common.model.MealSlot
 import com.example.saltpepper.core.ui.component.button.PrimaryButton
 import com.example.saltpepper.core.ui.theme.SaltPepperTheme
 import com.example.saltpepper.profile.components.HouseholdMemberCounter
 import com.example.saltpepper.profile.components.MealSchedule
 import com.example.saltpepper.profile.components.MultipleSelectionGroup
 import com.example.saltpepper.profile.components.SetupOptionChips
-import com.example.saltpepper.profile.model.MealSlot
 import com.example.saltpepper.profile.model.WeekdayCookingTime
 import com.example.saltpepper.profile.model.WeeklyBudget
 import com.example.saltpepper.profile.viewmodel.HouseholdSetupAfterRegistrationUiState
