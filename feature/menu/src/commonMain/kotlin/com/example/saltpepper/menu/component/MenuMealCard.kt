@@ -17,14 +17,14 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.saltpepper.core.common.model.MealSlot
 import com.example.saltpepper.core.common.model.MealType
 import com.example.saltpepper.core.common.model.WeekDay
+import com.example.saltpepper.core.ui.component.badge.Badge
+import com.example.saltpepper.core.ui.component.badge.BadgeVariant
 import com.example.saltpepper.core.ui.icon.SaltPepperIcons
 import com.example.saltpepper.core.ui.theme.SaltPepperTheme
 import com.example.saltpepper.core.ui.util.label
@@ -86,12 +86,22 @@ fun MenuMealCard(
                     style = MaterialTheme.typography.titleMedium)
             }
             meal.recipe?.totalTimeMinutes?.let {
-                // TODO: when >60 min change to h
-                MenuCardTag(
-                    text = stringResource(Res.string.household_minutes, it),
-                    icon = painterResource(SaltPepperIcons.Clock)
-                )
-                // TODO: add calories
+                Row {
+                    // TODO: when >60 min change to h
+                    Badge(
+                        text = stringResource(Res.string.household_minutes, it),
+                        leftIcon = SaltPepperIcons.Clock,
+                        badgeVariant = BadgeVariant.SMALL
+                    )
+                    Spacer(modifier = modifier.width(8.dp))
+                    // TODO: add calories badge
+                    Badge(
+                        text = "Calories",
+                        leftIcon = SaltPepperIcons.Calories,
+                        badgeVariant = BadgeVariant.SMALL
+                    )
+                }
+
             }
             Row(
                 modifier = modifier.fillMaxWidth(),
@@ -122,28 +132,6 @@ fun MenuMealCard(
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun MenuCardTag(
-    modifier: Modifier = Modifier,
-    text: String,
-    icon: Painter
-) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(
-            painter = icon,
-            contentDescription = text,
-            modifier = modifier.size(16.dp),
-        )
-        Spacer(modifier = modifier.width(4.dp))
-        Text(
-            text = text,
-            style = MaterialTheme.typography.labelMedium
-        )
     }
 }
 

@@ -32,6 +32,7 @@ class RecipeRepositoryImpl(private val remoteDataSource: RecipeRemoteDataSource)
                     RecipeStep(it.index, it.text, it.durationMinutes, it.ovenTemperatureCelsius, it.tip)
                 },
                 notes = recipe.notes,
+                imageUrl = response.imageUrl,
                 nutrition = response.nutrition?.let {
                     RecipeNutrition(
                         calories = it.perServing.kcal,

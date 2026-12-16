@@ -235,6 +235,7 @@
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="recipe_details_title">Recipe details</string>
+    <string name="recipe_image_load_error">Could not load the recipe photo.</string>
     <string name="recipe_details_load_error">Could not load this recipe.</string>
     <string name="recipe_servings">%1$d servings</string>
     <string name="recipe_ingredients">Ingredients</string>

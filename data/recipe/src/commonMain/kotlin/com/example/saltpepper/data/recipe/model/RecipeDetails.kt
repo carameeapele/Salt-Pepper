@@ -11,7 +11,8 @@ data class RecipeDetails(
     val ingredients: List<String>,
     val steps: List<RecipeStep>,
     val notes: String?,
-    val nutrition: RecipeNutrition?
+    val nutrition: RecipeNutrition?,
+    val imageUrl: String? = null
 )
 
 data class RecipeStep(

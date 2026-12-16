@@ -9,12 +9,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-sealed interface RecipeDetailsUiState {
-    data object Loading : RecipeDetailsUiState
-    data class Success(val recipe: RecipeDetails) : RecipeDetailsUiState
-    data class Error(val message: String?) : RecipeDetailsUiState
-}
-
 class RecipeDetailsViewModel(private val repository: RecipeRepository) : ViewModel() {
     private val _uiState = MutableStateFlow<RecipeDetailsUiState>(RecipeDetailsUiState.Loading)
     val uiState = _uiState.asStateFlow()
@@ -35,4 +29,10 @@ class RecipeDetailsViewModel(private val repository: RecipeRepository) : ViewMod
             )
         }
     }
+}
+
+sealed interface RecipeDetailsUiState {
+    data object Loading : RecipeDetailsUiState
+    data class Success(val recipe: RecipeDetails) : RecipeDetailsUiState
+    data class Error(val message: String?) : RecipeDetailsUiState
 }

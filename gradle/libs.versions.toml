@@ -22,9 +22,12 @@ kotlinxCoroutines = "1.9.0"
 kotlinxSerialization = "1.7.3"
 kotlinxDatetime = "0.7.1"
 ktorClient = "3.0.3"
+coil = "3.1.0"
 material = "1.10.0"
 
 [libraries]
+coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" }
+coil-network-ktor3 = { module = "io.coil-kt.coil3:coil-network-ktor3", version.ref = "coil" }
 androidx-material = { module = "androidx.compose.material:material", version.ref = "materialVersion" }
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
 kotlin-testJunit = { module = "org.jetbrains.kotlin:kotlin-test-junit", version.ref = "kotlin" }

@@ -23,9 +23,11 @@ import io.ktor.client.statement.HttpResponse
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.ContentType
 import io.ktor.http.HttpHeaders
+import io.ktor.http.URLBuilder
 import io.ktor.http.appendPathSegments
 import io.ktor.http.contentType
 import io.ktor.http.parseServerSetCookieHeader
+import io.ktor.http.takeFrom
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerializationException
@@ -170,8 +172,13 @@ class KtorSaltPepperApi(
             url { appendPathSegments(recipeId, encodeSlash = true) }
             authorize()
         })
-        json.decodeFromJsonElement<RecipeDetailsApiModel>(
+        val details = json.decodeFromJsonElement<RecipeDetailsApiModel>(
             requireNotNull(response) { "The backend returned no recipe details" }
+        )
+        details.copy(
+            imageUrl = details.imageUrl?.takeIf { it.isNotBlank() }?.let {
+                URLBuilder("$apiUrl/").takeFrom(it).buildString()
+            }
         )
     }
 

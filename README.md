@@ -140,7 +140,9 @@ Tapping a meal card opens a dedicated recipe-details screen using authenticated
 `GET /recipes/{recipe_id}`. A side dish's title opens its own recipe; empty meal
 cards do not navigate. Details include ingredients, ordered preparation steps,
 timing, servings, notes, and nutrition when available, with loading and retryable
-error states. Back returns to the menu.
+error states. The API's optional `image_url` is shown above the title, with an
+image-loading indicator and an explicit photo error if loading fails. Absolute
+and API-relative image URLs are supported. Back returns to the menu.
 
 Menu and Profile share `WeekDay`, `MealType`, and `MealSlot` from
 `core/common/model`. These UI-independent models own backend slot values (such

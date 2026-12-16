@@ -7,7 +7,8 @@ import kotlinx.serialization.Serializable
 data class RecipeDetailsApiModel(
     val id: String,
     val recipe: ExtractedRecipeApiModel,
-    val nutrition: RecipeNutritionApiModel? = null
+    val nutrition: RecipeNutritionApiModel? = null,
+    @SerialName("image_url") val imageUrl: String? = null
 )
 
 @Serializable

@@ -27,6 +27,7 @@ class RecipeDetailsRequestsTest {
         {
           "id":"$id","visibility":"public","is_owner":false,
           "source":null,"created_at":"2026-12-15T12:00:00Z",
+          "image_url":"https://images.example.test/carrots.jpg",
           "recipe":{
             "is_recipe":true,"title":"Roasted carrots","description":"An easy side",
             "servings":2,"total_time_min":30,"difficulty":"facile","cuisine":"francaise",
@@ -52,6 +53,7 @@ class RecipeDetailsRequestsTest {
         withRepository { repository ->
             val recipe = repository.getRecipe(id).getOrThrow()
             assertEquals(id, recipe.id)
+            assertEquals("https://images.example.test/carrots.jpg", recipe.imageUrl)
             assertEquals("Roasted carrots", recipe.title)
             assertEquals("An easy side", recipe.description)
             assertEquals(2, recipe.servings)
@@ -86,8 +88,26 @@ class RecipeDetailsRequestsTest {
             assertNull(recipe.totalTimeMinutes)
             assertNull(recipe.nutrition)
             assertNull(recipe.notes)
+            assertNull(recipe.imageUrl)
             assertTrue(recipe.ingredients.isEmpty())
             assertTrue(recipe.steps.isEmpty())
+        }
+    }
+
+    @Test
+    fun relativeImagePathsAreResolvedAndMissingImagesRemainOptional() = runTest {
+        for ((image, expected) in listOf(
+            "\"/api/photos/carrot\"" to "https://getsaltpepper.fr/api/photos/carrot",
+            "\"photos/carrot\"" to "https://getsaltpepper.fr/api/photos/carrot",
+            "null" to null,
+            "\"\"" to null,
+            "\"   \"" to null
+        )) {
+            withRepository(
+                details.replace("\"https://images.example.test/carrots.jpg\"", image)
+            ) {
+                assertEquals(expected, it.getRecipe(id).getOrThrow().imageUrl)
+            }
         }
     }
 

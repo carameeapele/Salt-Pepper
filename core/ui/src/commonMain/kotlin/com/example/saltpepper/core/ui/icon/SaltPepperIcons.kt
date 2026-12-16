@@ -8,6 +8,7 @@ import saltpepper.core.ui.generated.resources.ic_edit
 import saltpepper.core.ui.generated.resources.ic_fire
 import saltpepper.core.ui.generated.resources.ic_fork_spoon
 import saltpepper.core.ui.generated.resources.ic_home
+import saltpepper.core.ui.generated.resources.ic_image
 import saltpepper.core.ui.generated.resources.ic_lock
 import saltpepper.core.ui.generated.resources.ic_lock_open
 import saltpepper.core.ui.generated.resources.ic_logout
@@ -36,4 +37,6 @@ object SaltPepperIcons {
     val Edit: DrawableResource = Res.drawable.ic_edit
     val Logout: DrawableResource = Res.drawable.ic_logout
     val More: DrawableResource = Res.drawable.ic_more_vert
+    val ArrowBack: DrawableResource = Res.drawable.ic_arrow_left
+    val ImagePlace: DrawableResource = Res.drawable.ic_image
 }
