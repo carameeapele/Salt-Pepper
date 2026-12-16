@@ -7,8 +7,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -34,17 +36,19 @@ fun Stepper(
     value: Int,
     minimum: Int,
     maximum: Int,
-    onChange: (Boolean) -> Unit
+    containerColor: Color = MaterialTheme.colorScheme.background,
+    contentColor: Color = MaterialTheme.colorScheme.onBackground,
+    onChange: (Boolean) -> Unit,
+    valueLabel: String = value.toString()
 ) {
-    val stepperOutline = MaterialTheme.colorScheme.background
     val stepperShape = RoundedCornerShape(8.dp)
 
     Row(
         modifier = Modifier
-            .width(133.dp)
+            .widthIn(min = 133.dp)
             .height(32.dp)
-            .background(color = MaterialTheme.colorScheme.background, shape = stepperShape)
-            .border(width = 1.dp, color = stepperOutline, shape = stepperShape),
+            .background(color = containerColor, shape = stepperShape)
+            .border(width = 1.dp, color = containerColor, shape = stepperShape),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(
@@ -70,17 +74,18 @@ fun Stepper(
             modifier = Modifier
                 .width(1.5.dp)
                 .fillMaxHeight()
-                .background(stepperOutline)
+                .background(containerColor)
         )
 
         Box(
             modifier = Modifier
-                .width(34.dp)
-                .fillMaxHeight(),
+                .widthIn(min = 34.dp)
+                .fillMaxHeight()
+                .padding(horizontal = 4.dp),
             contentAlignment = Alignment.Center
         ) {
             Text(
-                text = value.toString(),
+                text = valueLabel,
                 style = MaterialTheme.typography.bodyMedium,
                 color = Color.Black
             )
@@ -90,7 +95,7 @@ fun Stepper(
             modifier = Modifier
                 .width(1.5.dp)
                 .fillMaxHeight()
-                .background(stepperOutline)
+                .background(containerColor)
         )
 
         Box(

@@ -6,9 +6,9 @@ import androidx.navigation.toRoute
 import com.example.saltpepper.recipes.screen.RecipeDetailsScreen
 import com.example.saltpepper.recipes.screen.RecipesScreen
 
-fun NavGraphBuilder.recipesNavigation() {
+fun NavGraphBuilder.recipesNavigation(onRecipeClick: (String) -> Unit) {
     composable<RecipesDestinations.Recipes> {
-        RecipesScreen()
+        RecipesScreen(onRecipeClick = onRecipeClick)
     }
     composable<RecipesDestinations.Details> { entry ->
         RecipeDetailsScreen(recipeId = entry.toRoute<RecipesDestinations.Details>().recipeId)

@@ -30,6 +30,11 @@ class ProfileViewModelTest {
             }
         override suspend fun getFavorites(): Result<List<Recipe>> =
             error("Profile must not load favorites")
+        override suspend fun getRecipe(recipeId: String): Result<com.example.saltpepper.data.recipe.model.RecipeDetails> =
+            error("Unexpected call")
+        override suspend fun setFavorite(recipeId: String, favorite: Boolean): Result<Unit> =
+            error("Unexpected favorite request")
+        override suspend fun getExploreRecipes(): Result<List<Recipe>> = error("Unexpected explore request")
         override suspend fun getMyRecipes() =
             Result.success(listOf(Recipe("recipe-1", "Soup", 20)))
         override suspend fun updateDisplayName(displayName: String): Result<Unit> = error("Unexpected call")

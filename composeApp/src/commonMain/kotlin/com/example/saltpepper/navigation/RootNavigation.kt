@@ -49,7 +49,7 @@ import saltpepper.core.ui.generated.resources.ok
 @Serializable
 private data object HouseholdSetupDestination
 
-val AppScreenPadding = PaddingValues(horizontal = 24.dp, vertical = 32.dp)
+val AppScreenPadding = PaddingValues(horizontal = 16.dp, vertical = 32.dp)
 
 @Composable
 fun RootNavigation(

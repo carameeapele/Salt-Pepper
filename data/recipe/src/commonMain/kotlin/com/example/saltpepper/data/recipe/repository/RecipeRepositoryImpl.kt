@@ -13,6 +13,9 @@ class RecipeRepositoryImpl(private val remoteDataSource: RecipeRemoteDataSource)
     override suspend fun getMyRecipes(): Result<List<Recipe>> =
         request { remoteDataSource.getMyRecipes() }
 
+    override suspend fun getExploreRecipes(): Result<List<Recipe>> =
+        request { remoteDataSource.getExplore() }
+
     override suspend fun getFavorites(): Result<List<Recipe>> =
         request { remoteDataSource.getFavorites() }
 
@@ -44,6 +47,7 @@ class RecipeRepositoryImpl(private val remoteDataSource: RecipeRemoteDataSource)
                 },
                 notes = recipe.notes,
                 imageUrl = response.imageUrl,
+                isFavorite = response.isFavorite,
                 nutrition = response.nutrition?.let {
                     RecipeNutrition(
                         calories = it.perServing.kcal,
@@ -61,8 +65,17 @@ class RecipeRepositoryImpl(private val remoteDataSource: RecipeRemoteDataSource)
         Result.failure(error)
     }
 
+    override suspend fun setFavorite(recipeId: String, favorite: Boolean): Result<Unit> = try {
+        remoteDataSource.setFavorite(recipeId, favorite)
+        Result.success(Unit)
+    } catch (error: CancellationException) {
+        throw error
+    } catch (error: Exception) {
+        Result.failure(error)
+    }
+
     private suspend fun request(block: suspend () -> List<RecipeApiModel>): Result<List<Recipe>> = try {
-        Result.success(block().map { Recipe(it.id, it.title, it.totalTimeMinutes, it.imageUrl, it.caloriesPerServing) })
+        Result.success(block().map { Recipe(it.id, it.title, it.totalTimeMinutes, it.imageUrl, it.caloriesPerServing, it.sourceAuthor, it.isFavorite) })
     } catch (error: CancellationException) {
         throw error
     } catch (error: Exception) {

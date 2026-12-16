@@ -51,7 +51,9 @@
     <string name="browse_recipes_action">Parcourir les recettes</string>
     <string name="plan_meals_action">Planifier vos repas</string>
     <string name="recipes_screen_title">Recettes</string>
-    <string name="recipes_empty_message">Vos recettes apparaîtront ici.</string>
+    <string name="recipes_load_error">Impossible de charger vos recettes.</string>
+    <string name="recipes_search">Rechercher des recettes</string>
+    <string name="recipes_empty_message">Aucune recette à découvrir pour le moment. Revenez bientôt.</string>
 
     <!--    Menu Screen-->
     <string name="menu_screen_title">Menu</string>
@@ -241,6 +243,9 @@
     <string name="recipe_details_title">Détails de la recette</string>
     <string name="recipe_image_load_error">Impossible de charger la photo de la recette.</string>
     <string name="recipe_details_load_error">Impossible de charger cette recette.</string>
+    <string name="recipe_add_favorite">Ajouter aux favoris</string>
+    <string name="recipe_remove_favorite">Retirer des favoris</string>
+    <string name="recipe_servings_stepper">%1$d pers</string>
     <string name="recipe_servings">%1$d portions</string>
     <string name="recipe_ingredients">Ingrédients</string>
     <string name="recipe_steps">Préparation</string>

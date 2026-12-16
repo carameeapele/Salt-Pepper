@@ -44,5 +44,5 @@ class MenuRepositoryImpl(private val remoteDataSource: MenuRemoteDataSource) : M
         }
     )
 
-    private fun RecipeApiModel.toDomain() = Recipe(id, title, totalTimeMinutes, imageUrl, caloriesPerServing)
+    private fun RecipeApiModel.toDomain() = Recipe(id, title, totalTimeMinutes, imageUrl, caloriesPerServing, sourceAuthor, isFavorite)
 }

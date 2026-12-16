@@ -13,6 +13,7 @@ import com.example.saltpepper.core.session.SessionManager
 import com.example.saltpepper.core.session.SessionUser
 import io.ktor.client.HttpClient
 import io.ktor.client.request.HttpRequestBuilder
+import io.ktor.client.request.delete
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter
 import io.ktor.client.request.patch
@@ -164,6 +165,8 @@ class KtorSaltPepperApi(
 
     override suspend fun getMyRecipes(): List<RecipeApiModel> = recipes("recipes")
 
+    override suspend fun getExploreRecipes(): List<RecipeApiModel> = recipes("recipes/explore")
+
     override suspend fun getFavoriteRecipes(): List<RecipeApiModel> = recipes("recipes/favorites")
 
     override suspend fun getRecipe(recipeId: String): RecipeDetailsApiModel = authenticated {
@@ -180,6 +183,19 @@ class KtorSaltPepperApi(
                 URLBuilder("$apiUrl/").takeFrom(it).buildString()
             }
         )
+    }
+
+    override suspend fun setRecipeFavorite(recipeId: String, favorite: Boolean): Unit = authenticated {
+        require(recipeId.isNotBlank()) { "A recipe ID is required" }
+        val url = "$apiUrl/recipes"
+        val request: HttpRequestBuilder.() -> Unit = {
+            url { appendPathSegments(recipeId, "favorite", encodeSlash = true) }
+            authorize()
+        }
+        readJsonResponse(
+            if (favorite) httpClient.put(url, request) else httpClient.delete(url, request)
+        )
+        Unit
     }
 
     override suspend fun getMenu(week: String): MenuApiModel? = authenticated {
@@ -259,7 +275,9 @@ class KtorSaltPepperApi(
             imageUrl = recipe.stringValue("image_url")?.takeIf { it.isNotBlank() }?.let {
                 URLBuilder("$apiUrl/").takeFrom(it).buildString()
             },
-            caloriesPerServing = (recipe["kcal_per_serving"] as? JsonPrimitive)?.doubleOrNull
+            caloriesPerServing = (recipe["kcal_per_serving"] as? JsonPrimitive)?.doubleOrNull,
+            sourceAuthor = recipe.stringValue("source_author"),
+            isFavorite = (recipe["is_favorite"] as? JsonPrimitive)?.booleanOrNull ?: false
         )
     }
 

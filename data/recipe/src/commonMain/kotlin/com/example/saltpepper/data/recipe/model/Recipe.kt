@@ -5,5 +5,7 @@ data class Recipe(
     val title: String,
     val totalTimeMinutes: Int?,
     val imageUrl: String? = null,
-    val caloriesPerServing: Double? = null
+    val caloriesPerServing: Double? = null,
+    val sourceAuthor: String? = null,
+    val isFavorite: Boolean = false
 )

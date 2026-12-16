@@ -19,7 +19,8 @@ fun NavGraphBuilder.profileNavigation(
     onNavigateToSettings: () -> Unit,
     onNavigateToChangePassword: () -> Unit,
     onPasswordChanged: () -> Unit,
-    onNavigateToFavoriteRecipes: () -> Unit
+    onNavigateToFavoriteRecipes: () -> Unit,
+    onRecipeClick: (String) -> Unit
 ) {
     composable<ProfileDestinations.Profile> {
         ProfileScreen(
@@ -40,7 +41,8 @@ fun NavGraphBuilder.profileNavigation(
     }
     composable<ProfileDestinations.Favorites> {
         FavoritesScreen(
-            onNavigateToBrowseRecipes = onNavigateToBrowseRecipes
+            onNavigateToBrowseRecipes = onNavigateToBrowseRecipes,
+            onRecipeClick = onRecipeClick
         )
     }
     composable<ProfileDestinations.HouseholdEdit> {

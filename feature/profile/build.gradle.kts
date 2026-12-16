@@ -25,6 +25,7 @@ kotlin {
             implementation(project(":data:authentication"))
             implementation(projects.data.profile)
             implementation(projects.data.recipe)
+            implementation(project(":feature:recipes"))
             implementation(project(":feature:shared"))
             implementation(project(":core:ui"))
 

@@ -16,6 +16,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -38,6 +39,7 @@ import com.example.saltpepper.core.common.model.MeasuringUnit
 import com.example.saltpepper.core.ui.component.badge.FilledBadge
 import com.example.saltpepper.core.ui.component.screen.ErrorScreen
 import com.example.saltpepper.core.ui.component.screen.LoadingScreen
+import com.example.saltpepper.core.ui.component.stepper.Stepper
 import com.example.saltpepper.core.ui.icon.SaltPepperIcons
 import com.example.saltpepper.core.ui.theme.SaltPepperTheme
 import com.example.saltpepper.data.recipe.model.Ingredient
@@ -50,6 +52,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 import saltpepper.core.ui.generated.resources.Res
 import saltpepper.core.ui.generated.resources.profile_recipe_minutes
+import saltpepper.core.ui.generated.resources.recipe_add_favorite
 import saltpepper.core.ui.generated.resources.recipe_details_load_error
 import saltpepper.core.ui.generated.resources.recipe_ingredients
 import saltpepper.core.ui.generated.resources.recipe_notes
@@ -57,8 +60,13 @@ import saltpepper.core.ui.generated.resources.recipe_nutrients
 import saltpepper.core.ui.generated.resources.recipe_nutrition
 import saltpepper.core.ui.generated.resources.recipe_nutrition_partial
 import saltpepper.core.ui.generated.resources.recipe_oven_temperature
+import saltpepper.core.ui.generated.resources.recipe_remove_favorite
+import saltpepper.core.ui.generated.resources.recipe_servings_stepper
 import saltpepper.core.ui.generated.resources.recipe_step
 import saltpepper.core.ui.generated.resources.recipe_steps
+
+private const val MIN_SERVINGS = 1
+private const val MAX_SERVINGS = 10
 
 @Composable
 fun RecipeDetailsScreen(
@@ -87,7 +95,8 @@ fun RecipeDetailsScreen(
 
         is RecipeDetailsUiState.Success -> RecipeDetailsContent(
             modifier = modifier,
-            recipe = current.recipe
+            recipe = current.recipe,
+            onToggleFavorite = viewModel::toggleFavorite
         )
     }
 }
@@ -96,8 +105,14 @@ fun RecipeDetailsScreen(
 @Composable
 private fun RecipeDetailsContent(
     modifier: Modifier = Modifier,
-    recipe: RecipeDetails
+    recipe: RecipeDetails,
+    onToggleFavorite: () -> Unit = {}
 ) {
+    // TODO: scale ingredient quantities using the selected servings
+    var servings by rememberSaveable(recipe.id) {
+        mutableStateOf((recipe.servings ?: 2).coerceIn(MIN_SERVINGS, MAX_SERVINGS))
+    }
+
     LazyColumn(
         modifier = modifier.fillMaxSize(),
         contentPadding = PaddingValues(bottom = 24.dp),
@@ -109,18 +124,23 @@ private fun RecipeDetailsContent(
                     model = imageUrl,
                     contentDescription = recipe.title,
                     contentScale = ContentScale.Crop,
-                    modifier = Modifier
+                    modifier = modifier
                         .fillMaxWidth()
                         .aspectRatio(16f / 9f)
                         .clip(MaterialTheme.shapes.large),
                     loading = {
-                        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        Box(
+                            modifier = modifier.fillMaxSize(),
+                            contentAlignment = Alignment.Center
+                        ) {
                             CircularProgressIndicator(Modifier.size(32.dp))
                         }
                     },
                     error = {
                         Box(
-                            Modifier.fillMaxSize().padding(16.dp),
+                            modifier = modifier
+                                .fillMaxSize()
+                                .padding(16.dp),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
@@ -136,55 +156,66 @@ private fun RecipeDetailsContent(
             Column(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Text(
-                    text = recipe.title,
-                    style = MaterialTheme.typography.headlineMediumEmphasized,
-                    modifier = Modifier.semantics { heading() }
-                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = recipe.title,
+                        style = MaterialTheme.typography.headlineSmallEmphasized,
+                        modifier = Modifier
+                            .weight(1f)
+                            .semantics { heading() }
+                    )
+                    IconButton(onClick = onToggleFavorite) {
+                        Icon(
+                            painter = painterResource(
+                                if (recipe.isFavorite) SaltPepperIcons.HeartFilled else SaltPepperIcons.Heart
+                            ),
+                            contentDescription = stringResource(
+                                if (recipe.isFavorite) Res.string.recipe_remove_favorite
+                                else Res.string.recipe_add_favorite
+                            ),
+                            tint = if (recipe.isFavorite) MaterialTheme.colorScheme.primary
+                            else MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
                 if (recipe.description.isNotBlank()) {
                     Text(
                         text = recipe.description,
                         style = MaterialTheme.typography.bodyMedium
                     )
                 }
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    recipe.totalTimeMinutes?.let {
-                        FilledBadge(
-                            text = stringResource(Res.string.profile_recipe_minutes, it),
-                            leftIcon = SaltPepperIcons.Clock,
-                            containerColor = MaterialTheme.colorScheme.primaryContainer,
-                            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-                        )
-                    }
-                    recipe.difficulty?.let {
-                        FilledBadge(
-                            text = it.replaceFirstChar { if (it.isLowerCase()) it.titlecase() else it.toString() },
-                            containerColor = MaterialTheme.colorScheme.primaryContainer,
-                            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-                        )
-                    }
-                    recipe.cuisine?.let {
-                        FilledBadge(
-                            text = it,
-                            containerColor = MaterialTheme.colorScheme.primaryContainer,
-                            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-                        )
-                    }
-                }
+                RecipeBadges(
+                    time = recipe.totalTimeMinutes,
+                    difficulty = recipe.difficulty,
+                    cuisine = recipe.cuisine
+                )
             }
         }
         item(key = "recipe_ingredients") {
             RecipeSection(
                 title = stringResource(Res.string.recipe_ingredients),
                 content = {
-                    RecipeIngredientsSection(
-                        ingredients = recipe.ingredients,
-                        onCheck = {
-                            // TODO: handle checkbox change for ingredients
-                        }
-                    )
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Stepper(
+                            value = servings,
+                            minimum = MIN_SERVINGS,
+                            maximum = MAX_SERVINGS,
+                            containerColor = MaterialTheme.colorScheme.primaryContainer,
+                            valueLabel = stringResource(Res.string.recipe_servings_stepper, servings),
+                            onChange = { increase ->
+                                servings = (servings + if (increase) 1 else -1)
+                                    .coerceIn(MIN_SERVINGS, MAX_SERVINGS)
+                            }
+                        )
+                        RecipeIngredientsSection(
+                            ingredients = recipe.ingredients,
+                            onCheck = {
+                                // TODO: handle checkbox change for ingredients
+                            }
+                        )
+                    }
                 }
             )
         }
@@ -296,6 +327,40 @@ private fun RecipeSection(
         if (expanded) {
             Spacer(modifier = Modifier.size(8.dp))
             content()
+        }
+    }
+}
+
+@Composable
+private fun RecipeBadges(
+    time: Int?,
+    difficulty: String?,
+    cuisine: String?
+) {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        time?.let {
+            FilledBadge(
+                text = stringResource(Res.string.profile_recipe_minutes, it),
+                leftIcon = SaltPepperIcons.Clock,
+                containerColor = MaterialTheme.colorScheme.primaryContainer,
+                contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+            )
+        }
+        difficulty?.let {
+            FilledBadge(
+                text = it.replaceFirstChar { if (it.isLowerCase()) it.titlecase() else it.toString() },
+                containerColor = MaterialTheme.colorScheme.primaryContainer,
+                contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+            )
+        }
+        cuisine?.let {
+            FilledBadge(
+                text = it.replaceFirstChar { if (it.isLowerCase()) it.titlecase() else it.toString() },
+                containerColor = MaterialTheme.colorScheme.primaryContainer,
+                contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+            )
         }
     }
 }

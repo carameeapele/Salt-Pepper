@@ -13,6 +13,7 @@ class FavoritesViewModel(private val repository: RecipeRepository) : ViewModel()
     private val _uiState = MutableStateFlow<FavoritesUiState>(FavoritesUiState.Loading)
     val uiState = _uiState.asStateFlow()
     private var refreshJob: Job? = null
+    private val favoriteJobs = mutableMapOf<String, Job>()
 
     fun refresh() {
         if (refreshJob?.isActive == true) return
@@ -23,6 +24,22 @@ class FavoritesViewModel(private val repository: RecipeRepository) : ViewModel()
                 onFailure = { FavoritesUiState.Error(it.message ?: "Could not load favorites") }
             )
         }
+    }
+
+    fun toggleFavorite(recipe: Recipe) {
+        if (favoriteJobs[recipe.id]?.isActive == true) return
+        val target = !recipe.isFavorite
+        updateFavorite(recipe.id, target)
+        favoriteJobs[recipe.id] = viewModelScope.launch {
+            repository.setFavorite(recipe.id, target).onFailure { updateFavorite(recipe.id, !target) }
+        }
+    }
+
+    private fun updateFavorite(id: String, favorite: Boolean) {
+        val current = _uiState.value as? FavoritesUiState.Success ?: return
+        _uiState.value = FavoritesUiState.Success(
+            current.recipes.map { if (it.id == id) it.copy(isFavorite = favorite) else it }
+        )
     }
 }
 

@@ -24,9 +24,9 @@ import com.example.saltpepper.core.ui.component.state.EmptyView
 import com.example.saltpepper.core.ui.icon.SaltPepperIcons
 import com.example.saltpepper.core.ui.theme.SaltPepperTheme
 import com.example.saltpepper.data.recipe.model.Recipe
-import com.example.saltpepper.profile.components.ProfileRecipeCard
 import com.example.saltpepper.profile.viewmodel.FavoritesUiState
 import com.example.saltpepper.profile.viewmodel.FavoritesViewModel
+import com.example.saltpepper.recipes.component.RecipeCard
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 import saltpepper.core.ui.generated.resources.Res
@@ -37,6 +37,7 @@ import saltpepper.core.ui.generated.resources.profile_no_favorites
 @Composable
 fun FavoritesScreen(
     onNavigateToBrowseRecipes: () -> Unit,
+    onRecipeClick: (String) -> Unit = {},
     viewModel: FavoritesViewModel = koinViewModel()
 ) {
     val state by viewModel.uiState.collectAsState()
@@ -46,6 +47,8 @@ fun FavoritesScreen(
     FavoritesScreenContent(
         state = state,
         onNavigateToBrowseRecipes = onNavigateToBrowseRecipes,
+        onRecipeClick = onRecipeClick,
+        onToggleFavorite = viewModel::toggleFavorite,
         onRetry = viewModel::refresh
     )
 }
@@ -55,6 +58,8 @@ private fun FavoritesScreenContent(
     modifier: Modifier = Modifier,
     state: FavoritesUiState,
     onNavigateToBrowseRecipes: () -> Unit = {},
+    onRecipeClick: (String) -> Unit = {},
+    onToggleFavorite: (Recipe) -> Unit = {},
     onRetry: () -> Unit = {}
 ) {
     Column(
@@ -106,7 +111,11 @@ private fun FavoritesScreenContent(
                     }
                 } else {
                     items(state.recipes, key = { it.id }) {
-                        ProfileRecipeCard(it)
+                        RecipeCard(
+                            recipe = it,
+                            onRecipeClick = onRecipeClick,
+                            onToggleFavorite = onToggleFavorite
+                        )
                     }
                 }
             }

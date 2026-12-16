@@ -78,6 +78,11 @@ fun SaltPepperTypography() = Typography().run {
             fontWeight = FontWeight.Bold,
             fontSize = 24.sp
         ),
+        headlineSmallEmphasized = headlineSmallEmphasized.copy(
+            fontFamily = unboundedFont,
+            fontWeight = FontWeight.Bold,
+            fontSize = 24.sp
+        ),
         titleLarge = titleLarge.copy(
             fontFamily = unboundedFont,
             fontSize = 22.sp
@@ -91,10 +96,10 @@ fun SaltPepperTypography() = Typography().run {
             fontFamily = unboundedFont,
             fontSize = 18.sp
         ),
-        titleMediumEmphasized = titleMedium.copy(
+        titleMediumEmphasized = titleMediumEmphasized.copy(
             fontFamily = unboundedFont,
+            fontWeight = FontWeight.Bold,
             fontSize = 18.sp,
-            fontWeight = FontWeight.Bold
         ),
         titleSmall = titleSmall.copy(
             fontFamily = unboundedFont,

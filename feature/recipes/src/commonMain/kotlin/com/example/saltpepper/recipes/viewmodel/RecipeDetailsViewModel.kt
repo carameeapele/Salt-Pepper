@@ -14,12 +14,14 @@ class RecipeDetailsViewModel(private val repository: RecipeRepository) : ViewMod
     val uiState = _uiState.asStateFlow()
     private var recipeId: String? = null
     private var requestJob: Job? = null
+    private var favoriteJob: Job? = null
 
     fun load(id: String) {
         if (recipeId == id &&
             (requestJob?.isActive == true || _uiState.value is RecipeDetailsUiState.Success)
         ) return
         requestJob?.cancel()
+        favoriteJob?.cancel()
         recipeId = id
         _uiState.value = RecipeDetailsUiState.Loading
         requestJob = viewModelScope.launch {
@@ -27,6 +29,21 @@ class RecipeDetailsViewModel(private val repository: RecipeRepository) : ViewMod
                 onSuccess = { RecipeDetailsUiState.Success(it) },
                 onFailure = { RecipeDetailsUiState.Error(it.message) }
             )
+        }
+    }
+
+    fun toggleFavorite() {
+        val current = (_uiState.value as? RecipeDetailsUiState.Success)?.recipe ?: return
+        if (favoriteJob?.isActive == true) return
+        val target = !current.isFavorite
+        _uiState.value = RecipeDetailsUiState.Success(current.copy(isFavorite = target))
+        favoriteJob = viewModelScope.launch {
+            repository.setFavorite(current.id, target).onFailure {
+                val latest = (_uiState.value as? RecipeDetailsUiState.Success)?.recipe
+                if (latest?.id == current.id) {
+                    _uiState.value = RecipeDetailsUiState.Success(latest.copy(isFavorite = !target))
+                }
+            }
         }
     }
 }

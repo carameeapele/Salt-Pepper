@@ -20,8 +20,10 @@ interface SaltPepperApi {
     suspend fun requestAccountDeletionCode()
     suspend fun deleteAccount(code: String, deleteCreatedRecipes: Boolean)
     suspend fun getMyRecipes(): List<RecipeApiModel>
+    suspend fun getExploreRecipes(): List<RecipeApiModel>
     suspend fun getFavoriteRecipes(): List<RecipeApiModel>
     suspend fun getRecipe(recipeId: String): RecipeDetailsApiModel
+    suspend fun setRecipeFavorite(recipeId: String, favorite: Boolean)
     suspend fun getMenu(week: String): MenuApiModel?
     suspend fun generateMenu(week: String, refresh: Boolean = true): MenuApiModel
     suspend fun setMenuItemLocked(week: String, slot: String, locked: Boolean): MenuApiModel

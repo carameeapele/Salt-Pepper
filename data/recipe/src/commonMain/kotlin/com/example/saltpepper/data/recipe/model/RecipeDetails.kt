@@ -12,7 +12,8 @@ data class RecipeDetails(
     val steps: List<RecipeStep>,
     val notes: String?,
     val nutrition: RecipeNutrition?,
-    val imageUrl: String? = null
+    val imageUrl: String? = null,
+    val isFavorite: Boolean = false
 )
 
 data class RecipeStep(

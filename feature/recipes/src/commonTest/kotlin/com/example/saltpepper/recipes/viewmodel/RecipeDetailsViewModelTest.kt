@@ -93,6 +93,9 @@ class RecipeDetailsViewModelTest {
             )
         }
 
+        override suspend fun setFavorite(recipeId: String, favorite: Boolean): Result<Unit> =
+            error("Unexpected favorite request")
+        override suspend fun getExploreRecipes(): Result<List<Recipe>> = error("Unexpected explore request")
         override suspend fun getMyRecipes(): Result<List<Recipe>> = error("Unexpected list request")
         override suspend fun getFavorites(): Result<List<Recipe>> = error("Unexpected favorites request")
     }

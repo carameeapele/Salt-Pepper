@@ -8,7 +8,9 @@ data class RecipeApiModel(
     val title: String,
     val totalTimeMinutes: Int?,
     val imageUrl: String? = null,
-    val caloriesPerServing: Double? = null
+    val caloriesPerServing: Double? = null,
+    val sourceAuthor: String? = null,
+    val isFavorite: Boolean = false
 )
 
 @Serializable
@@ -16,7 +18,8 @@ data class RecipeDetailsApiModel(
     val id: String,
     val recipe: ExtractedRecipeApiModel,
     val nutrition: RecipeNutritionApiModel? = null,
-    @SerialName("image_url") val imageUrl: String? = null
+    @SerialName("image_url") val imageUrl: String? = null,
+    @SerialName("is_favorite") val isFavorite: Boolean = false
 )
 
 @Serializable

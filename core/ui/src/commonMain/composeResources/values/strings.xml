@@ -50,7 +50,9 @@
     <string name="browse_recipes_action">Browse recipes</string>
     <string name="plan_meals_action">Plan your meals</string>
     <string name="recipes_screen_title">Recipes</string>
-    <string name="recipes_empty_message">Your recipes will appear here.</string>
+    <string name="recipes_load_error">Could not load your recipes.</string>
+    <string name="recipes_search">Search recipes</string>
+    <string name="recipes_empty_message">No recipes to explore yet. Check back soon.</string>
 
     <!--    Menu Screen-->
     <string name="menu_screen_title">Menu</string>
@@ -240,6 +242,9 @@
     <string name="recipe_details_title">Recipe details</string>
     <string name="recipe_image_load_error">Could not load the recipe photo.</string>
     <string name="recipe_details_load_error">Could not load this recipe.</string>
+    <string name="recipe_add_favorite">Add to favorites</string>
+    <string name="recipe_remove_favorite">Remove from favorites</string>
+    <string name="recipe_servings_stepper">%1$d serv.</string>
     <string name="recipe_servings">%1$d servings</string>
     <string name="recipe_ingredients">Ingredients</string>
     <string name="recipe_steps">Preparation</string>

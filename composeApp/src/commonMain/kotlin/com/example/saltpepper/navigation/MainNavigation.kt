@@ -72,7 +72,11 @@ fun MainNavigation(
             onNavigateToBrowseRecipes = { navController.navigateToSection(MainNavigationDestinations.RECIPES) },
             onPlanMeals = { navController.navigateToSection(MainNavigationDestinations.MENU) }
         )
-        recipesNavigation()
+        recipesNavigation(
+            onRecipeClick = { recipeId ->
+                navController.navigate(RecipesDestinations.Details(recipeId)) { launchSingleTop = true }
+            }
+        )
         menuNavigation(
             onEditMenuPlan = {
                 navController.navigate(ProfileDestinations.HouseholdEdit) { launchSingleTop = true }
@@ -93,7 +97,10 @@ fun MainNavigation(
             onNavigateToSettings = { navController.navigate(ProfileDestinations.Settings) { launchSingleTop = true } },
             onNavigateToChangePassword = { navController.navigate(ProfileDestinations.ChangePassword) { launchSingleTop = true } },
             onPasswordChanged = { navController.popBackStack(ProfileDestinations.Settings, inclusive = false) },
-            onNavigateToFavoriteRecipes = { navController.navigate(ProfileDestinations.Favorites) { launchSingleTop = true } }
+            onNavigateToFavoriteRecipes = { navController.navigate(ProfileDestinations.Favorites) { launchSingleTop = true } },
+            onRecipeClick = { recipeId ->
+                navController.navigate(RecipesDestinations.Details(recipeId)) { launchSingleTop = true }
+            }
         )
     }
 }

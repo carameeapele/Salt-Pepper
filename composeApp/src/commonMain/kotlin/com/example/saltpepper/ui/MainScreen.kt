@@ -61,7 +61,8 @@ fun MainScreen(
         },
         bottomBar = {
             if (backStackEntry?.destination?.hasRoute<ProfileDestinations.HouseholdEdit>() != true &&
-                backStackEntry?.destination?.hasRoute<RecipesDestinations.Details>() != true
+                backStackEntry?.destination?.hasRoute<RecipesDestinations.Details>() != true &&
+                backStackEntry?.destination?.hasRoute<ProfileDestinations.Favorites>() != true
             ) {
                 MainNavigationBottomBar(
                     selectedSection = backStackEntry?.destination?.mainSection(),
