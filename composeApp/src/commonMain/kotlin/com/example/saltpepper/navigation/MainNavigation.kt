@@ -16,12 +16,16 @@ import com.example.saltpepper.menu.navigation.MenuDestinations
 import com.example.saltpepper.menu.navigation.menuNavigation
 import com.example.saltpepper.profile.navigation.ProfileDestinations
 import com.example.saltpepper.profile.navigation.profileNavigation
+import com.example.saltpepper.profile.viewmodel.HouseholdSetupAfterRegistrationViewModel
 import com.example.saltpepper.recipes.navigation.RecipesDestinations
 import com.example.saltpepper.recipes.navigation.recipesNavigation
 import kotlinx.serialization.Serializable
 import org.jetbrains.compose.resources.StringResource
 import saltpepper.core.ui.generated.resources.Res
+import saltpepper.core.ui.generated.resources.change_password_title
+import saltpepper.core.ui.generated.resources.edit_household
 import saltpepper.core.ui.generated.resources.profile_favorites_card_title
+import saltpepper.core.ui.generated.resources.recipe_details_title
 import saltpepper.core.ui.generated.resources.settings_title
 
 @Serializable
@@ -32,7 +36,7 @@ fun MainNavigation(
     navController: NavHostController,
     onLogout: () -> Unit,
     onAccountDeleted: () -> Unit,
-    onHouseholdEdit: () -> Unit,
+    householdSetupViewModel: HouseholdSetupAfterRegistrationViewModel,
     modifier: Modifier = Modifier
 ) {
     NavHost(
@@ -69,13 +73,26 @@ fun MainNavigation(
             onPlanMeals = { navController.navigateToSection(MainNavigationDestinations.MENU) }
         )
         recipesNavigation()
-        menuNavigation()
+        menuNavigation(
+            onEditMenuPlan = {
+                navController.navigate(ProfileDestinations.HouseholdEdit) { launchSingleTop = true }
+            },
+            onRecipeClick = { recipeId ->
+                navController.navigate(RecipesDestinations.Details(recipeId)) { launchSingleTop = true }
+            }
+        )
         profileNavigation(
             onLogout = onLogout,
             onAccountDeleted = onAccountDeleted,
-            onHouseholdEdit = onHouseholdEdit,
+            onHouseholdEdit = {
+                navController.navigate(ProfileDestinations.HouseholdEdit) { launchSingleTop = true }
+            },
+            householdSetupViewModel = householdSetupViewModel,
+            onHouseholdEditFinished = { navController.popBackStack() },
             onNavigateToBrowseRecipes = { navController.navigateToSection(MainNavigationDestinations.HOME) },
             onNavigateToSettings = { navController.navigate(ProfileDestinations.Settings) { launchSingleTop = true } },
+            onNavigateToChangePassword = { navController.navigate(ProfileDestinations.ChangePassword) { launchSingleTop = true } },
+            onPasswordChanged = { navController.popBackStack(ProfileDestinations.Settings, inclusive = false) },
             onNavigateToFavoriteRecipes = { navController.navigate(ProfileDestinations.Favorites) { launchSingleTop = true } }
         )
     }
@@ -89,14 +106,19 @@ internal fun NavDestination.mainSection(): MainNavigationDestinations? =
             destination.hasRoute<MenuDestinations.Menu>() -> MainNavigationDestinations.MENU
             destination.hasRoute<ProfileDestinations.Profile>() -> MainNavigationDestinations.PROFILE
             destination.hasRoute<ProfileDestinations.Settings>() -> MainNavigationDestinations.PROFILE
+            destination.hasRoute<ProfileDestinations.ChangePassword>() -> MainNavigationDestinations.PROFILE
             destination.hasRoute<ProfileDestinations.Favorites>() -> MainNavigationDestinations.PROFILE
+            destination.hasRoute<ProfileDestinations.HouseholdEdit>() -> MainNavigationDestinations.PROFILE
             else -> null
         }
     }
 
 internal fun NavDestination.nestedScreenTitle(): StringResource? = when {
+    hasRoute<RecipesDestinations.Details>() -> Res.string.recipe_details_title
     hasRoute<ProfileDestinations.Settings>() -> Res.string.settings_title
+    hasRoute<ProfileDestinations.ChangePassword>() -> Res.string.change_password_title
     hasRoute<ProfileDestinations.Favorites>() -> Res.string.profile_favorites_card_title
+    hasRoute<ProfileDestinations.HouseholdEdit>() -> Res.string.edit_household
     else -> null
 }
 
@@ -118,8 +140,7 @@ internal fun NavHostController.navigateToSection(section: MainNavigationDestinat
         MainNavigationDestinations.PROFILE -> ProfileDestinations.Profile
     }
     navigate(route) {
-        popUpTo(graph.findStartDestination().id) { saveState = true }
+        popUpTo(graph.findStartDestination().id)
         launchSingleTop = true
-        restoreState = true
     }
 }

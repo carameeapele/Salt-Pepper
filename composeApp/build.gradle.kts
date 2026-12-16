@@ -62,6 +62,7 @@ kotlin {
             implementation(projects.data.authentication)
             implementation(projects.data.profile)
             implementation(projects.data.recipe)
+            implementation(projects.data.menu)
 
             // Feature
             implementation(projects.feature.shared)

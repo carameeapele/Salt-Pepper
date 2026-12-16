@@ -3,6 +3,7 @@ package com.example.saltpepper.core.ui.component.textfield
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -23,20 +24,18 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.saltpepper.core.ui.theme.SaltPepperTheme
+import org.jetbrains.compose.resources.stringResource
 import saltpepper.core.ui.generated.resources.Res
 import saltpepper.core.ui.generated.resources.email_label
 import saltpepper.core.ui.generated.resources.email_placeholder
 import saltpepper.core.ui.generated.resources.password_label
 import saltpepper.core.ui.generated.resources.password_placeholder
-import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun CustomOutlinedTextField(
@@ -70,8 +69,7 @@ fun CustomOutlinedTextField(
                     MaterialTheme.colorScheme.error
                 else
                     MaterialTheme.colorScheme.outline,
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Medium,
+                style = MaterialTheme.typography.bodySmall,
                 modifier = Modifier.padding(bottom = 8.dp)
             )
         }
@@ -83,13 +81,13 @@ fun CustomOutlinedTextField(
                 if (placeholder != null) {
                     Text(
                         text = placeholder,
-                        color = MaterialTheme.colorScheme.outline,
-                        fontSize = 16.sp
+                        style = MaterialTheme.typography.bodyMedium
                     )
                 }
             },
             leadingIcon = if (leadingIcon != null) {{
                 Icon(
+                    modifier = Modifier.size(20.dp),
                     imageVector = leadingIcon,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary
@@ -100,6 +98,7 @@ fun CustomOutlinedTextField(
                     {
                         IconButton(onClick = { textVisibility = !textVisibility }) {
                             Icon(
+                                modifier = Modifier.size(20.dp),
                                 imageVector = if (textVisibility)
                                     Icons.Outlined.VisibilityOff
                                 else
@@ -142,8 +141,8 @@ fun CustomOutlinedTextField(
             Text(
                 text = helperText,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                fontSize = 14.sp,
-                modifier = Modifier.padding(top = 4.dp)
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.padding(top = 8.dp)
             )
         }
     }

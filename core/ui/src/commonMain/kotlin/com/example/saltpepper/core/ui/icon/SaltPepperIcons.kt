@@ -1,0 +1,42 @@
+package com.example.saltpepper.core.ui.icon
+
+import org.jetbrains.compose.resources.DrawableResource
+import saltpepper.core.ui.generated.resources.Res
+import saltpepper.core.ui.generated.resources.ic_arrow_left
+import saltpepper.core.ui.generated.resources.ic_clock
+import saltpepper.core.ui.generated.resources.ic_edit
+import saltpepper.core.ui.generated.resources.ic_fire
+import saltpepper.core.ui.generated.resources.ic_fork_spoon
+import saltpepper.core.ui.generated.resources.ic_home
+import saltpepper.core.ui.generated.resources.ic_image
+import saltpepper.core.ui.generated.resources.ic_lock
+import saltpepper.core.ui.generated.resources.ic_lock_open
+import saltpepper.core.ui.generated.resources.ic_logout
+import saltpepper.core.ui.generated.resources.ic_menu_book
+import saltpepper.core.ui.generated.resources.ic_more_vert
+import saltpepper.core.ui.generated.resources.ic_profile
+import saltpepper.core.ui.generated.resources.ic_regenerate
+import saltpepper.core.ui.generated.resources.ic_search
+import saltpepper.core.ui.generated.resources.logomark
+import saltpepper.core.ui.generated.resources.logosp
+
+object SaltPepperIcons {
+    val ArrowLeft: DrawableResource = Res.drawable.ic_arrow_left
+    val ForkSpoon: DrawableResource = Res.drawable.ic_fork_spoon
+    val Home: DrawableResource = Res.drawable.ic_home
+    val MenuBook: DrawableResource = Res.drawable.ic_menu_book
+    val Logomark: DrawableResource = Res.drawable.logomark
+    val Logo: DrawableResource = Res.drawable.logosp
+    val Profile: DrawableResource = Res.drawable.ic_profile
+    val Clock: DrawableResource = Res.drawable.ic_clock
+    val Calories: DrawableResource = Res.drawable.ic_fire
+    val Lock: DrawableResource = Res.drawable.ic_lock
+    val LockOpen: DrawableResource = Res.drawable.ic_lock_open
+    val Regenerate: DrawableResource = Res.drawable.ic_regenerate
+    val Search: DrawableResource = Res.drawable.ic_search
+    val Edit: DrawableResource = Res.drawable.ic_edit
+    val Logout: DrawableResource = Res.drawable.ic_logout
+    val More: DrawableResource = Res.drawable.ic_more_vert
+    val ArrowBack: DrawableResource = Res.drawable.ic_arrow_left
+    val ImagePlace: DrawableResource = Res.drawable.ic_image
+}

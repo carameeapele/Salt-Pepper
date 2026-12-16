@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -27,7 +28,6 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.toRoute
 import com.example.saltpepper.authentication.navigation.AuthDestinations
 import com.example.saltpepper.authentication.navigation.authNavigation
 import com.example.saltpepper.data.authentication.repository.AuthRepository
@@ -47,7 +47,7 @@ import saltpepper.core.ui.generated.resources.logout_error_message
 import saltpepper.core.ui.generated.resources.ok
 
 @Serializable
-private data class HouseholdSetupDestination(val fromProfile: Boolean = false)
+private data object HouseholdSetupDestination
 
 val AppScreenPadding = PaddingValues(horizontal = 24.dp, vertical = 32.dp)
 
@@ -63,7 +63,7 @@ fun RootNavigation(
         NavHost(
             navController = navController,
             startDestination = SplashDestination,
-            modifier = if (isMainDestination) Modifier else Modifier.padding(AppScreenPadding),
+            modifier = if (isMainDestination) Modifier else Modifier.safeDrawingPadding().padding(AppScreenPadding),
             enterTransition = { slideInHorizontally(initialOffsetX = { it }) },
             exitTransition = { slideOutHorizontally(targetOffsetX = { -it }) },
             popEnterTransition = { slideInHorizontally(initialOffsetX = { -it }) },
@@ -106,7 +106,7 @@ fun RootNavigation(
                 },
                 onRegisterSuccess = {
                     setupViewModel.reset()
-                    navController.navigate(HouseholdSetupDestination()) {
+                    navController.navigate(HouseholdSetupDestination) {
                         popUpTo(AuthDestinations.Landing) { inclusive = true }
                     }
                 },
@@ -115,17 +115,12 @@ fun RootNavigation(
                     navController.popBackStack()
                 }
             )
-            composable<HouseholdSetupDestination> { entry ->
-                val destination = entry.toRoute<HouseholdSetupDestination>()
+            composable<HouseholdSetupDestination> {
                 HouseholdSetupAfterRegistrationScreen(
                     viewModel = setupViewModel,
                     onExit = {
-                        if (destination.fromProfile) {
-                            navController.popBackStack()
-                        } else {
-                            navController.navigate(MainDestination) {
-                                popUpTo<HouseholdSetupDestination> { inclusive = true }
-                            }
+                        navController.navigate(MainDestination) {
+                            popUpTo<HouseholdSetupDestination> { inclusive = true }
                         }
                     }
                 )
@@ -150,10 +145,7 @@ fun RootNavigation(
                     }
                 }
                 MainScreen(
-                    onHouseholdEdit = {
-                        setupViewModel.start()
-                        navController.navigate(HouseholdSetupDestination(fromProfile = true))
-                    },
+                    householdSetupViewModel = setupViewModel,
                     onAccountDeleted = {
                         setupViewModel.reset()
                         navController.navigate(AuthDestinations.Landing) {

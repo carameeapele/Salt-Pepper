@@ -1,11 +1,7 @@
 package com.example.saltpepper.navigation
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.MenuBook
-import androidx.compose.material.icons.filled.Restaurant
-import androidx.compose.material.icons.outlined.Face
-import androidx.compose.material.icons.outlined.Home
-import androidx.compose.ui.graphics.vector.ImageVector
+import com.example.saltpepper.core.ui.icon.SaltPepperIcons
+import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
 import saltpepper.core.ui.generated.resources.Res
 import saltpepper.core.ui.generated.resources.home_tab
@@ -14,23 +10,23 @@ import saltpepper.core.ui.generated.resources.profile_tab
 import saltpepper.core.ui.generated.resources.recipes_tab
 
 enum class MainNavigationDestinations(
-    val icon: ImageVector,
+    val icon: DrawableResource,
     val label: StringResource
 ) {
     HOME(
-        icon = Icons.Outlined.Home,
+        icon = SaltPepperIcons.Home,
         label = Res.string.home_tab
     ),
     MENU(
-        icon = Icons.AutoMirrored.Outlined.MenuBook,
+        icon = SaltPepperIcons.MenuBook,
         label = Res.string.menu_tab
     ),
     RECIPES(
-        icon = Icons.Filled.Restaurant,
+        icon = SaltPepperIcons.ForkSpoon,
         label = Res.string.recipes_tab
     ),
     PROFILE(
-        icon = Icons.Outlined.Face,
+        icon = SaltPepperIcons.Profile,
         label = Res.string.profile_tab
     )
 }

@@ -52,8 +52,23 @@
     <string name="plan_meals_action">Planifier vos repas</string>
     <string name="recipes_screen_title">Recettes</string>
     <string name="recipes_empty_message">Vos recettes apparaîtront ici.</string>
+
+    <!--    Menu Screen-->
     <string name="menu_screen_title">Menu</string>
+    <string name="menu_more_actions">Plus d’actions pour le menu</string>
     <string name="menu_empty_message">Vos menus apparaîtront ici.</string>
+    <string name="menu_week_range">Semaine du %1$s au %2$s</string>
+    <string name="month_day">%2$d %1$s</string>
+    <string name="plan_my_menu">Planifier mon menu</string>
+    <string name="plan_menu_again">Planifier à nouveau</string>
+    <string name="edit">Modifier</string>
+    <string name="household_settings">Paramètres du foyer</string>
+    <string name="keep">Garder</string>
+    <string name="kept">Gardé</string>
+    <string name="replace">Remplacer</string>
+    <string name="replace_later">Le remplacement d’un plat sera bientôt disponible.</string>
+    <string name="menu_empty_meal">Aucun plat prévu</string>
+    <string name="menu_slot_and_serving">%1$s · POUR %2$d</string>
 
     // Profile
     <string name="profile_screen_title">Profil</string>
@@ -67,7 +82,7 @@
     <string name="delete_account_code_sent">Saisissez le code à six chiffres reçu par e-mail pour supprimer définitivement votre compte.</string>
     <string name="delete_created_recipes_label">Supprimer aussi les recettes que j’ai créées</string>
     <string name="logout_error_message">Vous avez été déconnecté localement, mais le serveur n’a pas pu être averti.</string>
-    <string name="setup_settings">Modifier le foyer</string>
+    <string name="edit_household">Modifier le foyer</string>
     <string name="setup_skip">Plus tard</string>
     <string name="setup_next">Continuer</string>
     <string name="setup_finish">Terminer</string>
@@ -83,6 +98,57 @@
     <string name="setup_multiple">Sélectionnez les options qui vous correspondent, ou aucune si vous n’avez pas de préférence.</string>
     <string name="setup_session_notice">Aperçu : vos choix restent uniquement dans cette session et ne sont pas encore enregistrés sur votre compte. Retrouvez ce parcours dans Profil.</string>
     <string name="setup_diets">Régimes alimentaires</string>
+
+    <!--    Household Edit Screen-->
+    <string name="household_members">Membres du foyer</string>
+    <string name="household_schedule">Planning des repas</string>
+    <string name="household_schedule_description">Sélectionnez les repas à planifier chaque semaine. Faites défiler le tableau horizontalement du lundi au dimanche.</string>
+    <string name="household_monday">Lun</string>
+    <string name="weekday_monday">Lundi</string>
+    <string name="weekday_tuesday">Mardi</string>
+    <string name="weekday_wednesday">Mercredi</string>
+    <string name="weekday_thursday">Jeudi</string>
+    <string name="weekday_friday">Vendredi</string>
+    <string name="weekday_saturday">Samedi</string>
+    <string name="weekday_sunday">Dimanche</string>
+    <string name="household_tuesday">Mar</string>
+    <string name="household_wednesday">Mer</string>
+    <string name="household_thursday">Jeu</string>
+    <string name="household_friday">Ven</string>
+    <string name="household_saturday">Sam</string>
+    <string name="household_sunday">Dim</string>
+    <string name="household_breakfast">Petit-déj</string>
+    <string name="household_lunch">Déjeuner</string>
+    <string name="household_dinner">Dîner</string>
+    <string name="household_meal_cell">%1$s, %2$s</string>
+    <string name="household_cooking_time">Temps de cuisine en semaine</string>
+    <string name="household_minutes">%1$d min</string>
+    <string name="household_no_limit">Sans limite</string>
+    <string name="household_no_pork">Sans porc</string>
+    <string name="household_diet_goals">Allergies et objectifs alimentaires</string>
+    <string name="household_goals">Objectifs alimentaires</string>
+    <string name="household_goal_balance">Alimentation équilibrée</string>
+    <string name="household_goal_savings">Faire des économies</string>
+    <string name="household_goal_quick">Repas rapides</string>
+    <string name="household_goal_less_meat">Moins de viande</string>
+    <string name="household_goal_batch">Batch cooking</string>
+    <string name="household_goal_discovery">Découvrir de nouvelles saveurs</string>
+    <string name="household_goal_less_waste">Réduire le gaspillage</string>
+    <string name="household_equipment">Équipement de cuisine</string>
+    <string name="household_oven">Four</string>
+    <string name="household_microwave">Micro-ondes</string>
+    <string name="household_blender">Mixeur</string>
+    <string name="household_food_processor">Robot cuiseur</string>
+    <string name="household_air_fryer">Friteuse à air</string>
+    <string name="household_pressure_cooker">Autocuiseur</string>
+    <string name="household_budget">Budget et courses</string>
+    <string name="household_budget_weekly">Budget de courses hebdomadaire</string>
+    <string name="household_euros">%1$d EUR</string>
+    <string name="household_no_budget">Sans budget</string>
+    <string name="household_other_amount">Autre montant</string>
+    <string name="household_budget_amount">Montant hebdomadaire (EUR)</string>
+    <string name="household_budget_error">Saisissez un montant entier entre 10 et 1 000 EUR.</string>
+    <string name="household_done">Terminer</string>
     <string name="setup_health">Préférences de santé et de nutrition</string>
     <string name="setup_allergies">Allergies et intolérances</string>
     <string name="setup_cuisines">Cuisines préférées</string>
@@ -147,9 +213,38 @@
     <string name="month_october">octobre</string>
     <string name="month_november">novembre</string>
     <string name="month_december">décembre</string>
+
+    // Account settings
+    <string name="login_settings_seciton_title">Paramètres de connexion et de sécurité</string>
+    <string name="change_password_button">Changer le mot de passe</string>
+    <string name="change_password_title">Changer le mot de passe</string>
+    <string name="password_method_current">Mot de passe actuel</string>
+    <string name="password_method_code">Code par e-mail</string>
+    <string name="password_code_label">Code</string>
+    <string name="password_change_settings_send_code">Recevoir plutôt un code par e-mail</string>
+    <string name="password_code_sent">Un code a été envoyé à votre adresse e-mail.</string>
+    <string name="new_password_label">Nouveau mot de passe</string>
+    <string name="confirm_new_password_label">Confirmer le nouveau mot de passe</string>
+    <string name="password_save">Enregistrer</string>
+    <string name="password_cancel">Annuler</string>
+    <string name="password_changed_message">Mot de passe mis à jour. Les autres appareils ont été déconnectés.</string>
+    <string name="password_done">OK</string>
+    <string name="login_security_title">Connexion et sécurité</string>
     <string name="settings_title">Paramètres</string>
     <string name="theme_mode">Thème</string>
     <string name="theme_system">Système</string>
     <string name="theme_light">Clair</string>
     <string name="theme_dark">Sombre</string>
+    <string name="recipe_details_title">Détails de la recette</string>
+    <string name="recipe_image_load_error">Impossible de charger la photo de la recette.</string>
+    <string name="recipe_details_load_error">Impossible de charger cette recette.</string>
+    <string name="recipe_servings">%1$d portions</string>
+    <string name="recipe_ingredients">Ingrédients</string>
+    <string name="recipe_steps">Préparation</string>
+    <string name="recipe_step">Étape %1$d</string>
+    <string name="recipe_oven_temperature">Four : %1$d °C</string>
+    <string name="recipe_notes">Notes</string>
+    <string name="recipe_nutrition">Nutrition par portion</string>
+    <string name="recipe_nutrients">%1$s kcal · Protéines : %2$s g · Glucides : %3$s g · Lipides : %4$s g</string>
+    <string name="recipe_nutrition_partial">Estimation partielle : les données nutritionnelles ne sont pas disponibles pour tous les ingrédients.</string>
 </resources>

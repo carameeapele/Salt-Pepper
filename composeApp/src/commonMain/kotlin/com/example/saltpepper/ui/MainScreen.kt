@@ -13,7 +13,6 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -21,6 +20,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.saltpepper.core.ui.component.topbar.NavigationTopBar
@@ -31,13 +31,17 @@ import com.example.saltpepper.navigation.MainNavigationDestinations
 import com.example.saltpepper.navigation.mainSection
 import com.example.saltpepper.navigation.navigateToSection
 import com.example.saltpepper.navigation.nestedScreenTitle
+import com.example.saltpepper.profile.navigation.ProfileDestinations
+import com.example.saltpepper.profile.viewmodel.HouseholdSetupAfterRegistrationViewModel
+import com.example.saltpepper.recipes.navigation.RecipesDestinations
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun MainScreen(
     onLogout: () -> Unit,
     onAccountDeleted: () -> Unit,
-    onHouseholdEdit: () -> Unit,
+    householdSetupViewModel: HouseholdSetupAfterRegistrationViewModel,
     modifier: Modifier = Modifier
 ) {
     val navController = rememberNavController()
@@ -56,27 +60,34 @@ fun MainScreen(
             }
         },
         bottomBar = {
-            MainNavigationBottomBar(
-                selectedSection = backStackEntry?.destination?.mainSection(),
-                onSectionSelected = { navController.navigateToSection(it) }
-            )
+            if (backStackEntry?.destination?.hasRoute<ProfileDestinations.HouseholdEdit>() != true &&
+                backStackEntry?.destination?.hasRoute<RecipesDestinations.Details>() != true
+            ) {
+                MainNavigationBottomBar(
+                    selectedSection = backStackEntry?.destination?.mainSection(),
+                    onSectionSelected = { navController.navigateToSection(it) }
+                )
+            }
         }
     ) { contentPadding ->
         MainNavigation(
             navController = navController,
             onLogout = onLogout,
             onAccountDeleted = onAccountDeleted,
-            onHouseholdEdit = onHouseholdEdit,
+            householdSetupViewModel = householdSetupViewModel,
             modifier = Modifier.fillMaxSize()
                 .padding(contentPadding)
                 .padding(
                     if (nestedTitle != null) {
                         PaddingValues(
                             start = AppScreenPadding.calculateStartPadding(LayoutDirection.Ltr),
-                            end = AppScreenPadding.calculateEndPadding(LayoutDirection.Ltr),
-                            bottom = AppScreenPadding.calculateBottomPadding()
+                            end = AppScreenPadding.calculateEndPadding(LayoutDirection.Ltr)
                         )
-                    } else AppScreenPadding
+                    } else PaddingValues(
+                        start = AppScreenPadding.calculateStartPadding(LayoutDirection.Ltr),
+                        end = AppScreenPadding.calculateEndPadding(LayoutDirection.Ltr),
+                        top = AppScreenPadding.calculateTopPadding()
+                    )
                 )
                 .consumeWindowInsets(contentPadding)
         )
@@ -100,16 +111,10 @@ fun MainNavigationBottomBar(
                 selected = selectedSection == destination,
                 onClick = { onSectionSelected(destination) },
                 icon = { Icon(
-                    imageVector = destination.icon,
-                    contentDescription = null,
+                    painter = painterResource(destination.icon),
+                    contentDescription = label.toString(),
                     modifier = Modifier.size(28.dp)
                 ) },
-                label = {
-                    Text(
-                        text = stringResource(label),
-                        style = MaterialTheme.typography.labelSmall
-                    )
-                },
                 colors = NavigationBarItemDefaults.colors(
                     selectedIconColor = MaterialTheme.colorScheme.primary,
                     selectedTextColor = MaterialTheme.colorScheme.primary,

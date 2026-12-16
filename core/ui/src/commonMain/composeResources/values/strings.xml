@@ -51,8 +51,23 @@
     <string name="plan_meals_action">Plan your meals</string>
     <string name="recipes_screen_title">Recipes</string>
     <string name="recipes_empty_message">Your recipes will appear here.</string>
+
+    <!--    Menu Screen-->
     <string name="menu_screen_title">Menu</string>
+    <string name="menu_more_actions">More menu actions</string>
     <string name="menu_empty_message">Your meal plans will appear here.</string>
+    <string name="menu_week_range">Week of %1$s to %2$s</string>
+    <string name="month_day">%1$s %2$d</string>
+    <string name="plan_my_menu">Plan my menu</string>
+    <string name="plan_menu_again">Plan again</string>
+    <string name="edit">Edit</string>
+    <string name="household_settings">Household settings</string>
+    <string name="keep">Keep</string>
+    <string name="kept">Locked</string>
+    <string name="replace">Replace</string>
+    <string name="replace_later">Replacing a dish is coming soon.</string>
+    <string name="menu_empty_meal">No dish planned</string>
+    <string name="menu_slot_and_serving">%1$s · FOR %2$d</string>
 
     // Profile
     <string name="profile_screen_title">Profile</string>
@@ -66,7 +81,7 @@
     <string name="delete_account_code_sent">Enter the six-digit code sent to your email to permanently delete your account.</string>
     <string name="delete_created_recipes_label">Also delete recipes I created</string>
     <string name="logout_error_message">You were signed out locally, but the server could not be notified.</string>
-    <string name="setup_settings">Edit household</string>
+    <string name="edit_household">Edit household</string>
     <string name="setup_skip">Skip for now</string>
     <string name="setup_next">Continue</string>
     <string name="setup_finish">Finish</string>
@@ -82,6 +97,57 @@
     <string name="setup_multiple">Choose any that apply, or leave empty for no preference.</string>
     <string name="setup_session_notice">Preview: choices stay in this session only and are not saved to your account yet. You can revisit this flow from Profile.</string>
     <string name="setup_diets">Diet preferences</string>
+
+    <!--    Household Edit Screen-->
+    <string name="household_members">Household members</string>
+    <string name="household_schedule">Menu schedule</string>
+    <string name="household_schedule_description">Select the meals to plan each week. Swipe the table horizontally to see Monday through Sunday.</string>
+    <string name="household_monday">Mon</string>
+    <string name="weekday_monday">Monday</string>
+    <string name="weekday_tuesday">Tuesday</string>
+    <string name="weekday_wednesday">Wednesday</string>
+    <string name="weekday_thursday">Thursday</string>
+    <string name="weekday_friday">Friday</string>
+    <string name="weekday_saturday">Saturday</string>
+    <string name="weekday_sunday">Sunday</string>
+    <string name="household_tuesday">Tue</string>
+    <string name="household_wednesday">Wed</string>
+    <string name="household_thursday">Thu</string>
+    <string name="household_friday">Fri</string>
+    <string name="household_saturday">Sat</string>
+    <string name="household_sunday">Sun</string>
+    <string name="household_breakfast">Breakfast</string>
+    <string name="household_lunch">Lunch</string>
+    <string name="household_dinner">Dinner</string>
+    <string name="household_meal_cell">%1$s, %2$s</string>
+    <string name="household_cooking_time">Cooking time on weekdays</string>
+    <string name="household_minutes">%1$d min</string>
+    <string name="household_no_limit">No limit</string>
+    <string name="household_no_pork">No pork</string>
+    <string name="household_diet_goals">Allergies and dietary goals</string>
+    <string name="household_goals">Dietary goals</string>
+    <string name="household_goal_balance">Balanced diet</string>
+    <string name="household_goal_savings">Save money</string>
+    <string name="household_goal_quick">Quick meals</string>
+    <string name="household_goal_less_meat">Less meat</string>
+    <string name="household_goal_batch">Batch cooking</string>
+    <string name="household_goal_discovery">Discover new foods</string>
+    <string name="household_goal_less_waste">Reduce food waste</string>
+    <string name="household_equipment">Kitchen supplies</string>
+    <string name="household_oven">Oven</string>
+    <string name="household_microwave">Microwave</string>
+    <string name="household_blender">Blender</string>
+    <string name="household_food_processor">Cooking food processor</string>
+    <string name="household_air_fryer">Air fryer</string>
+    <string name="household_pressure_cooker">Pressure cooker</string>
+    <string name="household_budget">Budget and grocery shopping</string>
+    <string name="household_budget_weekly">Weekly grocery budget</string>
+    <string name="household_euros">%1$d EUR</string>
+    <string name="household_no_budget">No budget</string>
+    <string name="household_other_amount">Other amount</string>
+    <string name="household_budget_amount">Weekly amount (EUR)</string>
+    <string name="household_budget_error">Enter a whole amount between 10 and 1,000 EUR.</string>
+    <string name="household_done">Done</string>
     <string name="setup_health">Health and nutrition preferences</string>
     <string name="setup_allergies">Allergies and intolerances</string>
     <string name="setup_cuisines">Preferred cuisines</string>
@@ -146,9 +212,38 @@
     <string name="month_october">October</string>
     <string name="month_november">November</string>
     <string name="month_december">December</string>
+
+    // Account settings
+    <string name="login_settings_seciton_title">Login and security settings</string>
+    <string name="change_password_button">Change password</string>
+    <string name="change_password_title">Change password</string>
+    <string name="password_method_current">Current password</string>
+    <string name="password_method_code">Email code</string>
+    <string name="password_code_label">Code</string>
+    <string name="password_change_settings_send_code">Receive a code by email instead</string>
+    <string name="password_code_sent">A code was sent to your email.</string>
+    <string name="new_password_label">New password</string>
+    <string name="confirm_new_password_label">Confirm new password</string>
+    <string name="password_save">Save</string>
+    <string name="password_cancel">Cancel</string>
+    <string name="password_changed_message">Password updated. Other devices were signed out.</string>
+    <string name="password_done">OK</string>
+    <string name="login_security_title">Login and security</string>
     <string name="settings_title">Settings</string>
     <string name="theme_mode">Theme</string>
     <string name="theme_system">System</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
+    <string name="recipe_details_title">Recipe details</string>
+    <string name="recipe_image_load_error">Could not load the recipe photo.</string>
+    <string name="recipe_details_load_error">Could not load this recipe.</string>
+    <string name="recipe_servings">%1$d servings</string>
+    <string name="recipe_ingredients">Ingredients</string>
+    <string name="recipe_steps">Preparation</string>
+    <string name="recipe_step">Step %1$d</string>
+    <string name="recipe_oven_temperature">Oven: %1$d °C</string>
+    <string name="recipe_notes">Notes</string>
+    <string name="recipe_nutrition">Nutrition per serving</string>
+    <string name="recipe_nutrients">%1$s kcal · Protein: %2$s g · Carbs: %3$s g · Fat: %4$s g</string>
+    <string name="recipe_nutrition_partial">Partial estimate: nutritional data is not available for all ingredients.</string>
 </resources>

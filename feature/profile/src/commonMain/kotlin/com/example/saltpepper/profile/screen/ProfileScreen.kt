@@ -18,7 +18,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.outlined.Face
-import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -42,6 +41,7 @@ import com.example.saltpepper.core.ui.component.button.CustomOutlinedButton
 import com.example.saltpepper.core.ui.component.button.PrimaryButton
 import com.example.saltpepper.core.ui.component.screen.ErrorScreen
 import com.example.saltpepper.core.ui.component.screen.LoadingScreen
+import com.example.saltpepper.core.ui.icon.SaltPepperIcons
 import com.example.saltpepper.core.ui.theme.SaltPepperTheme
 import com.example.saltpepper.core.ui.util.formatDate
 import com.example.saltpepper.data.recipe.model.Recipe
@@ -52,6 +52,7 @@ import com.example.saltpepper.profile.viewmodel.ProfileViewModel
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 import saltpepper.core.ui.generated.resources.Res
+import saltpepper.core.ui.generated.resources.edit_household
 import saltpepper.core.ui.generated.resources.favorites_card_description
 import saltpepper.core.ui.generated.resources.profile_favorites_card_title
 import saltpepper.core.ui.generated.resources.profile_import_recipe
@@ -59,7 +60,6 @@ import saltpepper.core.ui.generated.resources.profile_member_since
 import saltpepper.core.ui.generated.resources.profile_my_recipes_card_title
 import saltpepper.core.ui.generated.resources.profile_write_recipe
 import saltpepper.core.ui.generated.resources.settings_title
-import saltpepper.core.ui.generated.resources.setup_settings
 
 @Composable
 fun ProfileScreen(
@@ -108,10 +108,10 @@ private fun ProfileScreenContent(
             Spacer(modifier.height(16.dp))
             CustomOutlinedButton(
                 modifier = modifier.fillMaxWidth(),
-                buttonVariant = ButtonVariant.SMALL,
+                buttonVariant = ButtonVariant.MEDIUM,
                 onClick = onHouseholdEdit,
-                text = stringResource(Res.string.setup_settings),
-                leftIcon = Icons.Outlined.Home
+                text = stringResource(Res.string.edit_household),
+                leftIcon = SaltPepperIcons.Home
             )
             Spacer(modifier.height(20.dp))
             Text(

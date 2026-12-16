@@ -4,8 +4,11 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import com.example.saltpepper.menu.screen.MenuScreen
 
-fun NavGraphBuilder.menuNavigation() {
+fun NavGraphBuilder.menuNavigation(
+    onEditMenuPlan: () -> Unit,
+    onRecipeClick: (String) -> Unit
+) {
     composable<MenuDestinations.Menu> {
-        MenuScreen()
+        MenuScreen(onEditMenuPlan = onEditMenuPlan, onRecipeClick = onRecipeClick)
     }
 }

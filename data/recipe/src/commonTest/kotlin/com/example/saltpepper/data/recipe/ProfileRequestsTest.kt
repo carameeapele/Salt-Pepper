@@ -1,6 +1,6 @@
 package com.example.saltpepper.data.recipe
 
-import com.example.saltpepper.core.network.ktor.KtorAppApi
+import com.example.saltpepper.core.network.ktor.KtorSaltPepperApi
 import com.example.saltpepper.data.profile.datasource.ProfileRemoteDataSource
 import com.example.saltpepper.data.profile.repository.ProfileRepositoryImpl
 import com.example.saltpepper.data.recipe.datasource.RecipeRemoteDataSource
@@ -42,7 +42,7 @@ class ProfileRequestsTest {
             respond(body, headers = headersOf(HttpHeaders.ContentType, "application/json"))
         })
         try {
-            val client = KtorAppApi(http)
+            val client = KtorSaltPepperApi(http)
             client.verifyEmailCode("user@example.test", "123456")
             val repository = RecipeRepositoryImpl(RecipeRemoteDataSource(client))
             val profile = ProfileRepositoryImpl(ProfileRemoteDataSource(client)).getProfile().getOrThrow()
@@ -78,7 +78,7 @@ class ProfileRequestsTest {
             }
         })
         try {
-            val client = KtorAppApi(http)
+            val client = KtorSaltPepperApi(http)
             client.verifyEmailCode("user@example.test", "123456")
             val repository = RecipeRepositoryImpl(RecipeRemoteDataSource(client))
             assertEquals("Unavailable", repository.getFavorites().exceptionOrNull()?.message)
@@ -99,7 +99,7 @@ class ProfileRequestsTest {
             }
         })
         try {
-            val api = KtorAppApi(http)
+            val api = KtorSaltPepperApi(http)
             api.verifyEmailCode("user@example.test", "123456")
             val repository = RecipeRepositoryImpl(RecipeRemoteDataSource(api))
             assertFailsWith<CancellationException> { repository.getFavorites() }
