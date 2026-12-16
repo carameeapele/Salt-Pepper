@@ -8,7 +8,7 @@ data class RecipeDetails(
     val totalTimeMinutes: Int?,
     val difficulty: String?,
     val cuisine: String?,
-    val ingredients: List<String>,
+    val ingredients: List<Ingredient>,
     val steps: List<RecipeStep>,
     val notes: String?,
     val nutrition: RecipeNutrition?,

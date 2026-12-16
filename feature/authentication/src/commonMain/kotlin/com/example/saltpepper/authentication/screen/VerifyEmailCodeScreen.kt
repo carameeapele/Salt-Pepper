@@ -114,7 +114,7 @@ fun VerifyEmailCodeContent(
             buttonVariant = ButtonVariant.MEDIUM,
             onClick = onBack,
             text = stringResource(Res.string.back),
-            leftIcon = SaltPepperIcons.ArrowLeft
+            leftIcon = SaltPepperIcons.ArrowBack
         )
 
         Spacer(Modifier.height(46.dp))

@@ -60,7 +60,7 @@ class RecipeDetailsRequestsTest {
             assertEquals(30, recipe.totalTimeMinutes)
             assertEquals("facile", recipe.difficulty)
             assertEquals("francaise", recipe.cuisine)
-            assertEquals(listOf("300 g carrots"), recipe.ingredients)
+            assertEquals(listOf("300 g carrots"), recipe.ingredients.map { it.rawText })
             assertEquals(listOf(1, 2), recipe.steps.map { it.index })
             assertEquals("Slice carrots", recipe.steps.first().text)
             assertEquals(5, recipe.steps.first().durationMinutes)

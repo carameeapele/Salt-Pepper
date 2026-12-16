@@ -11,9 +11,3 @@ data class ProfileApiModel(
     val createdAt: String,
     val hasPassword: Boolean = false
 )
-
-data class RecipeApiModel(
-    val id: String,
-    val title: String,
-    val totalTimeMinutes: Int?
-)

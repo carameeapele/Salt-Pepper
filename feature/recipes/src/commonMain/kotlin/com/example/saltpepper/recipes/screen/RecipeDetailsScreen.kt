@@ -1,17 +1,18 @@
 package com.example.saltpepper.recipes.screen
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -21,6 +22,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -30,12 +34,15 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil3.compose.SubcomposeAsyncImage
+import com.example.saltpepper.core.common.model.MeasuringUnit
 import com.example.saltpepper.core.ui.component.badge.FilledBadge
 import com.example.saltpepper.core.ui.component.screen.ErrorScreen
 import com.example.saltpepper.core.ui.component.screen.LoadingScreen
 import com.example.saltpepper.core.ui.icon.SaltPepperIcons
 import com.example.saltpepper.core.ui.theme.SaltPepperTheme
+import com.example.saltpepper.data.recipe.model.Ingredient
 import com.example.saltpepper.data.recipe.model.RecipeDetails
+import com.example.saltpepper.recipes.component.RecipeIngredientsSection
 import com.example.saltpepper.recipes.viewmodel.RecipeDetailsUiState
 import com.example.saltpepper.recipes.viewmodel.RecipeDetailsViewModel
 import org.jetbrains.compose.resources.painterResource
@@ -168,52 +175,62 @@ private fun RecipeDetailsContent(
                 }
             }
         }
-        items(recipe.ingredients) {
-            Text(
-                text = stringResource(Res.string.recipe_ingredients),
-                style = MaterialTheme.typography.titleLarge,
-                modifier = Modifier.semantics { heading() }
+        item(key = "recipe_ingredients") {
+            RecipeSection(
+                title = stringResource(Res.string.recipe_ingredients),
+                content = {
+                    RecipeIngredientsSection(
+                        ingredients = recipe.ingredients,
+                        onCheck = {
+                            // TODO: handle checkbox change for ingredients
+                        }
+                    )
+                }
             )
-            Text(it)
         }
-        item {
-            RecipeSectionTitle(
-                title = stringResource(Res.string.recipe_steps))
-        }
-        items(recipe.steps) { step ->
-            Column(
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Text(
-                    text = stringResource(Res.string.recipe_step, step.index),
-                    style = MaterialTheme.typography.titleMedium
-                )
-                Text(
-                    text = step.text
-                )
-                if (step.durationMinutes > 0) {
-                    Text(
-                        text = stringResource(Res.string.profile_recipe_minutes, step.durationMinutes))
-                }
-                step.ovenTemperatureCelsius?.let {
-                    Text(
-                        text = stringResource(Res.string.recipe_oven_temperature, it))
-                }
-                step.tip?.takeIf {
-                    it.isNotBlank() }?.let { Text(it)
+        item(key = "recipe_steps") {
+            RecipeSection(
+                title = stringResource(Res.string.recipe_steps),
+                content = {
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
+                        recipe.steps.forEach { step ->
+                            Column(
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Text(
+                                    text = stringResource(Res.string.recipe_step, step.index),
+                                    style = MaterialTheme.typography.titleMedium
+                                )
+                                Text( text = step.text )
+                                if (step.durationMinutes > 0) {
+                                    Text(
+                                        text = stringResource(Res.string.profile_recipe_minutes, step.durationMinutes)
+                                    )
+                                }
+                                step.ovenTemperatureCelsius?.let {
+                                    Text(
+                                        text = stringResource(Res.string.recipe_oven_temperature, it)
+                                    )
+                                }
+                                step.tip?.takeIf { it.isNotBlank() }?.let { Text(it) }
+                            }
+                        }
                     }
-            }
+                }
+            )
         }
         recipe.notes?.takeIf { it.isNotBlank() }?.let { notes ->
             item {
                 Column(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    RecipeSectionTitle(
-                        title = stringResource(Res.string.recipe_notes)
-                    )
-                    Text(
-                        text = notes
+                    RecipeSection(
+                        title = stringResource(Res.string.recipe_notes),
+                        content = {
+                            Text( text = notes )
+                        }
                     )
                 }
             }
@@ -223,23 +240,25 @@ private fun RecipeDetailsContent(
                 Column(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    RecipeSectionTitle(
-                        title = stringResource(Res.string.recipe_nutrition)
+                    RecipeSection(
+                        title = stringResource(Res.string.recipe_nutrition),
+                        content = {
+                            Text(
+                                text = stringResource(
+                                    Res.string.recipe_nutrients,
+                                    nutrition.calories.toString(),
+                                    nutrition.proteinGrams.toString(),
+                                    nutrition.carbsGrams.toString(),
+                                    nutrition.fatGrams.toString()
+                                )
+                            )
+                            if (nutrition.isPartial) {
+                                Text(
+                                    text = stringResource(Res.string.recipe_nutrition_partial)
+                                )
+                            }
+                        }
                     )
-                    Text(
-                        text = stringResource(
-                            Res.string.recipe_nutrients,
-                            nutrition.calories.toString(),
-                            nutrition.proteinGrams.toString(),
-                            nutrition.carbsGrams.toString(),
-                            nutrition.fatGrams.toString()
-                        )
-                    )
-                    if (nutrition.isPartial) {
-                        Text(
-                            text = stringResource(Res.string.recipe_nutrition_partial)
-                        )
-                    }
                 }
             }
         }
@@ -247,14 +266,38 @@ private fun RecipeDetailsContent(
 }
 
 @Composable
-private fun RecipeSectionTitle(
-    title: String
+private fun RecipeSection(
+    title: String,
+    content: @Composable () -> Unit,
 ) {
-    Text(
-        text = title,
-        style = MaterialTheme.typography.titleLarge,
-        modifier = Modifier.semantics { heading() }
-    )
+    var expanded by rememberSaveable { mutableStateOf(true) }
+
+    Column {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(onClick = { expanded = !expanded }),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier
+                    .weight(1f)
+                    .semantics { heading() }
+            )
+            Icon(
+                painter = painterResource(
+                    if (expanded) SaltPepperIcons.ArrowDown else SaltPepperIcons.ArrowLeft
+                ),
+                contentDescription = null
+            )
+        }
+        if (expanded) {
+            Spacer(modifier = Modifier.size(8.dp))
+            content()
+        }
+    }
 }
 
 @Preview
@@ -270,7 +313,26 @@ private fun RecipeDetailsContentPreview() {
                 totalTimeMinutes = 30,
                 difficulty = null,
                 cuisine = null,
-                ingredients = listOf("300 g carrots", "1 tbsp olive oil"),
+                ingredients = listOf(
+                    Ingredient(
+                        rawText = "300 g carrots",
+                        name = "carottes",
+                        nameEn = "carrots",
+                        quantity = 300.0,
+                        unit = MeasuringUnit.GRAM,
+                        preparation = "sliced",
+                        isOptional = false
+                    ),
+                    Ingredient(
+                        rawText = "1 tbsp olive oil",
+                        name = "huile d'olive",
+                        nameEn = "olive oil",
+                        quantity = 1.0,
+                        unit = MeasuringUnit.TABLESPOON,
+                        preparation = null,
+                        isOptional = false
+                    )
+                ),
                 steps = emptyList(),
                 notes = "Serve warm.",
                 nutrition = null

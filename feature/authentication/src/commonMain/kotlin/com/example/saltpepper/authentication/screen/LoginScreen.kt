@@ -87,7 +87,7 @@ fun LoginScreenContent(
                 buttonVariant = ButtonVariant.MEDIUM,
                 onClick = onNavigateBack,
                 text = stringResource(Res.string.back),
-                leftIcon = SaltPepperIcons.ArrowLeft
+                leftIcon = SaltPepperIcons.ArrowBack
             )
 
             Spacer(modifier = Modifier.height(46.dp))

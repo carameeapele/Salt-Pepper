@@ -2,6 +2,7 @@ package com.example.saltpepper.data.recipe.repository
 
 import com.example.saltpepper.core.network.model.RecipeApiModel
 import com.example.saltpepper.data.recipe.datasource.RecipeRemoteDataSource
+import com.example.saltpepper.data.recipe.model.Ingredient
 import com.example.saltpepper.data.recipe.model.Recipe
 import com.example.saltpepper.data.recipe.model.RecipeDetails
 import com.example.saltpepper.data.recipe.model.RecipeNutrition
@@ -27,7 +28,17 @@ class RecipeRepositoryImpl(private val remoteDataSource: RecipeRemoteDataSource)
                 totalTimeMinutes = recipe.totalTimeMinutes,
                 difficulty = recipe.difficulty,
                 cuisine = recipe.cuisine,
-                ingredients = recipe.ingredients.map { it.rawText },
+                ingredients = recipe.ingredients.map {
+                    Ingredient(
+                        rawText = it.rawText,
+                        name = it.name,
+                        nameEn = it.nameEn,
+                        quantity = it.quantity,
+                        unit = it.unit,
+                        preparation = it.preparation,
+                        isOptional = it.optional
+                    )
+                },
                 steps = recipe.steps.sortedBy { it.index }.map {
                     RecipeStep(it.index, it.text, it.durationMinutes, it.ovenTemperatureCelsius, it.tip)
                 },
@@ -51,7 +62,7 @@ class RecipeRepositoryImpl(private val remoteDataSource: RecipeRemoteDataSource)
     }
 
     private suspend fun request(block: suspend () -> List<RecipeApiModel>): Result<List<Recipe>> = try {
-        Result.success(block().map { Recipe(it.id, it.title, it.totalTimeMinutes) })
+        Result.success(block().map { Recipe(it.id, it.title, it.totalTimeMinutes, it.imageUrl, it.caloriesPerServing) })
     } catch (error: CancellationException) {
         throw error
     } catch (error: Exception) {

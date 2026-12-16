@@ -43,6 +43,10 @@ kotlin {
             implementation(libs.androidx.lifecycle.runtimeCompose)
             implementation(libs.material.icons.extended)
 
+            // Images
+            implementation(libs.coil.compose)
+            implementation(libs.coil.network.ktor3)
+
             // Coroutines & Serialization
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.kotlinx.serialization.json)

@@ -122,6 +122,9 @@
     <string name="household_meal_cell">%1$s, %2$s</string>
     <string name="household_cooking_time">Cooking time on weekdays</string>
     <string name="household_minutes">%1$d min</string>
+    <string name="duration_hours">%1$dh</string>
+    <string name="duration_hours_minutes">%1$dh %2$dmin</string>
+    <string name="calories_kcal">%1$d kcal</string>
     <string name="household_no_limit">No limit</string>
     <string name="household_no_pork">No pork</string>
     <string name="household_diet_goals">Allergies and dietary goals</string>
@@ -246,4 +249,20 @@
     <string name="recipe_nutrition">Nutrition per serving</string>
     <string name="recipe_nutrients">%1$s kcal · Protein: %2$s g · Carbs: %3$s g · Fat: %4$s g</string>
     <string name="recipe_nutrition_partial">Partial estimate: nutritional data is not available for all ingredients.</string>
+    <string name="unit_g">g</string>
+    <string name="unit_kg">kg</string>
+    <string name="unit_ml">ml</string>
+    <string name="unit_cl">cl</string>
+    <string name="unit_l">l</string>
+    <string name="unit_tbsp">tbsp</string>
+    <string name="unit_tsp">tsp</string>
+    <string name="unit_piece">piece</string>
+    <string name="unit_clove">clove</string>
+    <string name="unit_slice">slice</string>
+    <string name="unit_pinch">pinch</string>
+    <string name="unit_bunch">bunch</string>
+    <string name="unit_sachet">sachet</string>
+    <string name="unit_can">can</string>
+    <string name="unit_to_taste">to taste</string>
+    <string name="ingredient_use_english_name" translatable="false">true</string>
 </resources>

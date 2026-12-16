@@ -11,6 +11,7 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
+            api(projects.core.common)
             implementation(projects.core.session)
             implementation(libs.koin.core)
             implementation(libs.kotlinx.coroutines.core)

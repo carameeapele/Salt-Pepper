@@ -9,6 +9,7 @@ kotlin {
     iosSimulatorArm64()
     sourceSets {
         commonMain.dependencies {
+            api(projects.core.common)
             implementation(projects.core.network)
             implementation(libs.koin.core)
             implementation(libs.kotlinx.coroutines.core)

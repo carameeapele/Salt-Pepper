@@ -87,7 +87,7 @@ fun CustomTextButtonGiantPreview() {
             buttonVariant = ButtonVariant.GIANT,
             onClick = { },
             text = stringResource(Res.string.back),
-            leftIcon = SaltPepperIcons.ArrowLeft,
+            leftIcon = SaltPepperIcons.ArrowBack,
         )
     }
 }
@@ -100,7 +100,7 @@ fun CustomTextButtonMediumPreview() {
             buttonVariant = ButtonVariant.MEDIUM,
             onClick = { },
             text = stringResource(Res.string.back),
-            leftIcon = SaltPepperIcons.ArrowLeft,
+            leftIcon = SaltPepperIcons.ArrowBack,
         )
     }
 }

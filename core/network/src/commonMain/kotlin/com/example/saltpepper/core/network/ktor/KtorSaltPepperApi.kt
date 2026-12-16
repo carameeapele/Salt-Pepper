@@ -255,7 +255,11 @@ class KtorSaltPepperApi(
         return RecipeApiModel(
             id = requireNotNull(recipe.stringValue("id")) { "The backend returned no recipe ID" },
             title = requireNotNull(recipe.stringValue("title")) { "The backend returned no recipe title" },
-            totalTimeMinutes = (recipe["total_time_min"] as? JsonPrimitive)?.intOrNull
+            totalTimeMinutes = (recipe["total_time_min"] as? JsonPrimitive)?.intOrNull,
+            imageUrl = recipe.stringValue("image_url")?.takeIf { it.isNotBlank() }?.let {
+                URLBuilder("$apiUrl/").takeFrom(it).buildString()
+            },
+            caloriesPerServing = (recipe["kcal_per_serving"] as? JsonPrimitive)?.doubleOrNull
         )
     }
 

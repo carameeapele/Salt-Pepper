@@ -118,7 +118,7 @@ fun RegisterScreenContent(
                 buttonVariant = ButtonVariant.MEDIUM,
                 onClick = onNavigateBack,
                 text = stringResource(Res.string.back),
-                leftIcon = SaltPepperIcons.ArrowLeft
+                leftIcon = SaltPepperIcons.ArrowBack
             )
 
             AuthHeadline(

@@ -5,7 +5,10 @@ import saltpepper.core.ui.generated.resources.Res
 import saltpepper.core.ui.generated.resources.ic_arrow_left
 import saltpepper.core.ui.generated.resources.ic_clock
 import saltpepper.core.ui.generated.resources.ic_edit
+import saltpepper.core.ui.generated.resources.ic_favorite
+import saltpepper.core.ui.generated.resources.ic_favorite_filled
 import saltpepper.core.ui.generated.resources.ic_fire
+import saltpepper.core.ui.generated.resources.ic_fold_arrow
 import saltpepper.core.ui.generated.resources.ic_fork_spoon
 import saltpepper.core.ui.generated.resources.ic_home
 import saltpepper.core.ui.generated.resources.ic_image
@@ -17,11 +20,11 @@ import saltpepper.core.ui.generated.resources.ic_more_vert
 import saltpepper.core.ui.generated.resources.ic_profile
 import saltpepper.core.ui.generated.resources.ic_regenerate
 import saltpepper.core.ui.generated.resources.ic_search
+import saltpepper.core.ui.generated.resources.ic_unfold_arrow
 import saltpepper.core.ui.generated.resources.logomark
 import saltpepper.core.ui.generated.resources.logosp
 
 object SaltPepperIcons {
-    val ArrowLeft: DrawableResource = Res.drawable.ic_arrow_left
     val ForkSpoon: DrawableResource = Res.drawable.ic_fork_spoon
     val Home: DrawableResource = Res.drawable.ic_home
     val MenuBook: DrawableResource = Res.drawable.ic_menu_book
@@ -39,4 +42,8 @@ object SaltPepperIcons {
     val More: DrawableResource = Res.drawable.ic_more_vert
     val ArrowBack: DrawableResource = Res.drawable.ic_arrow_left
     val ImagePlace: DrawableResource = Res.drawable.ic_image
+    val Heart: DrawableResource = Res.drawable.ic_favorite
+    val HeartFilled: DrawableResource = Res.drawable.ic_favorite_filled
+    val ArrowDown: DrawableResource = Res.drawable.ic_unfold_arrow
+    val ArrowLeft: DrawableResource = Res.drawable.ic_fold_arrow
 }

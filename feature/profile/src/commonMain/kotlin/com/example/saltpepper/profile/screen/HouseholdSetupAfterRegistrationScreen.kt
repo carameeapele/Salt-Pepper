@@ -89,7 +89,7 @@ private fun HouseholdSetupAfterRegistrationContent(
             CustomTextButton(
                 buttonVariant = ButtonVariant.MEDIUM,
                 text = stringResource(Res.string.back),
-                leftIcon = SaltPepperIcons.ArrowLeft,
+                leftIcon = SaltPepperIcons.ArrowBack,
                 onClick = if (state.step == 0) onExit else onBack
             )
             CustomTextButton(
