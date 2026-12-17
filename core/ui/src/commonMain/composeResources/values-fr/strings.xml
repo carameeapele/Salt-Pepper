@@ -45,6 +45,7 @@
     <string name="home_tab">Accueil</string>
     <string name="recipes_tab">Recettes</string>
     <string name="menu_tab">Menu</string>
+    <string name="shopping_tab">Courses</string>
     <string name="profile_tab">Profil</string>
     <string name="home_welcome_title">La bonne cuisine, à partager.</string>
     <string name="home_welcome_subtitle">Votre cuisine commence ici.</string>

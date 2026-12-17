@@ -44,6 +44,7 @@
     <string name="home_tab">Home</string>
     <string name="recipes_tab">Recipes</string>
     <string name="menu_tab">Menu</string>
+    <string name="shopping_tab">Shopping</string>
     <string name="profile_tab">Profile</string>
     <string name="home_welcome_title">Good food, shared.</string>
     <string name="home_welcome_subtitle">Your kitchen starts here.</string>

@@ -72,6 +72,7 @@ kotlin {
             implementation(projects.feature.menu)
             implementation(projects.feature.profile)
             implementation(projects.feature.recipes)
+            implementation(projects.feature.shopping)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

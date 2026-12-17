@@ -3,9 +3,12 @@ package com.example.saltpepper.core.ui.icon
 import org.jetbrains.compose.resources.DrawableResource
 import saltpepper.core.ui.generated.resources.Res
 import saltpepper.core.ui.generated.resources.ic_arrow_left
+import saltpepper.core.ui.generated.resources.ic_check
 import saltpepper.core.ui.generated.resources.ic_clock
 import saltpepper.core.ui.generated.resources.ic_close
+import saltpepper.core.ui.generated.resources.ic_copy
 import saltpepper.core.ui.generated.resources.ic_dangerous
+import saltpepper.core.ui.generated.resources.ic_delivery
 import saltpepper.core.ui.generated.resources.ic_edit
 import saltpepper.core.ui.generated.resources.ic_error
 import saltpepper.core.ui.generated.resources.ic_favorite
@@ -19,11 +22,16 @@ import saltpepper.core.ui.generated.resources.ic_info
 import saltpepper.core.ui.generated.resources.ic_lock
 import saltpepper.core.ui.generated.resources.ic_lock_open
 import saltpepper.core.ui.generated.resources.ic_logout
+import saltpepper.core.ui.generated.resources.ic_mail
 import saltpepper.core.ui.generated.resources.ic_menu_book
 import saltpepper.core.ui.generated.resources.ic_more_vert
+import saltpepper.core.ui.generated.resources.ic_print
 import saltpepper.core.ui.generated.resources.ic_profile
 import saltpepper.core.ui.generated.resources.ic_regenerate
 import saltpepper.core.ui.generated.resources.ic_search
+import saltpepper.core.ui.generated.resources.ic_send
+import saltpepper.core.ui.generated.resources.ic_shopping_cart
+import saltpepper.core.ui.generated.resources.ic_store
 import saltpepper.core.ui.generated.resources.ic_unfold_arrow
 import saltpepper.core.ui.generated.resources.ic_warning
 import saltpepper.core.ui.generated.resources.logomark
@@ -56,4 +64,12 @@ object SaltPepperIcons {
     val Danger: DrawableResource = Res.drawable.ic_dangerous
     val Close: DrawableResource = Res.drawable.ic_close
     val Error: DrawableResource = Res.drawable.ic_error
+    val Check: DrawableResource = Res.drawable.ic_check
+    val Copy: DrawableResource = Res.drawable.ic_copy
+    val Delivery: DrawableResource = Res.drawable.ic_delivery
+    val Mail: DrawableResource = Res.drawable.ic_mail
+    val Print: DrawableResource = Res.drawable.ic_print
+    val Share: DrawableResource = Res.drawable.ic_send
+    val ShoppingCart: DrawableResource = Res.drawable.ic_shopping_cart
+    val Store: DrawableResource = Res.drawable.ic_store
 }

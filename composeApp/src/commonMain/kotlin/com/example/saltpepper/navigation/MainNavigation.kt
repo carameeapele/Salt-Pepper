@@ -20,6 +20,8 @@ import com.example.saltpepper.profile.navigation.profileNavigation
 import com.example.saltpepper.profile.viewmodel.HouseholdSetupAfterRegistrationViewModel
 import com.example.saltpepper.recipes.navigation.RecipesDestinations
 import com.example.saltpepper.recipes.navigation.recipesNavigation
+import com.example.saltpepper.shopping.navigation.ShoppingDestinations
+import com.example.saltpepper.shopping.navigation.shoppingNavigation
 import kotlinx.serialization.Serializable
 import org.jetbrains.compose.resources.StringResource
 import saltpepper.core.ui.generated.resources.Res
@@ -79,6 +81,7 @@ fun MainNavigation(
                 navController.navigate(RecipesDestinations.Details(recipeId)) { launchSingleTop = true }
             }
         )
+        shoppingNavigation()
         menuNavigation(
             viewModel = menuViewModel,
             onEditMenu = {
@@ -117,6 +120,7 @@ internal fun NavDestination.mainSection(): MainNavigationDestinations? =
         when {
             destination.hasRoute<HomeDestinations.Home>() -> MainNavigationDestinations.HOME
             destination.hasRoute<RecipesDestinations.Recipes>() -> MainNavigationDestinations.RECIPES
+            destination.hasRoute<ShoppingDestinations.Shopping>() -> MainNavigationDestinations.SHOPPING
             destination.hasRoute<MenuDestinations.Menu>() -> MainNavigationDestinations.MENU
             destination.hasRoute<MenuDestinations.EditMenu>() -> MainNavigationDestinations.MENU
             destination.hasRoute<ProfileDestinations.Profile>() -> MainNavigationDestinations.PROFILE
@@ -151,6 +155,7 @@ internal fun NavHostController.navigateToSection(section: MainNavigationDestinat
     val route = when (section) {
         MainNavigationDestinations.HOME -> HomeDestinations.Home
         MainNavigationDestinations.RECIPES -> RecipesDestinations.Recipes
+        MainNavigationDestinations.SHOPPING -> ShoppingDestinations.Shopping
         MainNavigationDestinations.MENU -> MenuDestinations.Menu
         MainNavigationDestinations.PROFILE -> ProfileDestinations.Profile
     }
