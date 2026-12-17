@@ -14,6 +14,7 @@ import com.example.saltpepper.home.navigation.HomeDestinations
 import com.example.saltpepper.home.navigation.homeNavigation
 import com.example.saltpepper.menu.navigation.MenuDestinations
 import com.example.saltpepper.menu.navigation.menuNavigation
+import com.example.saltpepper.menu.viewmodel.MenuViewModel
 import com.example.saltpepper.profile.navigation.ProfileDestinations
 import com.example.saltpepper.profile.navigation.profileNavigation
 import com.example.saltpepper.profile.viewmodel.HouseholdSetupAfterRegistrationViewModel
@@ -37,6 +38,7 @@ fun MainNavigation(
     onLogout: () -> Unit,
     onAccountDeleted: () -> Unit,
     householdSetupViewModel: HouseholdSetupAfterRegistrationViewModel,
+    menuViewModel: MenuViewModel,
     modifier: Modifier = Modifier
 ) {
     NavHost(
@@ -78,6 +80,11 @@ fun MainNavigation(
             }
         )
         menuNavigation(
+            viewModel = menuViewModel,
+            onEditMenu = {
+                navController.navigate(MenuDestinations.EditMenu) { launchSingleTop = true }
+            },
+            onCloseEditMenu = { navController.popBackStack() },
             onEditMenuPlan = {
                 navController.navigate(ProfileDestinations.HouseholdEdit) { launchSingleTop = true }
             },
@@ -111,6 +118,7 @@ internal fun NavDestination.mainSection(): MainNavigationDestinations? =
             destination.hasRoute<HomeDestinations.Home>() -> MainNavigationDestinations.HOME
             destination.hasRoute<RecipesDestinations.Recipes>() -> MainNavigationDestinations.RECIPES
             destination.hasRoute<MenuDestinations.Menu>() -> MainNavigationDestinations.MENU
+            destination.hasRoute<MenuDestinations.EditMenu>() -> MainNavigationDestinations.MENU
             destination.hasRoute<ProfileDestinations.Profile>() -> MainNavigationDestinations.PROFILE
             destination.hasRoute<ProfileDestinations.Settings>() -> MainNavigationDestinations.PROFILE
             destination.hasRoute<ProfileDestinations.ChangePassword>() -> MainNavigationDestinations.PROFILE

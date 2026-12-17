@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.saltpepper.core.ui.icon.SaltPepperIcons
 import com.example.saltpepper.core.ui.theme.SaltPepperTheme
+import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import saltpepper.core.ui.generated.resources.Res
@@ -23,7 +24,9 @@ import saltpepper.core.ui.generated.resources.back
 fun NavigationTopBar(
     title: String,
     onBack: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    navigationIcon: DrawableResource = SaltPepperIcons.ArrowBack,
+    navigationIconDescription: String = stringResource(Res.string.back)
 ) {
     TopAppBar(
         modifier = modifier,
@@ -38,8 +41,8 @@ fun NavigationTopBar(
                 onClick = onBack
             ) {
                 Icon(
-                    painter = painterResource(SaltPepperIcons.ArrowBack),
-                    contentDescription = stringResource(Res.string.back)
+                    painter = painterResource(navigationIcon),
+                    contentDescription = navigationIconDescription
                 )
             }
         },

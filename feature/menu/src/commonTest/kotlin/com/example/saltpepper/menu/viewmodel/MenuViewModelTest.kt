@@ -56,7 +56,10 @@ class MenuViewModelTest {
             runCurrent()
             assertEquals("Soup", assertIs<MenuScreenUiState.Success>(viewModel.uiState.value).menu.items.first().recipe?.title)
 
+            viewModel.startEditing()
             viewModel.toggleKeep(MealSlot(WeekDay.MONDAY, MealType.LUNCH))
+            assertTrue(repository.locks.isEmpty())
+            viewModel.saveChanges()
             assertTrue(assertIs<MenuScreenUiState.Success>(viewModel.uiState.value).isUpdating)
             runCurrent()
             assertEquals(listOf(true), repository.locks)
@@ -70,10 +73,74 @@ class MenuViewModelTest {
             assertEquals("Pasta", menu.items.last().recipe?.title)
             assertEquals(2, repository.generations)
 
+            viewModel.startEditing()
             viewModel.toggleKeep(MealSlot(WeekDay.MONDAY, MealType.LUNCH))
+            viewModel.saveChanges()
             runCurrent()
             assertEquals(listOf(true, false), repository.locks)
             assertFalse(assertIs<MenuScreenUiState.Success>(viewModel.uiState.value).menu.items.first().locked)
+        } finally {
+            Dispatchers.resetMain()
+        }
+    }
+
+    @Test
+    fun closingEditModeWithPendingChangesAsksBeforeDiscardingThem() = runTest {
+        Dispatchers.setMain(StandardTestDispatcher(testScheduler))
+        try {
+            val repository = FakeRepository()
+            val viewModel = MenuViewModel(repository)
+            viewModel.refresh()
+            runCurrent()
+            viewModel.generate()
+            runCurrent()
+
+            viewModel.startEditing()
+            assertTrue(viewModel.editState.value.isEditing)
+            viewModel.requestClose()
+            assertFalse(viewModel.editState.value.isEditing)
+
+            viewModel.startEditing()
+            viewModel.toggleKeep(MealSlot(WeekDay.MONDAY, MealType.LUNCH))
+            viewModel.requestClose()
+            assertTrue(viewModel.editState.value.showDiscardDialog)
+            viewModel.dismissDiscardDialog()
+            assertTrue(viewModel.editState.value.isEditing)
+            viewModel.toggleKeep(MealSlot(WeekDay.MONDAY, MealType.LUNCH))
+            assertTrue(viewModel.editState.value.pendingLocks.isEmpty())
+
+            viewModel.toggleKeep(MealSlot(WeekDay.MONDAY, MealType.LUNCH))
+            viewModel.requestClose()
+            viewModel.discardChanges()
+            assertFalse(viewModel.editState.value.isEditing)
+            assertTrue(repository.locks.isEmpty())
+            assertFalse(assertIs<MenuScreenUiState.Success>(viewModel.uiState.value).menu.items.first().locked)
+        } finally {
+            Dispatchers.resetMain()
+        }
+    }
+
+    @Test
+    fun planningAgainWhileEditingAppliesPendingLocksFirstAndStaysInEditMode() = runTest {
+        Dispatchers.setMain(StandardTestDispatcher(testScheduler))
+        try {
+            val repository = FakeRepository()
+            val viewModel = MenuViewModel(repository)
+            viewModel.refresh()
+            runCurrent()
+            viewModel.generate()
+            runCurrent()
+
+            viewModel.startEditing()
+            viewModel.toggleKeep(MealSlot(WeekDay.MONDAY, MealType.LUNCH))
+            viewModel.regenerate()
+            runCurrent()
+
+            assertEquals(listOf(true), repository.locks)
+            assertEquals(2, repository.generations)
+            assertTrue(viewModel.editState.value.isEditing)
+            assertTrue(viewModel.editState.value.pendingLocks.isEmpty())
+            assertTrue(assertIs<MenuScreenUiState.Success>(viewModel.uiState.value).menu.items.first().locked)
         } finally {
             Dispatchers.resetMain()
         }
@@ -96,7 +163,9 @@ class MenuViewModelTest {
             runCurrent()
             val menu = assertIs<MenuScreenUiState.Success>(viewModel.uiState.value).menu
             repository.failure = Exception("Could not save")
+            viewModel.startEditing()
             viewModel.toggleKeep(MealSlot(WeekDay.MONDAY, MealType.LUNCH))
+            viewModel.saveChanges()
             runCurrent()
             val error = assertIs<MenuScreenUiState.Error>(viewModel.uiState.value)
             assertEquals("Could not save", error.message)

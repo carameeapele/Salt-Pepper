@@ -25,6 +25,8 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.saltpepper.core.ui.component.topbar.NavigationTopBar
 import com.example.saltpepper.core.ui.theme.SaltPepperTheme
+import com.example.saltpepper.menu.navigation.MenuDestinations
+import com.example.saltpepper.menu.viewmodel.MenuViewModel
 import com.example.saltpepper.navigation.AppScreenPadding
 import com.example.saltpepper.navigation.MainNavigation
 import com.example.saltpepper.navigation.MainNavigationDestinations
@@ -36,6 +38,7 @@ import com.example.saltpepper.profile.viewmodel.HouseholdSetupAfterRegistrationV
 import com.example.saltpepper.recipes.navigation.RecipesDestinations
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun MainScreen(
@@ -47,7 +50,11 @@ fun MainScreen(
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
 
+    val menuViewModel: MenuViewModel = koinViewModel()
+    val isEditingMenu = backStackEntry?.destination?.hasRoute<MenuDestinations.EditMenu>() == true
+
     val nestedTitle = backStackEntry?.destination?.nestedScreenTitle()
+    val hasTopBar = nestedTitle != null || isEditingMenu
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -60,7 +67,8 @@ fun MainScreen(
             }
         },
         bottomBar = {
-            if (backStackEntry?.destination?.hasRoute<ProfileDestinations.HouseholdEdit>() != true &&
+            if (!isEditingMenu &&
+                backStackEntry?.destination?.hasRoute<ProfileDestinations.HouseholdEdit>() != true &&
                 backStackEntry?.destination?.hasRoute<RecipesDestinations.Details>() != true &&
                 backStackEntry?.destination?.hasRoute<ProfileDestinations.Favorites>() != true
             ) {
@@ -76,10 +84,11 @@ fun MainScreen(
             onLogout = onLogout,
             onAccountDeleted = onAccountDeleted,
             householdSetupViewModel = householdSetupViewModel,
+            menuViewModel = menuViewModel,
             modifier = Modifier.fillMaxSize()
                 .padding(contentPadding)
                 .padding(
-                    if (nestedTitle != null) {
+                    if (hasTopBar) {
                         PaddingValues(
                             start = AppScreenPadding.calculateStartPadding(LayoutDirection.Ltr),
                             end = AppScreenPadding.calculateEndPadding(LayoutDirection.Ltr)

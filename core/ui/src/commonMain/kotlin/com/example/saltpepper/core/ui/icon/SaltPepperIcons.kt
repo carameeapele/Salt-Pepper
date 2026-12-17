@@ -4,6 +4,7 @@ import org.jetbrains.compose.resources.DrawableResource
 import saltpepper.core.ui.generated.resources.Res
 import saltpepper.core.ui.generated.resources.ic_arrow_left
 import saltpepper.core.ui.generated.resources.ic_clock
+import saltpepper.core.ui.generated.resources.ic_close
 import saltpepper.core.ui.generated.resources.ic_dangerous
 import saltpepper.core.ui.generated.resources.ic_edit
 import saltpepper.core.ui.generated.resources.ic_favorite
@@ -52,4 +53,5 @@ object SaltPepperIcons {
     val Info: DrawableResource = Res.drawable.ic_info
     val Warning: DrawableResource = Res.drawable.ic_warning
     val Danger: DrawableResource = Res.drawable.ic_dangerous
+    val Close: DrawableResource = Res.drawable.ic_close
 }

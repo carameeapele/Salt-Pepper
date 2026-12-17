@@ -50,6 +50,7 @@ fun CustomPopUp(
     onConfirm: () -> Unit,
     dismissButtonText: String? = null,
     onDismiss: () -> Unit = {},
+    onDismissRequest: () -> Unit = onDismiss,
     confirmEnabled: Boolean = true,
     isLoading: Boolean = false,
     isDestructive: Boolean = false,
@@ -70,7 +71,7 @@ fun CustomPopUp(
                 shape = RoundedCornerShape(size = 12.dp)
             )
             .padding(24.dp),
-        onDismissRequest = { if (!isLoading) onDismiss() },
+        onDismissRequest = { if (!isLoading) onDismissRequest() },
         properties = DialogProperties(
             dismissOnBackPress = !isLoading,
             dismissOnClickOutside = !isLoading

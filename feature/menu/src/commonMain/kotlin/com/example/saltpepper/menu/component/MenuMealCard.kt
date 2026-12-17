@@ -59,6 +59,7 @@ import kotlin.math.roundToInt
 fun MenuMealCard(
     modifier: Modifier = Modifier,
     meal: MenuItem,
+    isEditMode: Boolean = false,
     onRecipeClick: (String) -> Unit,
     onToggleKeep: () -> Unit
 ) {
@@ -73,7 +74,7 @@ fun MenuMealCard(
             containerColor = MaterialTheme.colorScheme.surfaceVariant,
             contentColor = MaterialTheme.colorScheme.onSurface
         ),
-        border = if (meal.locked) BorderStroke(
+        border = if (meal.locked && isEditMode) BorderStroke(
             width = 1.5.dp,
             color = MaterialTheme.colorScheme.primary
         ) else null
@@ -135,7 +136,8 @@ fun MenuMealCard(
                     Text(
                         modifier = Modifier.clickable { onRecipeClick(it.id) },
                         text = it.title,
-                        style = MaterialTheme.typography.titleMediumEmphasized)
+                        style = MaterialTheme.typography.titleMediumEmphasized
+                    )
                 }
 
                 if (minutes != null || calories != null) {
@@ -156,33 +158,35 @@ fun MenuMealCard(
                         }
                     }
                 }
-                Row(
-                    modifier = modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.End,
-                ) {
-                    Spacer(modifier = modifier.height(8.dp))
-                    IconButton(
-                        modifier = modifier.size(24.dp),
-                        onClick = {
-                            // TODO: implement replace a meal
+                if (isEditMode) {
+                    Row(
+                        modifier = modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.End,
+                    ) {
+                        Spacer(modifier = modifier.height(10.dp))
+                        IconButton(
+                            modifier = modifier.size(24.dp),
+                            onClick = {
+                                // TODO: implement replace a meal
+                            }
+                        ) {
+                            Icon(
+                                painter = painterResource(SaltPepperIcons.Regenerate),
+                                contentDescription = stringResource(Res.string.replace),
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
                         }
-                    ) {
-                        Icon(
-                            painter = painterResource(SaltPepperIcons.Regenerate),
-                            contentDescription = stringResource(Res.string.replace),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    Spacer(modifier = modifier.width(12.dp))
-                    IconButton(
-                        modifier = modifier.size(24.dp),
-                        onClick = onToggleKeep
-                    ) {
-                        Icon(
-                            painter = painterResource(if (meal.locked) SaltPepperIcons.Lock else SaltPepperIcons.LockOpen),
-                            contentDescription = stringResource(if (meal.locked) Res.string.kept else Res.string.keep),
-                            tint = if (meal.locked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
-                        )
+                        Spacer(modifier = modifier.width(12.dp))
+                        IconButton(
+                            modifier = modifier.size(24.dp),
+                            onClick = onToggleKeep
+                        ) {
+                            Icon(
+                                painter = painterResource(if (meal.locked) SaltPepperIcons.Lock else SaltPepperIcons.LockOpen),
+                                contentDescription = stringResource(if (meal.locked) Res.string.kept else Res.string.keep),
+                                tint = if (meal.locked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
                     }
                 }
             }

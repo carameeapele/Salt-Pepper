@@ -63,6 +63,7 @@
     <string name="month_day">%2$d %1$s</string>
     <string name="plan_my_menu">Planifier mon menu</string>
     <string name="plan_menu_again">Planifier à nouveau</string>
+    <string name="plan_it_myself">Je planifie moi-même</string>
     <string name="edit">Modifier</string>
     <string name="household_settings">Paramètres du foyer</string>
     <string name="keep">Garder</string>
@@ -71,6 +72,14 @@
     <string name="replace_later">Le remplacement d’un plat sera bientôt disponible.</string>
     <string name="menu_empty_meal">Aucun plat prévu</string>
     <string name="menu_slot_and_serving">%1$s · POUR %2$d</string>
+    <string name="menu_edit_action">Modifier le menu</string>
+    <string name="menu_edit_title">Modifier le menu</string>
+    <string name="done">Terminé</string>
+    <string name="close">Fermer</string>
+    <string name="menu_discard_title">Abandonner les modifications ?</string>
+    <string name="menu_discard_message">Fermer avant d’enregistrer supprimera toutes les modifications.</string>
+    <string name="close_anyway">Fermer quand même</string>
+    <string name="save_changes">Enregistrer les modifications</string>
 
     // Profile
     <string name="profile_screen_title">Profil</string>

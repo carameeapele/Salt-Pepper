@@ -285,7 +285,8 @@ private fun RecipeSection(
 private fun RecipeBadges(
     time: Int?,
     difficulty: String?,
-    cuisine: String?
+    cuisine: String?,
+    badgeVariant: BadgeVariant = BadgeVariant.SMALL
 ) {
     Row(
         horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -293,7 +294,7 @@ private fun RecipeBadges(
         time?.let {
             FilledBadge(
                 text = stringResource(Res.string.profile_recipe_minutes, it),
-                badgeVariant = BadgeVariant.SMALL,
+                badgeVariant = badgeVariant,
                 leftIcon = SaltPepperIcons.Clock,
                 containerColor = MaterialTheme.colorScheme.primaryContainer,
                 contentColor = MaterialTheme.colorScheme.onPrimaryContainer
@@ -302,7 +303,7 @@ private fun RecipeBadges(
         difficulty?.let { value ->
             FilledBadge(
                 text = value.replaceFirstChar { if (it.isLowerCase()) it.titlecase() else it.toString() },
-                badgeVariant = BadgeVariant.SMALL,
+                badgeVariant = badgeVariant,
                 containerColor = MaterialTheme.colorScheme.primaryContainer,
                 contentColor = MaterialTheme.colorScheme.onPrimaryContainer
             )
@@ -310,6 +311,7 @@ private fun RecipeBadges(
         cuisine?.let { value ->
             FilledBadge(
                 text = value.replaceFirstChar { if (it.isLowerCase()) it.titlecase() else it.toString() },
+                badgeVariant = badgeVariant,
                 containerColor = MaterialTheme.colorScheme.primaryContainer,
                 contentColor = MaterialTheme.colorScheme.onPrimaryContainer
             )

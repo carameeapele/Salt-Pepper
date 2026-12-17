@@ -16,13 +16,13 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import saltpepper.core.ui.generated.resources.Res
 import saltpepper.core.ui.generated.resources.household_settings
+import saltpepper.core.ui.generated.resources.menu_edit_action
 import saltpepper.core.ui.generated.resources.menu_more_actions
-import saltpepper.core.ui.generated.resources.plan_menu_again
 
 @Composable
 fun MenuActionsDropdownMenu(
-    onGenerate: () -> Unit,
     onEditMenuPlan: () -> Unit,
+    onEditMenu: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true
 ) {
@@ -40,11 +40,11 @@ fun MenuActionsDropdownMenu(
             onDismissRequest = { expanded = false }
         ) {
             SaltPepperDropdownMenuItem(
-                text = stringResource(Res.string.plan_menu_again),
-                icon = SaltPepperIcons.Regenerate,
+                text = stringResource(Res.string.menu_edit_action),
+                icon = SaltPepperIcons.Edit,
                 onClick = {
                     expanded = false
-                    onGenerate()
+                    onEditMenu()
                 }
             )
             SaltPepperDropdownMenuItem(

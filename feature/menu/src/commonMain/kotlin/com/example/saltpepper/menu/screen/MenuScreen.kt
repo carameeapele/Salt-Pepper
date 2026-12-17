@@ -38,6 +38,7 @@ import com.example.saltpepper.data.menu.model.MenuItem
 import com.example.saltpepper.data.recipe.model.Recipe
 import com.example.saltpepper.menu.component.MenuActionsDropdownMenu
 import com.example.saltpepper.menu.component.MenuMealCard
+import com.example.saltpepper.menu.viewmodel.MenuEditState
 import com.example.saltpepper.menu.viewmodel.MenuScreenUiState
 import com.example.saltpepper.menu.viewmodel.MenuViewModel
 import kotlinx.datetime.DateTimeUnit
@@ -46,23 +47,26 @@ import kotlinx.datetime.plus
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 import saltpepper.core.ui.generated.resources.Res
+import saltpepper.core.ui.generated.resources.calories_kcal
 import saltpepper.core.ui.generated.resources.error_dialog_title
 import saltpepper.core.ui.generated.resources.menu_empty_message
 import saltpepper.core.ui.generated.resources.menu_screen_title
 import saltpepper.core.ui.generated.resources.menu_week_range
 import saltpepper.core.ui.generated.resources.plan_my_menu
 import saltpepper.core.ui.generated.resources.retry_action
+import kotlin.math.roundToInt
 
 @Composable
 fun MenuScreen(
     modifier: Modifier = Modifier,
+    onEditMenu: () -> Unit,
     onEditMenuPlan: () -> Unit,
     onRecipeClick: (String) -> Unit,
     viewModel: MenuViewModel = koinViewModel()
 ) {
     val state by viewModel.uiState.collectAsState()
 
-    // TODO: i dont like that it refresh the whole page whenever i lock a card, find a solution
+    // TODO: save menu to local data storage
 
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         viewModel.refresh()
@@ -72,6 +76,10 @@ fun MenuScreen(
         modifier = modifier,
         state = state,
         onEditMenuPlan = onEditMenuPlan,
+        onEditMenu = {
+            viewModel.startEditing()
+            onEditMenu()
+        },
         onRecipeClick = onRecipeClick,
         onRetry = viewModel::refresh,
         onGenerate = viewModel::generate,
@@ -84,6 +92,7 @@ private fun MenuScreenContent(
     modifier: Modifier = Modifier,
     state: MenuScreenUiState,
     onEditMenuPlan: () -> Unit = {},
+    onEditMenu: () -> Unit = {},
     onRecipeClick: (String) -> Unit = {},
     onRetry: () -> Unit = {},
     onGenerate: () -> Unit = {},
@@ -98,8 +107,8 @@ private fun MenuScreenContent(
         MenuHeader(
             state = state,
             weekStart = weekStart,
-            onGenerate = onGenerate,
-            onEditMenuPlan = onEditMenuPlan
+            onEditMenuPlan = onEditMenuPlan,
+            onEditMenu = onEditMenu
         )
         when (state) {
             is MenuScreenUiState.Loading -> LoadingScreen(Modifier.weight(1f))
@@ -150,11 +159,12 @@ private fun MenuScreenContent(
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun MenuPlanContent(
+internal fun MenuPlanContent(
     modifier: Modifier = Modifier,
     menu: Menu,
     weekStart: LocalDate,
     isUpdating: Boolean = false,
+    editState: MenuEditState = MenuEditState(),
     error: String? = null,
     onRetry: () -> Unit = {},
     onRecipeClick: (String) -> Unit,
@@ -179,6 +189,11 @@ private fun MenuPlanContent(
             }
         }
         menu.items.sortedBy { it.slot.sortOrder }.groupBy { it.slot.day }.forEach { (day, meals) ->
+            val dayCalories = meals
+                .flatMap { listOfNotNull(it.recipe?.caloriesPerServing, it.side?.caloriesPerServing) }
+                .takeIf { it.isNotEmpty() }
+                ?.sum()
+                ?.roundToInt()
             item(key = "day_${day.apiValue}") {
                 Column {
                     Text(
@@ -186,13 +201,26 @@ private fun MenuPlanContent(
                         style = MaterialTheme.typography.headlineSmallEmphasized,
                         modifier = Modifier.semantics { heading() }
                     )
-                    Text(
-                        text = formatMonthDay(
-                            weekStart.plus(day.daysFromMonday, DateTimeUnit.DAY).toString()
-                        ),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = formatMonthDay(
+                                weekStart.plus(day.daysFromMonday, DateTimeUnit.DAY).toString()
+                            ),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        dayCalories?.let {
+                            Text(
+                                text = stringResource(Res.string.calories_kcal, it),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
                 }
             }
             items(
@@ -200,7 +228,8 @@ private fun MenuPlanContent(
                 key = { it.slot.apiValue }
             ) { item ->
                 MenuMealCard(
-                    meal = item,
+                    meal = item.copy(locked = editState.pendingLocks[item.slot] ?: item.locked),
+                    isEditMode = editState.isEditing,
                     onRecipeClick = onRecipeClick,
                     onToggleKeep = { onToggleKeep(item.slot) }
                 )
@@ -213,8 +242,8 @@ private fun MenuPlanContent(
 private fun MenuHeader(
     state: MenuScreenUiState,
     weekStart: LocalDate,
-    onGenerate: () -> Unit,
-    onEditMenuPlan: () -> Unit
+    onEditMenuPlan: () -> Unit,
+    onEditMenu: () -> Unit
 ) {
     Column {
         Row(
@@ -229,14 +258,14 @@ private fun MenuHeader(
             )
             when (state) {
                 is MenuScreenUiState.Success -> MenuActionsDropdownMenu(
-                    onGenerate = onGenerate,
                     onEditMenuPlan = onEditMenuPlan,
+                    onEditMenu = onEditMenu,
                     enabled = !state.isUpdating
                 )
                 is MenuScreenUiState.Error -> if (state.previousMenu != null) {
                     MenuActionsDropdownMenu(
-                        onGenerate = onGenerate,
-                        onEditMenuPlan = onEditMenuPlan
+                            onEditMenuPlan = onEditMenuPlan,
+                        onEditMenu = onEditMenu
                     )
                 }
                 is MenuScreenUiState.Empty, is MenuScreenUiState.Loading -> Unit

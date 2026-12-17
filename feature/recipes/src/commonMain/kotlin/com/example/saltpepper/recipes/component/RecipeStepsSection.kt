@@ -21,6 +21,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
@@ -84,8 +85,12 @@ fun RecipeStepsSection(
                     modifier = Modifier.weight(1f),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Text(text = step.text)
+                    Text(
+                        text = step.text,
+                        modifier = Modifier.alpha(if (checked) 0.5f else 1f)
+                    )
                     Row(
+                        modifier = Modifier.alpha(if (checked) 0.5f else 1f),
                         horizontalArrangement = Arrangement.spacedBy(18.dp)
                     ) {
                         if (step.durationMinutes > 0) {
