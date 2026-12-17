@@ -11,8 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -22,7 +20,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -31,7 +28,10 @@ import androidx.compose.ui.window.DialogProperties
 import com.example.saltpepper.core.ui.component.button.CustomOutlinedButton
 import com.example.saltpepper.core.ui.component.button.PrimaryButton
 import com.example.saltpepper.core.ui.component.textfield.CustomOutlinedTextField
+import com.example.saltpepper.core.ui.icon.SaltPepperIcons
 import com.example.saltpepper.core.ui.theme.SaltPepperTheme
+import org.jetbrains.compose.resources.DrawableResource
+import org.jetbrains.compose.resources.painterResource
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalMaterial3Api::class)
 @Composable
@@ -39,7 +39,7 @@ fun CustomPopUp(
     modifier: Modifier = Modifier,
     popUpVariant: PopUpVariant = PopUpVariant.HORIZONTAL_BUTTONS,
     title: String,
-    icon: ImageVector? = null,
+    icon: DrawableResource? = null,
     message: String,
     hasTextField: Boolean = false,
     textFieldValue: String = "",
@@ -84,7 +84,7 @@ fun CustomPopUp(
         ) {
             icon?.let {
                 Icon(
-                    imageVector = icon,
+                    painter = painterResource(icon),
                     contentDescription = null,
                     tint = accentColor,
                 )
@@ -167,7 +167,7 @@ private fun CustomPopUpPreview() {
     SaltPepperTheme {
         CustomPopUp(
             title = "Title",
-            icon = Icons.Default.ErrorOutline,
+            icon = SaltPepperIcons.Danger,
             message = "Keep your messages short, but make sure they cover everything you need to say.",
             confirmButtonText = "Confirm",
             onConfirm = { },

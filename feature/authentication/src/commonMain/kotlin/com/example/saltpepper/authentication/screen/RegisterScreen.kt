@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material.icons.outlined.Email
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Person
@@ -99,7 +98,7 @@ fun RegisterScreenContent(
         CustomPopUp(
             title = stringResource(Res.string.error_dialog_title),
             message = message,
-            icon = Icons.Default.ErrorOutline,
+            icon = SaltPepperIcons.Error,
             confirmButtonText = stringResource(Res.string.ok),
             onDismiss = onDismissSubmitError,
             onConfirm = onDismissSubmitError

@@ -7,8 +7,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Warning
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -82,7 +80,7 @@ fun EditMenuScreen(
         CustomPopUp(
             popUpVariant = PopUpVariant.VERTICAL_BUTTONS,
             title = stringResource(Res.string.menu_discard_title),
-            icon = Icons.Outlined.Warning,
+            icon = SaltPepperIcons.Warning,
             message = stringResource(Res.string.menu_discard_message),
             confirmButtonText = stringResource(Res.string.save_changes),
             onConfirm = viewModel::saveChanges,

@@ -7,6 +7,7 @@ import saltpepper.core.ui.generated.resources.ic_clock
 import saltpepper.core.ui.generated.resources.ic_close
 import saltpepper.core.ui.generated.resources.ic_dangerous
 import saltpepper.core.ui.generated.resources.ic_edit
+import saltpepper.core.ui.generated.resources.ic_error
 import saltpepper.core.ui.generated.resources.ic_favorite
 import saltpepper.core.ui.generated.resources.ic_favorite_filled
 import saltpepper.core.ui.generated.resources.ic_fire
@@ -54,4 +55,5 @@ object SaltPepperIcons {
     val Warning: DrawableResource = Res.drawable.ic_warning
     val Danger: DrawableResource = Res.drawable.ic_dangerous
     val Close: DrawableResource = Res.drawable.ic_close
+    val Error: DrawableResource = Res.drawable.ic_error
 }

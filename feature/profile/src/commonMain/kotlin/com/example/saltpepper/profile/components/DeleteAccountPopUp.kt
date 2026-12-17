@@ -5,8 +5,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Dangerous
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -20,6 +18,7 @@ import com.example.saltpepper.core.ui.component.button.ButtonVariant
 import com.example.saltpepper.core.ui.component.button.CustomTextButton
 import com.example.saltpepper.core.ui.component.popup.CustomPopUp
 import com.example.saltpepper.core.ui.component.popup.PopUpVariant
+import com.example.saltpepper.core.ui.icon.SaltPepperIcons
 import com.example.saltpepper.core.ui.theme.SaltPepperTheme
 import com.example.saltpepper.profile.viewmodel.SettingsUiState
 import org.jetbrains.compose.resources.stringResource
@@ -46,7 +45,7 @@ fun SendCodeToDeleteAccountPopUp(
     CustomPopUp(
         popUpVariant = PopUpVariant.VERTICAL_BUTTONS,
         title = stringResource(Res.string.delete_account_popup_title),
-        icon = Icons.Outlined.Dangerous,
+        icon = SaltPepperIcons.Danger,
         message = stringResource(
             if (state.codeSent) Res.string.delete_account_code_sent
             else Res.string.delete_account_warning),
