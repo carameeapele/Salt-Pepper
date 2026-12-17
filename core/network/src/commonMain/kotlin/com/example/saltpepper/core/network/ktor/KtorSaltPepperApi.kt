@@ -7,6 +7,8 @@ import com.example.saltpepper.core.network.model.MenuItemApiModel
 import com.example.saltpepper.core.network.model.ProfileApiModel
 import com.example.saltpepper.core.network.model.RecipeApiModel
 import com.example.saltpepper.core.network.model.RecipeDetailsApiModel
+import com.example.saltpepper.core.network.model.ShoppingItemApiModel
+import com.example.saltpepper.core.network.model.ShoppingListApiModel
 import com.example.saltpepper.core.network.model.UserApiModel
 import com.example.saltpepper.core.session.SessionCredentials
 import com.example.saltpepper.core.session.SessionManager
@@ -225,6 +227,61 @@ class KtorSaltPepperApi(
             parameter("week", week)
             jsonBody(buildJsonObject { put("locked", locked) })
         }))
+    }
+
+    override suspend fun getShoppingList(week: String): ShoppingListApiModel = authenticated {
+        val list = readJsonResponse(httpClient.get("$apiUrl/menu/shopping") {
+            authorize()
+            parameter("week", week)
+        }) as? JsonObject ?: error("The backend returned an invalid shopping list")
+        val items = list["items"] as? JsonArray ?: error("The backend returned no shopping items")
+        ShoppingListApiModel(
+            weekStart = requireNotNull(list.stringValue("week_start")) { "The backend returned no shopping week" },
+            items = items.map(::readShoppingItem),
+            storeChain = list.stringValue("store_chain"),
+            totalEur = (list["total_eur"] as? JsonPrimitive)?.doubleOrNull
+        )
+    }
+
+    override suspend fun markShoppingItem(
+        week: String,
+        key: String,
+        checked: Boolean?,
+        have: Boolean?
+    ): ShoppingItemApiModel = authenticated {
+        readShoppingItem(readJsonResponse(httpClient.patch("$apiUrl/menu/shopping") {
+            url { appendPathSegments(key) }
+            authorize()
+            parameter("week", week)
+            jsonBody(buildJsonObject {
+                checked?.let { put("checked", it) }
+                have?.let { put("have", it) }
+            })
+        }))
+    }
+
+    override suspend fun sendShoppingList(week: String) {
+        authenticated {
+            readJsonResponse(httpClient.post("$apiUrl/menu/shopping/send") {
+                authorize()
+                parameter("week", week)
+            })
+        }
+    }
+
+    private fun readShoppingItem(element: JsonElement?): ShoppingItemApiModel {
+        val item = element as? JsonObject ?: error("The backend returned an invalid shopping item")
+        return ShoppingItemApiModel(
+            key = requireNotNull(item.stringValue("key")) { "The backend returned no shopping item key" },
+            name = requireNotNull(item.stringValue("name")) { "The backend returned no shopping item name" },
+            aisle = item.stringValue("aisle").orEmpty(),
+            quantity = (item["quantity"] as? JsonPrimitive)?.doubleOrNull,
+            unit = item.stringValue("unit"),
+            recipes = (item["recipes"] as? JsonArray)?.mapNotNull { (it as? JsonPrimitive)?.content }.orEmpty(),
+            checked = (item["checked"] as? JsonPrimitive)?.booleanOrNull ?: false,
+            have = (item["have"] as? JsonPrimitive)?.booleanOrNull ?: false,
+            priceEur = (item["price_eur"] as? JsonPrimitive)?.doubleOrNull
+        )
     }
 
     private fun readMenu(element: JsonElement?): MenuApiModel {

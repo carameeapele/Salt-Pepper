@@ -289,4 +289,8 @@
     <string name="unit_can">can</string>
     <string name="unit_to_taste">to taste</string>
     <string name="ingredient_use_english_name" translatable="false">true</string>
+    <string name="shopping_empty_message">Plan your menu to get your shopping list.</string>
+    <string name="shopping_send_action">Send by email</string>
+    <string name="shopping_send_success">Shopping list sent to your email.</string>
+    <string name="shopping_have_action">I already have it</string>
 </resources>

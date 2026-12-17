@@ -3,9 +3,13 @@ package com.example.saltpepper.data.menu.repository
 import com.example.saltpepper.core.common.model.MealSlot
 import com.example.saltpepper.core.network.model.MenuApiModel
 import com.example.saltpepper.core.network.model.RecipeApiModel
+import com.example.saltpepper.core.network.model.ShoppingItemApiModel
+import com.example.saltpepper.core.network.model.ShoppingListApiModel
 import com.example.saltpepper.data.menu.datasource.MenuRemoteDataSource
 import com.example.saltpepper.data.menu.model.Menu
 import com.example.saltpepper.data.menu.model.MenuItem
+import com.example.saltpepper.data.menu.model.ShoppingItem
+import com.example.saltpepper.data.menu.model.ShoppingList
 import com.example.saltpepper.data.recipe.model.Recipe
 import kotlinx.coroutines.CancellationException
 
@@ -18,6 +22,20 @@ class MenuRepositoryImpl(private val remoteDataSource: MenuRemoteDataSource) : M
 
     override suspend fun setItemLocked(week: String, slot: MealSlot, locked: Boolean): Result<Menu> =
         request { remoteDataSource.setItemLocked(week, slot.apiValue, locked).toDomain() }
+
+    override suspend fun getShoppingList(week: String): Result<ShoppingList> =
+        request { remoteDataSource.getShoppingList(week).toDomain() }
+
+    override suspend fun markShoppingItem(
+        week: String,
+        key: String,
+        checked: Boolean?,
+        have: Boolean?
+    ): Result<ShoppingItem> =
+        request { remoteDataSource.markShoppingItem(week, key, checked, have).toDomain() }
+
+    override suspend fun sendShoppingList(week: String): Result<Unit> =
+        request { remoteDataSource.sendShoppingList(week) }
 
     private suspend fun <T> request(block: suspend () -> T): Result<T> = try {
         Result.success(block())
@@ -43,6 +61,12 @@ class MenuRepositoryImpl(private val remoteDataSource: MenuRemoteDataSource) : M
             )
         }
     )
+
+    private fun ShoppingListApiModel.toDomain() =
+        ShoppingList(weekStart, items.map { it.toDomain() }, storeChain, totalEur)
+
+    private fun ShoppingItemApiModel.toDomain() =
+        ShoppingItem(key, name, aisle, quantity, unit, recipes, checked, have, priceEur)
 
     private fun RecipeApiModel.toDomain() = Recipe(id, title, totalTimeMinutes, imageUrl, caloriesPerServing, sourceAuthor, isFavorite)
 }

@@ -4,6 +4,8 @@ import com.example.saltpepper.core.network.model.MenuApiModel
 import com.example.saltpepper.core.network.model.ProfileApiModel
 import com.example.saltpepper.core.network.model.RecipeApiModel
 import com.example.saltpepper.core.network.model.RecipeDetailsApiModel
+import com.example.saltpepper.core.network.model.ShoppingItemApiModel
+import com.example.saltpepper.core.network.model.ShoppingListApiModel
 import com.example.saltpepper.core.network.model.UserApiModel
 
 interface SaltPepperApi {
@@ -27,4 +29,7 @@ interface SaltPepperApi {
     suspend fun getMenu(week: String): MenuApiModel?
     suspend fun generateMenu(week: String, refresh: Boolean = true): MenuApiModel
     suspend fun setMenuItemLocked(week: String, slot: String, locked: Boolean): MenuApiModel
+    suspend fun getShoppingList(week: String): ShoppingListApiModel
+    suspend fun markShoppingItem(week: String, key: String, checked: Boolean?, have: Boolean?): ShoppingItemApiModel
+    suspend fun sendShoppingList(week: String)
 }

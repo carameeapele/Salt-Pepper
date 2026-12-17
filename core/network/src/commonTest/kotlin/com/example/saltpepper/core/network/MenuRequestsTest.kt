@@ -131,6 +131,42 @@ class MenuRequestsTest {
         }
     }
 
+    @Test
+    fun shoppingListCanBeLoadedMarkedAndSent() = runTest {
+        val item = """{"key":"tomate","name":"Tomate","aisle":"Fruits","quantity":2.0,"unit":null,
+            "recipes":["Soup"],"checked":true,"have":false}"""
+        var patchBody = ""
+        val http = HttpClient(MockEngine { request ->
+            when (request.url.encodedPath) {
+                "/api/menu/shopping" -> {
+                    assertRequest(request, "/api/menu/shopping", HttpMethod.Get)
+                    respond("""{"week_start":"2026-12-14","items":[$item],"total_eur":3.5}""")
+                }
+                "/api/menu/shopping/tomate" -> {
+                    assertRequest(request, "/api/menu/shopping/tomate", HttpMethod.Patch)
+                    patchBody = (request.body as TextContent).text
+                    respond(item)
+                }
+                "/api/menu/shopping/send" -> {
+                    assertRequest(request, "/api/menu/shopping/send", HttpMethod.Post)
+                    respond("", HttpStatusCode.Accepted)
+                }
+                else -> error("Unexpected endpoint: ${request.url}")
+            }
+        })
+        try {
+            val api = api(http)
+            val list = api.getShoppingList(week)
+            assertEquals("Tomate", list.items.single().name)
+            assertEquals(3.5, list.totalEur)
+            assertTrue(api.markShoppingItem(week, "tomate", true, null).checked)
+            assertEquals("""{"checked":true}""", patchBody)
+            api.sendShoppingList(week)
+        } finally {
+            http.close()
+        }
+    }
+
     private suspend fun api(http: HttpClient): KtorSaltPepperApi {
         val session = SessionManager(nowMillis = { 0L })
         session.accept(SessionCredentials(SessionUser("1", "user@example.test"), "access", 3600))

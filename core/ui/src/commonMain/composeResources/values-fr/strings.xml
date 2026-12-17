@@ -290,4 +290,8 @@
     <string name="unit_can">boîte</string>
     <string name="unit_to_taste">au goût</string>
     <string name="ingredient_use_english_name" translatable="false">false</string>
+    <string name="shopping_empty_message">Planifie ton menu pour obtenir ta liste de courses.</string>
+    <string name="shopping_send_action">Envoyer par email</string>
+    <string name="shopping_send_success">Liste de courses envoyée par email.</string>
+    <string name="shopping_have_action">J\'ai déjà</string>
 </resources>

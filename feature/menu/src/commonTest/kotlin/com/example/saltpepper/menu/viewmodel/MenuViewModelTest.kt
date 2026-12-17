@@ -5,6 +5,8 @@ import com.example.saltpepper.core.common.model.MealType
 import com.example.saltpepper.core.common.model.WeekDay
 import com.example.saltpepper.data.menu.model.Menu
 import com.example.saltpepper.data.menu.model.MenuItem
+import com.example.saltpepper.data.menu.model.ShoppingItem
+import com.example.saltpepper.data.menu.model.ShoppingList
 import com.example.saltpepper.data.menu.repository.MenuRepository
 import com.example.saltpepper.data.recipe.model.Recipe
 import kotlinx.coroutines.CompletableDeferred
@@ -261,6 +263,13 @@ class MenuViewModelTest {
             ), true)
             return Result.success(requireNotNull(menu))
         }
+
+        override suspend fun getShoppingList(week: String): Result<ShoppingList> = error("Not used")
+
+        override suspend fun markShoppingItem(week: String, key: String, checked: Boolean?, have: Boolean?): Result<ShoppingItem> =
+            error("Not used")
+
+        override suspend fun sendShoppingList(week: String): Result<Unit> = error("Not used")
 
         override suspend fun setItemLocked(week: String, slot: MealSlot, locked: Boolean): Result<Menu> {
             locks += locked
