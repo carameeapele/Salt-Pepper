@@ -56,7 +56,7 @@ fun SaltPepperTypography() = Typography().run {
             fontSize = 40.sp
         ),
         displaySmall = displaySmall.copy(
-            fontFamily = robotoFont,
+            fontFamily = unboundedFont,
             fontSize = 36.sp
         ),
         headlineLarge = headlineLarge.copy(
@@ -76,28 +76,28 @@ fun SaltPepperTypography() = Typography().run {
         headlineSmall = headlineSmall.copy(
             fontFamily = unboundedFont,
             fontWeight = FontWeight.Bold,
-            fontSize = 24.sp
+            fontSize = 22.sp
         ),
         headlineSmallEmphasized = headlineSmallEmphasized.copy(
             fontFamily = unboundedFont,
             fontWeight = FontWeight.Bold,
-            fontSize = 24.sp
+            fontSize = 22.sp
         ),
         titleLarge = titleLarge.copy(
-            fontFamily = unboundedFont,
+            fontFamily = geistFont,
             fontSize = 22.sp
         ),
         titleLargeEmphasized = titleLargeEmphasized.copy(
-            fontFamily = unboundedFont,
+            fontFamily = geistFont,
             fontWeight = FontWeight.Bold,
             fontSize = 22.sp
         ),
         titleMedium = titleMedium.copy(
-            fontFamily = unboundedFont,
+            fontFamily = geistFont,
             fontSize = 18.sp
         ),
         titleMediumEmphasized = titleMediumEmphasized.copy(
-            fontFamily = unboundedFont,
+            fontFamily = geistFont,
             fontWeight = FontWeight.Bold,
             fontSize = 18.sp,
         ),
@@ -120,19 +120,19 @@ fun SaltPepperTypography() = Typography().run {
             fontWeight = FontWeight.Normal
         ),
         bodySmall = bodySmall.copy(
-            fontFamily = geistFont,
+            fontFamily = robotoFont,
             fontSize = 12.sp
         ),
         labelLarge = labelLarge.copy(
-            fontFamily = geistFont,
-            fontSize = 14.sp
+            fontFamily = robotoFont,
+            fontSize = 16.sp
         ),
         labelMedium = labelMedium.copy(
-            fontFamily = geistFont,
+            fontFamily = robotoFont,
             fontSize = 12.sp
         ),
         labelSmall = labelSmall.copy(
-            fontFamily = geistFont,
+            fontFamily = robotoFont,
             fontWeight = FontWeight.Medium,
             fontSize = 11.sp
         )

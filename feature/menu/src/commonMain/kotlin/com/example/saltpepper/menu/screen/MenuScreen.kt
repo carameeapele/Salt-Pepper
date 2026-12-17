@@ -183,7 +183,7 @@ private fun MenuPlanContent(
                 Column {
                     Text(
                         text = stringResource(day.fullLabel),
-                        style = MaterialTheme.typography.titleLargeEmphasized,
+                        style = MaterialTheme.typography.headlineSmallEmphasized,
                         modifier = Modifier.semantics { heading() }
                     )
                     Text(
@@ -250,14 +250,6 @@ private fun MenuHeader(
             ),
             style = MaterialTheme.typography.bodyMedium
         )
-    }
-}
-
-@Preview
-@Composable
-private fun LoadingMenuPreview() {
-    SaltPepperTheme {
-        MenuScreenContent(state = MenuScreenUiState.Loading("2026-12-14"))
     }
 }
 

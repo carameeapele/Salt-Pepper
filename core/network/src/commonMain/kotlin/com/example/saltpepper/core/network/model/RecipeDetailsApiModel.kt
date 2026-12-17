@@ -91,5 +91,9 @@ data class RecipeNutrientsApiModel(
     val kcal: Double,
     @SerialName("protein_g") val proteinGrams: Double,
     @SerialName("carbs_g") val carbsGrams: Double,
-    @SerialName("fat_g") val fatGrams: Double
+    @SerialName("fat_g") val fatGrams: Double,
+    @SerialName("sugar_g") val sugarGrams: Double? = null,
+    @SerialName("saturated_fat_g") val saturatedFatGrams: Double? = null,
+    @SerialName("fiber_g") val fiberGrams: Double? = null,
+    @SerialName("salt_g") val saltGrams: Double? = null
 )

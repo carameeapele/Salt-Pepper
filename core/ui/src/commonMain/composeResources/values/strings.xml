@@ -254,6 +254,15 @@
     <string name="recipe_nutrition">Nutrition per serving</string>
     <string name="recipe_nutrients">%1$s kcal · Protein: %2$s g · Carbs: %3$s g · Fat: %4$s g</string>
     <string name="recipe_nutrition_partial">Partial estimate: nutritional data is not available for all ingredients.</string>
+    <string name="nutrition_kcal">kcal / serving</string>
+    <string name="nutrition_protein">Protein</string>
+    <string name="nutrition_carbs">Carbs</string>
+    <string name="nutrition_fat">Fat</string>
+    <string name="nutrition_percent_of_kcal">%1$d%% of kcal</string>
+    <string name="nutrition_sugars">of which sugars</string>
+    <string name="nutrition_saturates">of which saturates</string>
+    <string name="nutrition_fibre">Fibre</string>
+    <string name="nutrition_salt">Salt</string>
     <string name="unit_g">g</string>
     <string name="unit_kg">kg</string>
     <string name="unit_ml">ml</string>

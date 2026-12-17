@@ -17,6 +17,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -53,6 +54,7 @@ import saltpepper.core.ui.generated.resources.menu_slot_and_serving
 import saltpepper.core.ui.generated.resources.replace
 import kotlin.math.roundToInt
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun MenuMealCard(
     modifier: Modifier = Modifier,
@@ -127,13 +129,13 @@ fun MenuMealCard(
                 )
                 Text(
                     text = meal.recipe?.title ?: stringResource(Res.string.menu_empty_meal),
-                    style = MaterialTheme.typography.titleMedium
+                    style = MaterialTheme.typography.titleMediumEmphasized
                 )
                 meal.side?.let {
                     Text(
                         modifier = Modifier.clickable { onRecipeClick(it.id) },
                         text = it.title,
-                        style = MaterialTheme.typography.titleMedium)
+                        style = MaterialTheme.typography.titleMediumEmphasized)
                 }
 
                 if (minutes != null || calories != null) {

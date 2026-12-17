@@ -42,7 +42,7 @@ class RecipeDetailsRequestsTest {
           },
           "nutrition":{
             "source":"ciqual","servings":2,"coverage":0.8,
-            "per_serving":{"kcal":130.5,"protein_g":2.1,"carbs_g":15.0,"fat_g":7.0},
+            "per_serving":{"kcal":130.5,"protein_g":2.1,"carbs_g":15.0,"sugar_g":4.5,"fat_g":7.0,"saturated_fat_g":3.0,"fiber_g":0.2,"salt_g":0.5},
             "total":{},"counted":["carrots"],"estimated":[],"missing":["spice"]
           }
         }
@@ -73,6 +73,10 @@ class RecipeDetailsRequestsTest {
             assertEquals(2.1, nutrition.proteinGrams)
             assertEquals(15.0, nutrition.carbsGrams)
             assertEquals(7.0, nutrition.fatGrams)
+            assertEquals(4.5, nutrition.sugarGrams)
+            assertEquals(3.0, nutrition.saturatedFatGrams)
+            assertEquals(0.2, nutrition.fiberGrams)
+            assertEquals(0.5, nutrition.saltGrams)
             assertTrue(nutrition.isPartial)
         }
     }

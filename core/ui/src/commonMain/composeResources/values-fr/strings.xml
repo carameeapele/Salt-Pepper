@@ -255,6 +255,15 @@
     <string name="recipe_nutrition">Nutrition par portion</string>
     <string name="recipe_nutrients">%1$s kcal · Protéines : %2$s g · Glucides : %3$s g · Lipides : %4$s g</string>
     <string name="recipe_nutrition_partial">Estimation partielle : les données nutritionnelles ne sont pas disponibles pour tous les ingrédients.</string>
+    <string name="nutrition_kcal">kcal / portion</string>
+    <string name="nutrition_protein">Protéines</string>
+    <string name="nutrition_carbs">Glucides</string>
+    <string name="nutrition_fat">Lipides</string>
+    <string name="nutrition_percent_of_kcal">%1$d%% des kcal</string>
+    <string name="nutrition_sugars">dont sucres</string>
+    <string name="nutrition_saturates">dont acides gras saturés</string>
+    <string name="nutrition_fibre">Fibres</string>
+    <string name="nutrition_salt">Sel</string>
     <string name="unit_g">g</string>
     <string name="unit_kg">kg</string>
     <string name="unit_ml">ml</string>

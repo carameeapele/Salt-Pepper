@@ -54,6 +54,10 @@ class RecipeRepositoryImpl(private val remoteDataSource: RecipeRemoteDataSource)
                         proteinGrams = it.perServing.proteinGrams,
                         carbsGrams = it.perServing.carbsGrams,
                         fatGrams = it.perServing.fatGrams,
+                        sugarGrams = it.perServing.sugarGrams,
+                        saturatedFatGrams = it.perServing.saturatedFatGrams,
+                        fiberGrams = it.perServing.fiberGrams,
+                        saltGrams = it.perServing.saltGrams,
                         isPartial = it.coverage < 1.0
                     )
                 }

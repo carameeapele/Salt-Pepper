@@ -29,5 +29,9 @@ data class RecipeNutrition(
     val proteinGrams: Double,
     val carbsGrams: Double,
     val fatGrams: Double,
+    val sugarGrams: Double? = null,
+    val saturatedFatGrams: Double? = null,
+    val fiberGrams: Double? = null,
+    val saltGrams: Double? = null,
     val isPartial: Boolean
 )

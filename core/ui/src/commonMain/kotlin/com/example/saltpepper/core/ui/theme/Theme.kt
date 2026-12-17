@@ -18,6 +18,9 @@ private val LightColorScheme = lightColorScheme(
     secondaryContainer = Secondary100,
     onSecondaryContainer = Secondary900,
 
+    tertiaryContainer = Yellow100,
+    onTertiaryContainer = Yellow900,
+
     background = White,
     onBackground = Grey900,
 
@@ -47,6 +50,9 @@ private val DarkColorScheme = darkColorScheme(
     onSecondary = Secondary900,
     secondaryContainer = Secondary700,
     onSecondaryContainer = Secondary50,
+
+    tertiaryContainer = Yellow800,
+    onTertiaryContainer = Yellow100,
 
     background = Primary900,
     onBackground = Grey500,

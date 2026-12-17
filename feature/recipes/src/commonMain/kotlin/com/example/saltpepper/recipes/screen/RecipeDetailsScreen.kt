@@ -36,7 +36,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil3.compose.SubcomposeAsyncImage
 import com.example.saltpepper.core.common.model.MeasuringUnit
+import com.example.saltpepper.core.ui.component.badge.BadgeVariant
 import com.example.saltpepper.core.ui.component.badge.FilledBadge
+import com.example.saltpepper.core.ui.component.banner.InfoBanner
 import com.example.saltpepper.core.ui.component.screen.ErrorScreen
 import com.example.saltpepper.core.ui.component.screen.LoadingScreen
 import com.example.saltpepper.core.ui.component.stepper.Stepper
@@ -44,7 +46,10 @@ import com.example.saltpepper.core.ui.icon.SaltPepperIcons
 import com.example.saltpepper.core.ui.theme.SaltPepperTheme
 import com.example.saltpepper.data.recipe.model.Ingredient
 import com.example.saltpepper.data.recipe.model.RecipeDetails
+import com.example.saltpepper.data.recipe.model.RecipeStep
 import com.example.saltpepper.recipes.component.RecipeIngredientsSection
+import com.example.saltpepper.recipes.component.RecipeNutritionSection
+import com.example.saltpepper.recipes.component.RecipeStepsSection
 import com.example.saltpepper.recipes.viewmodel.RecipeDetailsUiState
 import com.example.saltpepper.recipes.viewmodel.RecipeDetailsViewModel
 import org.jetbrains.compose.resources.painterResource
@@ -55,14 +60,8 @@ import saltpepper.core.ui.generated.resources.profile_recipe_minutes
 import saltpepper.core.ui.generated.resources.recipe_add_favorite
 import saltpepper.core.ui.generated.resources.recipe_details_load_error
 import saltpepper.core.ui.generated.resources.recipe_ingredients
-import saltpepper.core.ui.generated.resources.recipe_notes
-import saltpepper.core.ui.generated.resources.recipe_nutrients
-import saltpepper.core.ui.generated.resources.recipe_nutrition
-import saltpepper.core.ui.generated.resources.recipe_nutrition_partial
-import saltpepper.core.ui.generated.resources.recipe_oven_temperature
 import saltpepper.core.ui.generated.resources.recipe_remove_favorite
 import saltpepper.core.ui.generated.resources.recipe_servings_stepper
-import saltpepper.core.ui.generated.resources.recipe_step
 import saltpepper.core.ui.generated.resources.recipe_steps
 
 private const val MIN_SERVINGS = 1
@@ -116,7 +115,7 @@ private fun RecipeDetailsContent(
     LazyColumn(
         modifier = modifier.fillMaxSize(),
         contentPadding = PaddingValues(bottom = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+        verticalArrangement = Arrangement.spacedBy(20.dp)
     ) {
         recipe.imageUrl?.takeIf { it.isNotBlank() }?.let { imageUrl ->
             item(key = "recipe_image") {
@@ -156,12 +155,13 @@ private fun RecipeDetailsContent(
             Column(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                Row(verticalAlignment = Alignment.Top) {
                     Text(
                         text = recipe.title,
-                        style = MaterialTheme.typography.headlineSmallEmphasized,
+                        style = MaterialTheme.typography.headlineMediumEmphasized,
                         modifier = Modifier
                             .weight(1f)
+                            .padding(top = 4.dp)
                             .semantics { heading() }
                     )
                     IconButton(onClick = onToggleFavorite) {
@@ -202,7 +202,7 @@ private fun RecipeDetailsContent(
                             value = servings,
                             minimum = MIN_SERVINGS,
                             maximum = MAX_SERVINGS,
-                            containerColor = MaterialTheme.colorScheme.primaryContainer,
+                            containerColor = MaterialTheme.colorScheme.surfaceVariant,
                             valueLabel = stringResource(Res.string.recipe_servings_stepper, servings),
                             onChange = { increase ->
                                 servings = (servings + if (increase) 1 else -1)
@@ -223,74 +223,23 @@ private fun RecipeDetailsContent(
             RecipeSection(
                 title = stringResource(Res.string.recipe_steps),
                 content = {
-                    Column(
-                        verticalArrangement = Arrangement.spacedBy(16.dp)
-                    ) {
-                        recipe.steps.forEach { step ->
-                            Column(
-                                verticalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                Text(
-                                    text = stringResource(Res.string.recipe_step, step.index),
-                                    style = MaterialTheme.typography.titleMedium
-                                )
-                                Text( text = step.text )
-                                if (step.durationMinutes > 0) {
-                                    Text(
-                                        text = stringResource(Res.string.profile_recipe_minutes, step.durationMinutes)
-                                    )
-                                }
-                                step.ovenTemperatureCelsius?.let {
-                                    Text(
-                                        text = stringResource(Res.string.recipe_oven_temperature, it)
-                                    )
-                                }
-                                step.tip?.takeIf { it.isNotBlank() }?.let { Text(it) }
-                            }
-                        }
-                    }
+                    RecipeStepsSection(steps = recipe.steps)
                 }
             )
         }
         recipe.notes?.takeIf { it.isNotBlank() }?.let { notes ->
-            item {
-                Column(
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    RecipeSection(
-                        title = stringResource(Res.string.recipe_notes),
-                        content = {
-                            Text( text = notes )
-                        }
-                    )
-                }
+            item(key = "recipe_notes") {
+                InfoBanner(
+                    message = notes,
+                    icon = SaltPepperIcons.Info,
+                    containerColor = MaterialTheme.colorScheme.tertiaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onTertiaryContainer
+                )
             }
         }
         recipe.nutrition?.let { nutrition ->
-            item {
-                Column(
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    RecipeSection(
-                        title = stringResource(Res.string.recipe_nutrition),
-                        content = {
-                            Text(
-                                text = stringResource(
-                                    Res.string.recipe_nutrients,
-                                    nutrition.calories.toString(),
-                                    nutrition.proteinGrams.toString(),
-                                    nutrition.carbsGrams.toString(),
-                                    nutrition.fatGrams.toString()
-                                )
-                            )
-                            if (nutrition.isPartial) {
-                                Text(
-                                    text = stringResource(Res.string.recipe_nutrition_partial)
-                                )
-                            }
-                        }
-                    )
-                }
+            item(key = "recipe_nutrition") {
+                RecipeNutritionSection(nutrition = nutrition)
             }
         }
     }
@@ -312,7 +261,8 @@ private fun RecipeSection(
         ) {
             Text(
                 text = title,
-                style = MaterialTheme.typography.titleLarge,
+                style = MaterialTheme.typography.headlineSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier
                     .weight(1f)
                     .semantics { heading() }
@@ -343,21 +293,23 @@ private fun RecipeBadges(
         time?.let {
             FilledBadge(
                 text = stringResource(Res.string.profile_recipe_minutes, it),
+                badgeVariant = BadgeVariant.SMALL,
                 leftIcon = SaltPepperIcons.Clock,
                 containerColor = MaterialTheme.colorScheme.primaryContainer,
                 contentColor = MaterialTheme.colorScheme.onPrimaryContainer
             )
         }
-        difficulty?.let {
+        difficulty?.let { value ->
             FilledBadge(
-                text = it.replaceFirstChar { if (it.isLowerCase()) it.titlecase() else it.toString() },
+                text = value.replaceFirstChar { if (it.isLowerCase()) it.titlecase() else it.toString() },
+                badgeVariant = BadgeVariant.SMALL,
                 containerColor = MaterialTheme.colorScheme.primaryContainer,
                 contentColor = MaterialTheme.colorScheme.onPrimaryContainer
             )
         }
-        cuisine?.let {
+        cuisine?.let { value ->
             FilledBadge(
-                text = it.replaceFirstChar { if (it.isLowerCase()) it.titlecase() else it.toString() },
+                text = value.replaceFirstChar { if (it.isLowerCase()) it.titlecase() else it.toString() },
                 containerColor = MaterialTheme.colorScheme.primaryContainer,
                 contentColor = MaterialTheme.colorScheme.onPrimaryContainer
             )
@@ -398,7 +350,15 @@ private fun RecipeDetailsContentPreview() {
                         isOptional = false
                     )
                 ),
-                steps = emptyList(),
+                steps = listOf(
+                    RecipeStep(
+                        index = 1,
+                        text = "Preheat the oven to 180°C",
+                        durationMinutes = 10,
+                        ovenTemperatureCelsius = 180,
+                        tip = "Use a fan oven for even heating"
+                    )
+                ),
                 notes = "Serve warm.",
                 nutrition = null
             )
